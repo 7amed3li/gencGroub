@@ -47,6 +47,7 @@ export const metadata: Metadata = {
     path: "/",
   }),
   verification: {
+    yandex: "aad829628f1f511d",
     other: {
       "naver-site-verification": "357ffa402bc317c9dbbf5c7a68f1c98270fbd507",
     },
