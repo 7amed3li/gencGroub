@@ -39,12 +39,19 @@ const notoKufiArabic = Noto_Kufi_Arabic({
   display: "swap",
 });
 
-export const metadata: Metadata = constructMetadata({
-  title: "Genç Group | Merter Oto Kaporta, Boya & PPF · Genç Group İnşaat",
-  description:
-    "Genç Group; Merter / Güngören'deki AutoClub Merter atölyesinde kaporta, oto boya, boyasız göçük düzeltme ve PPF hizmetleri, Genç Group İnşaat ile yapı çözümleri sunar.",
-  path: "/",
-});
+export const metadata: Metadata = {
+  ...constructMetadata({
+    title: "Genç Group | Merter Oto Kaporta, Boya & PPF · Genç Group İnşaat",
+    description:
+      "Genç Group; Merter / Güngören'deki AutoClub Merter atölyesinde kaporta, oto boya, boyasız göçük düzeltme ve PPF hizmetleri, Genç Group İnşaat ile yapı çözümleri sunar.",
+    path: "/",
+  }),
+  verification: {
+    other: {
+      "naver-site-verification": "357ffa402bc317c9dbbf5c7a68f1c98270fbd507",
+    },
+  },
+};
 
 export default function RootLayout({
   children,
