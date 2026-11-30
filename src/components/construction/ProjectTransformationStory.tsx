@@ -232,7 +232,7 @@ export function ProjectTransformationStory({
               {c.sectionBadge}
             </span>
             <span className="text-[10px] text-[#A5AA98] font-mono tracking-wider">
-              ZEYTİNBURNU SEYİTNİZAM G33 · FIELD DOSSIER
+              ZEYTİNBURNU TELSİZ G33 · FIELD DOSSIER
             </span>
           </div>
 
