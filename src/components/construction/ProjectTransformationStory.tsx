@@ -52,7 +52,7 @@ const COPY = {
     consultBadge: "Kentsel Dönüşüm Danışmanlığı",
     consultTitle: "Kendi Arsanız veya Riskli Yapınız İçin Görüşelim",
     consultDesc:
-      "Zeytinburnu Seyitnizam projemizdeki anahtar teslim mühendislik disiplinini kendi yapınız için de hayata geçirelim.",
+      "Zeytinburnu Telsiz projemizdeki anahtar teslim mühendislik disiplinini kendi yapınız için de hayata geçirelim.",
     whatsappCta: "WhatsApp ile Bilgi Alın",
     callCta: "Şantiye Ekibini Arayın",
   },
@@ -82,7 +82,7 @@ const COPY = {
     consultBadge: "Urban Regeneration & Engineering",
     consultTitle: "Consult With Our Site Engineers For Your Plot",
     consultDesc:
-      "Bring the exact turnkey engineering precision executed in Seyitnizam to your own property in Istanbul.",
+      "Bring the exact turnkey engineering precision executed in Telsiz to your own property in Istanbul.",
     whatsappCta: "Chat on WhatsApp",
     callCta: "Call Construction Team",
   },
@@ -591,7 +591,7 @@ export function ProjectTransformationStory({
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-4 border-t border-[#3E4336]">
             <a
-              href="https://wa.me/905326009561?text=Merhaba%2C%20Zeytinburnu%20Seyitnizam%20G33%20projenizi%20inceledim.%20Kendi%20yap%C4%B1m%C4%B1z%20i%C3%A7in%20bilgi%20almak%20istiyorum."
+              href="https://wa.me/905326009561?text=Merhaba%2C%20Zeytinburnu%20Telsiz%20G33%20projenizi%20inceledim.%20Kendi%20yap%C4%B1m%C4%B1z%20i%C3%A7in%20bilgi%20almak%20istiyorum."
               target="_blank"
               rel="noopener noreferrer"
               className="py-3.5 px-6 bg-[#8E9A7C] hover:bg-[#A1AF8E] text-[#1E201A] font-bold text-xs uppercase tracking-[0.16em] flex items-center justify-center gap-2.5 transition-colors shadow-lg"

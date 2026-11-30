@@ -1150,6 +1150,31 @@ const ZEYTINBURNU_GALLERY_IMAGES = [
   "/images/projects/zeytinburnu-g33/10-asmolen-slab.webp",
   "/images/projects/zeytinburnu-g33/11-engineers-blueprints.webp",
   "/images/projects/zeytinburnu-g33/12-structure-skeleton.webp",
+  "/images/projects/zeytinburnu-g33/13-facade-render.webp",
+  "/images/projects/zeytinburnu-g33/14-structure-frame.webp",
+  "/images/projects/zeytinburnu-g33/15-ground-works.webp",
+  "/images/projects/zeytinburnu-g33/16-brick-shell.webp",
+  "/images/projects/zeytinburnu-g33/17-rear-facade.webp",
+  "/images/projects/zeytinburnu-g33/18-rear-facade-progress.webp",
+  "/images/projects/zeytinburnu-g33/19-facade-panels.webp",
+  "/images/projects/zeytinburnu-g33/20-facade-scaffolding.webp",
+  "/images/projects/zeytinburnu-g33/21-stairwell-marble.webp",
+  "/images/projects/zeytinburnu-g33/22-elevator-hall.webp",
+  "/images/projects/zeytinburnu-g33/23-stairwell-marble-detail.webp",
+  "/images/projects/zeytinburnu-g33/24-elevator-wall.webp",
+  "/images/projects/zeytinburnu-g33/25-elevator-wall-detail.webp",
+  "/images/projects/zeytinburnu-g33/26-interior-progress.webp",
+  "/images/projects/zeytinburnu-g33/27-interior-progress-rooms.webp",
+  "/images/projects/zeytinburnu-g33/28-interior-progress-flooring.webp",
+  "/images/projects/zeytinburnu-g33/29-interior-progress-finish.webp",
+  "/images/projects/zeytinburnu-g33/30-living-room.webp",
+  "/images/projects/zeytinburnu-g33/31-finished-room.webp",
+  "/images/projects/zeytinburnu-g33/32-finished-room-balcony.webp",
+  "/images/projects/zeytinburnu-g33/33-finished-room-windows.webp",
+  "/images/projects/zeytinburnu-g33/34-kitchen.webp",
+  "/images/projects/zeytinburnu-g33/35-bathroom.webp",
+  "/images/projects/zeytinburnu-g33/36-bathroom-shower.webp",
+  "/images/projects/zeytinburnu-g33/37-wc.webp",
 ];
 
 const ZEYTINBURNU_STAGES_TR: ProjectTransformationStage[] = [
@@ -1439,16 +1464,16 @@ const CONSTRUCTION_PROJECTS_BY_LOCALE: Record<Locale, ConstructionProjectStudy[]
     {
       slug: "zeytinburnu-seyitnizam-g33",
       code: "01",
-      title: "Zeytinburnu Seyitnizam G33 Konut Projesi",
+      title: "Zeytinburnu Telsiz G33 Konut Projesi",
       category: "Kentsel Dönüşüm & Konut Mimarisi",
       statusLabel: "TESLİM AŞAMASINDA · %95",
-      location: "Seyitnizam Mah., Zeytinburnu / İstanbul",
+      location: "Telsiz Mah., Zeytinburnu / İstanbul",
       year: "2025 – 2026",
       area: "Butik Konut & Zemin Ticari",
       editorialSummary:
         "İstanbul Zeytinburnu’nda riskli yapının cerrahi hassasiyetle yıkımıyla başlayan, çift donatılı radye temel ve asmolen döşeme mühendisliğiyle yükselen, ahşap dokulu modern kompozit cephesiyle teslime hazırlanan çağdaş yaşam yapısı.",
       architecturalBrief:
-        "Genç Group İnşaat’ın kentsel dönüşüm alanındaki anahtar teslim uygulama disiplinini ortaya koyan Seyitnizam G33 Projesi; yoğun sokak dokusunda çevre binaların güvenliğini önceleyen kontrollü çatı yıkımıyla başladı. Ardından zemin iyileştirmesi, grobeton serimi ve C30/37 hazır betonla güçlendirilmiş çift kat donatılı radye temel sistemi tamamlandı. Bodrum perde duvarlarında SIM Penguen polimerik bitümlü membran su yalıtımı uygulanırken, kat döşemelerinde asmolen sistemiyle yüksek ses ve ısı yalıtımı sağlandı. Cephede ahşap dokulu ve modern tonlu Metalbond kompozit kaplama, geniş açıklıklı pencere kurgusu ve şık derz profilleriyle modern kentsel silüete prestijli bir imza atıldı.",
+        "Genç Group İnşaat’ın kentsel dönüşüm alanındaki anahtar teslim uygulama disiplinini ortaya koyan Telsiz G33 Projesi; yoğun sokak dokusunda çevre binaların güvenliğini önceleyen kontrollü çatı yıkımıyla başladı. Ardından zemin iyileştirmesi, grobeton serimi ve C30/37 hazır betonla güçlendirilmiş çift kat donatılı radye temel sistemi tamamlandı. Bodrum perde duvarlarında SIM Penguen polimerik bitümlü membran su yalıtımı uygulanırken, kat döşemelerinde asmolen sistemiyle yüksek ses ve ısı yalıtımı sağlandı. Cephede ahşap dokulu ve modern tonlu Metalbond kompozit kaplama, geniş açıklıklı pencere kurgusu ve şık derz profilleriyle modern kentsel silüete prestijli bir imza atıldı.",
       heroImage: "/images/projects/zeytinburnu-g33/01-facade-hero.webp",
       galleryImages: ZEYTINBURNU_GALLERY_IMAGES,
       specifications: [
@@ -1516,16 +1541,16 @@ const CONSTRUCTION_PROJECTS_BY_LOCALE: Record<Locale, ConstructionProjectStudy[]
     {
       slug: "zeytinburnu-seyitnizam-g33",
       code: "01",
-      title: "Zeytinburnu Seyitnizam G33 Residential Project",
+      title: "Zeytinburnu Telsiz G33 Residential Project",
       category: "Urban Regeneration & Modern Living",
       statusLabel: "HANDOVER PHASE · 95% COMPLETE",
-      location: "Seyitnizam, Zeytinburnu / Istanbul",
+      location: "Telsiz, Zeytinburnu / Istanbul",
       year: "2025 – 2026",
       area: "Bespoke Residential & Ground Retail",
       editorialSummary:
         "A turnkey urban transformation milestone in central Istanbul: from surgical rooftop demolition to seismic-grade raft foundations, insulated ribbed slabs, and a striking timber-accented composite facade.",
       architecturalBrief:
-        "Demonstrating the full turnkey engineering mastery of Genç Group İnşaat, Seyitnizam G33 replaced an obsolete structure in a dense urban neighborhood. The site team executed precision rooftop demolition with dust suppression water misting between adjacent party walls. Following ground stabilization and blinding concrete, a heavy-duty dual-mesh raft foundation was engineered to strict seismic codes. Below-grade perimeter walls received multi-layer SIM Penguen polymer waterproofing. Upper floors were constructed using lightweight insulated joist (asmolen) slab plates for thermal and acoustic isolation. The project is crowned with a modern rainscreen Metalbond composite facade with woodgrain textures and crisp architectural reveals.",
+        "Demonstrating the full turnkey engineering mastery of Genç Group İnşaat, Telsiz G33 replaced an obsolete structure in a dense urban neighborhood. The site team executed precision rooftop demolition with dust suppression water misting between adjacent party walls. Following ground stabilization and blinding concrete, a heavy-duty dual-mesh raft foundation was engineered to strict seismic codes. Below-grade perimeter walls received multi-layer SIM Penguen polymer waterproofing. Upper floors were constructed using lightweight insulated joist (asmolen) slab plates for thermal and acoustic isolation. The project is crowned with a modern rainscreen Metalbond composite facade with woodgrain textures and crisp architectural reveals.",
       heroImage: "/images/projects/zeytinburnu-g33/01-facade-hero.webp",
       galleryImages: ZEYTINBURNU_GALLERY_IMAGES,
       specifications: [
@@ -1593,16 +1618,16 @@ const CONSTRUCTION_PROJECTS_BY_LOCALE: Record<Locale, ConstructionProjectStudy[]
     {
       slug: "zeytinburnu-seyitnizam-g33",
       code: "01",
-      title: "مشروع زيتين بورنو سيت نظام G33 السكني",
+      title: "مشروع زيتين بورنو تلسيز G33 السكني",
       category: "إعادة إعمار حضري ومبنى سكني عصري",
       statusLabel: "قيد التسليم · نسبة الإنجاز 95%",
-      location: "حي سيت نظام، زيتين بورنو / إسطنبول",
+      location: "حي تلسيز، زيتين بورنو / إسطنبول",
       year: "2025 – 2026",
       area: "سكني وتجاري مستقل",
       editorialSummary:
         "صرح سكني حديث في قلب زيتين بورنو بإسطنبول، بدأ بهدم هندسي آمن لمبنى قديم، وشُيّد بأساسات حصيرية زلزالية وأسقف هوردي عازلة، وتُوج بواجهة ألمنيوم مركبة فاخرة بتأثيرات خشبية عصرية.",
       architecturalBrief:
-        "يجسد مشروع Seyitnizam G33 الكفاءة الهندسية والتنفيذية لشركة Genç Group İnşaat في مشاريع التحول الحضري (Kentsel Dönüşüm). انطلقت الأعمال بعملية هدم دقيقة نُفذت من أعلى السطح باستخدام تقنيات رشاشات المياه لتخميد الأتربة وحماية المباني الملاصقة. تلى ذلك أعمال الحفريات العميقة وصب خرسانة النظافة وتجهيز شبكة حديد تسليح مزدوجة للأساس الحصيري (Radye Temel) بمطابقة كود الزلازل التركي. كما تم عزل جدران القبو بأغشية SIM Penguen البيتومينية المعتمدة، واستخدام أسقف الهوردي الخفيفة (Asmolen EPS) لتحقيق أعلى عزل صوتي وحراري وتقليل أحمال الزلازل، وصولاً لتركيب واجهات الكومبوزيت الفاخرة المقاومة للتقلبات الجوية.",
+        "يجسد مشروع Telsiz G33 الكفاءة الهندسية والتنفيذية لشركة Genç Group İnşaat في مشاريع التحول الحضري (Kentsel Dönüşüm). انطلقت الأعمال بعملية هدم دقيقة نُفذت من أعلى السطح باستخدام تقنيات رشاشات المياه لتخميد الأتربة وحماية المباني الملاصقة. تلى ذلك أعمال الحفريات العميقة وصب خرسانة النظافة وتجهيز شبكة حديد تسليح مزدوجة للأساس الحصيري (Radye Temel) بمطابقة كود الزلازل التركي. كما تم عزل جدران القبو بأغشية SIM Penguen البيتومينية المعتمدة، واستخدام أسقف الهوردي الخفيفة (Asmolen EPS) لتحقيق أعلى عزل صوتي وحراري وتقليل أحمال الزلازل، وصولاً لتركيب واجهات الكومبوزيت الفاخرة المقاومة للتقلبات الجوية.",
       heroImage: "/images/projects/zeytinburnu-g33/01-facade-hero.webp",
       galleryImages: ZEYTINBURNU_GALLERY_IMAGES,
       specifications: [
