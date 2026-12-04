@@ -44,7 +44,7 @@ export function BrandStatementSection() {
             <span className="block">{t.manifesto.line1}</span>
           </EditorialReveal>
           <EditorialReveal delay={0.12}>
-            <span className="block text-[#D8D3C7] mt-2 sm:mt-3">
+            <span className="block mt-2 sm:mt-3">
               {t.manifesto.line2}
             </span>
           </EditorialReveal>

@@ -175,7 +175,6 @@
 .case-study .material-story h2 em,
 .case-study .process h2 em,
 .case-study .closing h2 em {
-  color: var(--bronze-light);
   font-weight: 500;
   font-style: italic;
 }
@@ -423,12 +422,6 @@
   font-weight: 500;
   letter-spacing: -0.05em;
   line-height: 1.02;
-}
-
-.case-study .approach h2 em,
-.case-study .material-story h2 em,
-.case-study .process h2 em {
-  color: #9f7b4f;
 }
 
 .case-study .approach__copy {
