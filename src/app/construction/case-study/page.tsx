@@ -9,6 +9,10 @@ export const metadata: Metadata = constructMetadata({
     "Yazılım mühendisi Hamed Mohamed tarafından geliştirilen etkileşimli 3D ve AI destekli mekânsal mimari konsept stüdyosu ve web teknolojileri vaka çalışması.",
   path: "/construction/case-study",
   ogImage: "/images/hero-construction.png",
+  // Same CaseStudyView as /case-study, which is the canonical URL linked
+  // from the footer and the project page. This duplicate path stays
+  // reachable but out of the index.
+  noIndex: true,
 });
 
 export default function CaseStudyPage() {

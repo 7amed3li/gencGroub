@@ -12,6 +12,7 @@ import {
   PlayIcon,
   PauseIcon,
   CompareSliderIcon,
+  SearchIcon,
 } from "@/components/ui/Icons";
 import { ArchitecturalCornerTicks } from "@/components/ui/StoryScrollArchitecture";
 import type {
@@ -514,7 +515,7 @@ export function ProjectTransformationStory({
 
                   {/* Tap to Enlarge Tooltip */}
                   <div className="absolute bottom-2.5 end-2.5 z-10 px-2.5 py-1 bg-black/80 backdrop-blur-sm text-[11px] text-[#D8D3C7] pointer-events-none flex items-center gap-1.5">
-                    <span>🔍</span>
+                    <SearchIcon className="h-3.5 w-3.5 shrink-0" />
                     <span>{c.enlargeHint}</span>
                   </div>
                 </div>

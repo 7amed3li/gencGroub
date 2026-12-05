@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon, ArrowUpRightIcon, MapPinIcon } from "@/components/ui/Icons";
+import { ArrowRightIcon, ArrowUpRightIcon, MapPinIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import {
   getConstructionServices,
   getConstructionProjects,
@@ -158,6 +158,82 @@ export function ConstructionPageClient() {
                 </p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4b. Yarısı Bizden state support */}
+      <section
+        aria-labelledby="yarisi-bizden-heading"
+        className="section-padding border-b border-[#D8D3C7] bg-[#45483F] text-[#F3F0E8]"
+      >
+        <div className="container-editorial">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div className="lg:col-span-5 space-y-4">
+              <p className="text-xs uppercase tracking-[0.22em] text-[#D8D3C7]">
+                {t.constructionPage.ybOverline}
+              </p>
+              <h2
+                id="yarisi-bizden-heading"
+                className="font-display-editorial text-4xl sm:text-5xl text-[#F3F0E8] leading-[1.08]"
+              >
+                {t.constructionPage.ybHeadline}
+              </h2>
+              <p className="text-sm text-[#D8D3C7] leading-relaxed">
+                {t.constructionPage.ybDeadline}
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 space-y-6">
+              <p className="font-display-editorial text-2xl sm:text-3xl leading-[1.3] text-[#F3F0E8]">
+                {t.constructionPage.ybLead}
+              </p>
+
+              <div className="grid grid-cols-3 gap-6 border-t border-[#D8D3C7]/20 pt-6">
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#D8D3C7]">
+                    {t.constructionPage.ybGrantLabel}
+                  </p>
+                  <p className="font-display-editorial text-2xl sm:text-3xl text-[#F3F0E8] mt-1">
+                    {t.constructionPage.ybGrantValue}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#D8D3C7]">
+                    {t.constructionPage.ybLoanLabel}
+                  </p>
+                  <p className="font-display-editorial text-2xl sm:text-3xl text-[#F3F0E8] mt-1">
+                    {t.constructionPage.ybLoanValue}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#D8D3C7]">
+                    {t.constructionPage.ybMovingLabel}
+                  </p>
+                  <p className="font-display-editorial text-2xl sm:text-3xl text-[#F3F0E8] mt-1">
+                    {t.constructionPage.ybMovingValue}
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-base font-light leading-relaxed text-[#D8D3C7]">
+                {t.constructionPage.ybTotal}. {t.constructionPage.ybProof}
+              </p>
+
+              <a
+                href={BRAND_INFO.constructionDivision.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 bg-[#F3F0E8] text-[#45483F] px-7 py-4 text-xs font-semibold uppercase tracking-[0.18em] transition-colors hover:bg-[#D8D3C7]"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                <span>{t.constructionPage.ybCta}</span>
+              </a>
+
+              <p className="text-xs text-[#D8D3C7]/70 leading-relaxed">
+                {t.constructionPage.ybSource}
+              </p>
+            </div>
           </div>
         </div>
       </section>

@@ -4,8 +4,9 @@ import { AUTOMOTIVE_SERVICE_PAGES } from "@/content/automotiveServicePages";
 
 /**
  * Only indexable, canonical URLs on the official domain.
- * Construction project pages are intentionally excluded (noindex) until
- * verified project data (location, year, scope, original photos) is provided.
+ * The verified Telsiz project page is included. Unverified concept
+ * project pages stay out of the sitemap and carry noindex until real
+ * project data (location, year, scope, original photos) is provided.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(CONTENT_LAST_UPDATED);
@@ -21,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/construction", priority: 0.8 },
     { path: "/construction/projects", priority: 0.8 },
     { path: "/construction/projects/zeytinburnu-seyitnizam-g33", priority: 0.85 },
+    { path: "/case-study", priority: 0.5 },
     { path: "/about", priority: 0.5 },
     { path: "/contact", priority: 0.7 },
   ];

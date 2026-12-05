@@ -1265,6 +1265,24 @@ export const UI_DICTIONARY = {
       projectsOverline: "Seçili Projeler",
       projectsHeadline: "Mimari Proje Portfolyosu.",
       allProjectsLink: "Tüm Projeleri İncele",
+      ybOverline: "Yarısı Bizden · Devlet Desteği",
+      ybHeadline: "Riskli Binanızın Dönüşümü İçin Devlet Desteğinden Yararlanın.",
+      ybLead:
+        "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'nın İstanbul için Yarısı Bizden Kampanyası kapsamında, bina bazlı dönüşümde her konut için 875 bin TL hibe, 875 bin TL kredi ve 125 bin TL taşınma desteği veriliyor. Toplam destek 1 milyon 875 bin TL.",
+      ybGrantLabel: "Hibe",
+      ybGrantValue: "875 bin TL",
+      ybLoanLabel: "Kredi",
+      ybLoanValue: "875 bin TL",
+      ybMovingLabel: "Taşınma Desteği",
+      ybMovingValue: "125 bin TL",
+      ybTotal: "Toplam destek: 1 milyon 875 bin TL",
+      ybDeadline:
+        "Son gün: 31 Aralık 2026. Bu tarihe kadar riskli yapı ilan edilen tüm bağımsız bölümler kampanyadan faydalanabiliyor.",
+      ybProof:
+        "Bugüne kadar 80 binden fazla bağımsız bölümün dönüşümüne destek sağlandı.",
+      ybSource:
+        "Kaynak: Çevre, Şehircilik ve İklim Değişikliği Bakanlığı, csb.gov.tr, Aralık 2026. Tutarlar ve koşullar Bakanlığın duyurularına göre değişebilir.",
+      ybCta: "Riskli yapınız için görüşelim",
     },
     aboutPage: {
       overline: "Hakkımızda",
@@ -1495,6 +1513,24 @@ export const UI_DICTIONARY = {
       projectsOverline: "Selected Projects",
       projectsHeadline: "Architectural Project Portfolio.",
       allProjectsLink: "View All Projects",
+      ybOverline: "Yarısı Bizden · State Support",
+      ybHeadline: "Use the State Support for Your Risky Building's Transformation.",
+      ybLead:
+        "Under the Ministry of Environment, Urbanisation and Climate Change's Yarısı Bizden campaign for Istanbul, building-based transformation support per home is 875,000 TL in grants, 875,000 TL in loans and 125,000 TL in moving support. Total support: 1,875,000 TL.",
+      ybGrantLabel: "Grant",
+      ybGrantValue: "875,000 TL",
+      ybLoanLabel: "Loan",
+      ybLoanValue: "875,000 TL",
+      ybMovingLabel: "Moving Support",
+      ybMovingValue: "125,000 TL",
+      ybTotal: "Total support: 1,875,000 TL",
+      ybDeadline:
+        "Deadline: 31 December 2026. Every unit declared a risky building by that date can benefit from the campaign.",
+      ybProof:
+        "More than 80,000 units have received transformation support through the campaign so far.",
+      ybSource:
+        "Source: Ministry of Environment, Urbanisation and Climate Change, csb.gov.tr, December 2026. Amounts and conditions follow the Ministry's announcements.",
+      ybCta: "Talk to us about your risky building",
     },
     aboutPage: {
       overline: "About Us",
@@ -1725,6 +1761,24 @@ export const UI_DICTIONARY = {
       projectsOverline: "مشاريع مختارة",
       projectsHeadline: "محفظة المشاريع المعمارية.",
       allProjectsLink: "استعراض جميع المشاريع",
+      ybOverline: "نصفها علينا · دعم حكومي",
+      ybHeadline: "استفد من الدعم الحكومي لتحويل مبناك المعرّض للخطر.",
+      ybLead:
+        "في إطار حملة «نصفها علينا» التي أطلقتها وزارة البيئة والتخطيط العمراني وتغيّر المناخ في إسطنبول، يبلغ دعم التحويل لكل مسكن 875 ألف ليرة منحة و875 ألف ليرة قرضاً و125 ألف ليرة بدل انتقال، بإجمالي مليون و875 ألف ليرة.",
+      ybGrantLabel: "منحة",
+      ybGrantValue: "875 ألف ليرة",
+      ybLoanLabel: "قرض",
+      ybLoanValue: "875 ألف ليرة",
+      ybMovingLabel: "بدل انتقال",
+      ybMovingValue: "125 ألف ليرة",
+      ybTotal: "إجمالي الدعم: مليون و875 ألف ليرة",
+      ybDeadline:
+        "آخر موعد: 31 ديسمبر 2026. كل الوحدات المعلنة مبانٍ معرّضة للخطر حتى ذلك التاريخ يمكنها الاستفادة من الحملة.",
+      ybProof:
+        "حتى الآن، استفادت أكثر من 80 ألف وحدة من دعم التحويل عبر الحملة.",
+      ybSource:
+        "المصدر: وزارة البيئة والتخطيط العمراني وتغيّر المناخ، csb.gov.tr، ديسمبر 2026. المبالغ والشروط وفق إعلانات الوزارة.",
+      ybCta: "تحدث معنا عن مبناك المعرّض للخطر",
     },
     aboutPage: {
       overline: "من نحن",

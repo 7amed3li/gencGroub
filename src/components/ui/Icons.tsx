@@ -21,6 +21,7 @@ import {
   RiCheckboxCircleLine,
   RiPlayLine,
   RiPauseLine,
+  RiSearchLine,
 } from "react-icons/ri";
 
 export {
@@ -45,6 +46,7 @@ export {
   RiCheckboxCircleLine as SuccessCircleIcon,
   RiPlayLine as PlayIcon,
   RiPauseLine as PauseIcon,
+  RiSearchLine as SearchIcon,
 };
 
 /**
