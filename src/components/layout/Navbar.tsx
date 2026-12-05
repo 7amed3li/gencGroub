@@ -254,7 +254,18 @@ export function Navbar() {
                         >
                           <span className="inline-flex items-center gap-2.5">
                             <Flag className="h-3.5 w-5 shrink-0 rounded-[1px] shadow-xs" />
-                            <span>{fullName}</span>
+                            <span
+                              style={
+                                code === "ar"
+                                  ? {
+                                      fontFamily:
+                                        "var(--font-arabic), var(--font-sans)",
+                                    }
+                                  : undefined
+                              }
+                            >
+                              {fullName}
+                            </span>
                           </span>
                           {active ? (
                             <CheckIcon className="h-3.5 w-3.5 text-[#45483F]" />
