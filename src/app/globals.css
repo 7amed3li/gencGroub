@@ -67,6 +67,25 @@ html {
   line-height: 1.25;
 }
 
+/* In RTL, utility font classes that pin Latin-only stacks must fall back
+   to the Arabic font first. Without this, Arabic strings in badges
+   (font-mono), buttons and the language menu (font-sans) render as empty
+   boxes, because Plus Jakarta Sans and the monospace stack carry no
+   Arabic glyphs. Follows the same pattern as .font-display-editorial
+   above. */
+[dir="rtl"] .font-mono {
+  font-family: var(--font-arabic), ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+[dir="rtl"] .font-sans {
+  font-family: var(--font-arabic), var(--font-sans);
+}
+
+[dir="rtl"] .font-serif {
+  font-family: var(--font-arabic), var(--font-serif);
+}
+
 body {
   min-height: 100vh;
   overflow-x: hidden;
