@@ -11,7 +11,7 @@ export const SITE_URL = (
 export const SITE_NAME = "Genç Group";
 
 /** Fixed content date used for sitemap lastmod (update when content changes). */
-export const CONTENT_LAST_UPDATED = "2026-12-05";
+export const CONTENT_LAST_UPDATED = "2026-12-06";
 
 interface PageSEOProps {
   /** Full, final <title>. No suffix is appended automatically. */

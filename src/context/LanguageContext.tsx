@@ -1277,11 +1277,11 @@ export const UI_DICTIONARY = {
       ybMovingValue: "125 bin TL",
       ybTotal: "Toplam destek: 1 milyon 875 bin TL",
       ybDeadline:
-        "Son gün: 31 Aralık 2026. Bu tarihe kadar riskli yapı ilan edilen tüm bağımsız bölümler kampanyadan faydalanabiliyor.",
+        "Son gün: 31 Aralık 2027. Bu tarihe kadar riskli yapı ilan edilen tüm bağımsız bölümler kampanyadan faydalanabiliyor.",
       ybProof:
         "Bugüne kadar 80 binden fazla bağımsız bölümün dönüşümüne destek sağlandı.",
       ybSource:
-        "Kaynak: Çevre, Şehircilik ve İklim Değişikliği Bakanlığı, csb.gov.tr, Aralık 2026. Tutarlar ve koşullar Bakanlığın duyurularına göre değişebilir.",
+        "Kaynak: Çevre, Şehircilik ve İklim Değişikliği Bakanlığı, csb.gov.tr. Kampanya süresi, Ekim 2026'da Resmî Gazete'de yayımlanan Cumhurbaşkanı Kararı ile 31 Aralık 2027'ye uzatıldı. Tutarlar ve koşullar Bakanlığın duyurularına göre değişebilir.",
       ybCta: "Riskli yapınız için görüşelim",
     },
     aboutPage: {
@@ -1525,11 +1525,11 @@ export const UI_DICTIONARY = {
       ybMovingValue: "125,000 TL",
       ybTotal: "Total support: 1,875,000 TL",
       ybDeadline:
-        "Deadline: 31 December 2026. Every unit declared a risky building by that date can benefit from the campaign.",
+        "Deadline: 31 December 2027. Every unit declared a risky building by that date can benefit from the campaign.",
       ybProof:
         "More than 80,000 units have received transformation support through the campaign so far.",
       ybSource:
-        "Source: Ministry of Environment, Urbanisation and Climate Change, csb.gov.tr, December 2026. Amounts and conditions follow the Ministry's announcements.",
+        "Source: Ministry of Environment, Urbanisation and Climate Change, csb.gov.tr. The campaign period was extended to 31 December 2027 by a Presidential Decision published in the Official Gazette in October 2026. Amounts and conditions follow the Ministry's announcements.",
       ybCta: "Talk to us about your risky building",
     },
     aboutPage: {
@@ -1773,11 +1773,11 @@ export const UI_DICTIONARY = {
       ybMovingValue: "125 ألف ليرة",
       ybTotal: "إجمالي الدعم: مليون و875 ألف ليرة",
       ybDeadline:
-        "آخر موعد: 31 ديسمبر 2026. كل الوحدات المعلنة مبانٍ معرّضة للخطر حتى ذلك التاريخ يمكنها الاستفادة من الحملة.",
+        "آخر موعد: 31 ديسمبر 2027. كل الوحدات المعلنة مبانٍ معرّضة للخطر حتى ذلك التاريخ يمكنها الاستفادة من الحملة.",
       ybProof:
         "حتى الآن، استفادت أكثر من 80 ألف وحدة من دعم التحويل عبر الحملة.",
       ybSource:
-        "المصدر: وزارة البيئة والتخطيط العمراني وتغيّر المناخ، csb.gov.tr، ديسمبر 2026. المبالغ والشروط وفق إعلانات الوزارة.",
+        "المصدر: وزارة البيئة والتخطيط العمراني وتغيّر المناخ، csb.gov.tr. تم تمديد مدة الحملة حتى 31 ديسمبر 2027 بموجب قرار رئاسي نُشر في الجريدة الرسمية في أكتوبر 2026. المبالغ والشروط وفق إعلانات الوزارة.",
       ybCta: "تحدث معنا عن مبناك المعرّض للخطر",
     },
     aboutPage: {
