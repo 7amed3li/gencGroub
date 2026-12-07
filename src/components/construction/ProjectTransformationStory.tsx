@@ -484,7 +484,7 @@ export function ProjectTransformationStory({
 
                     <div>
                       <p className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] text-[#8E9A7C] font-semibold">
-                        {c.stageLabel} {stage.number} · {stage.badge}
+                        {stage.badge}
                       </p>
                       <h3 className="font-display-editorial text-lg sm:text-2xl text-[#F3F0E8] font-bold leading-snug mt-0.5">
                         {stage.title}
