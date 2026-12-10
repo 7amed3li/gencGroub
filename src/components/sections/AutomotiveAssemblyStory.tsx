@@ -162,7 +162,7 @@ export function AutomotiveAssemblyStory() {
                   >
                     <Image
                       src="/images/exploded-automotive-4k.jpg"
-                      alt="Otomotiv Şasi ve Altyapı"
+                      alt={locale === "ar" ? "هيكل السيارة وأجزاؤها السفلية" : locale === "en" ? "Automotive chassis and underbody" : "Otomotiv Şasi ve Altyapı"}
                       fill
                       priority
                       className="object-cover object-center"
@@ -179,7 +179,7 @@ export function AutomotiveAssemblyStory() {
                   >
                     <Image
                       src="/images/exploded-automotive-4k.jpg"
-                      alt="Kaporta ve Gövde Panelleri"
+                      alt={locale === "ar" ? "أعمال الهيكل وألواح جسم السيارة" : locale === "en" ? "Bodywork and body panels" : "Kaporta ve Gövde Panelleri"}
                       fill
                       className="object-cover object-center"
                     />
@@ -203,7 +203,7 @@ export function AutomotiveAssemblyStory() {
                   >
                     <Image
                       src="/images/hero-automotive.png"
-                      alt="AutoClub Merter Kusursuz Teslimat"
+                      alt={locale === "ar" ? "تسليم AutoClub Merter بلا عيوب" : locale === "en" ? "AutoClub Merter flawless delivery" : "AutoClub Merter Kusursuz Teslimat"}
                       fill
                       className="object-cover object-center"
                     />

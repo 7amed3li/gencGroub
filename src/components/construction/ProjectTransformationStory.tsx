@@ -641,7 +641,7 @@ export function ProjectTransformationStory({
               <div className="relative w-full h-full">
                 <Image
                   src={lightboxImage}
-                  alt="High resolution inspection"
+                  alt={locale === "ar" ? "معاينة عالية الدقة" : locale === "en" ? "High resolution inspection" : "Yüksek çözünürlüklü inceleme"}
                   fill
                   sizes="100vw"
                   className="object-contain"

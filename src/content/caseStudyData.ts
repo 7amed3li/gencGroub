@@ -183,7 +183,7 @@ export const caseStudyTranslations: Record<Language, CaseStudyTranslation> = {
       meeting: "Projenizi konuşalım",
       city: "HAMED MOHAMED · 2026",
       visual: "KONSEPT & GELİŞTİRME",
-      scroll: "SCROLL TO EXPLORE",
+      scroll: "KEŞFETMEK İÇİN KAYDIRIN",
     },
     project: {
       aria: "Konsept bilgileri",

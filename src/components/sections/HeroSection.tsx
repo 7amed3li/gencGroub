@@ -36,7 +36,7 @@ export function HeroSection() {
         >
           <Image
             src="/images/atelier-daylight.jpg"
-            alt="Genç Group, Otomotiv ve Mimari Yapı"
+            alt={locale === "ar" ? "Genç Group، السيارات والإنشاءات المعمارية" : locale === "en" ? "Genç Group, automotive and architectural construction" : "Genç Group, Otomotiv ve Mimari Yapı"}
             fill
             priority
             sizes="100vw"

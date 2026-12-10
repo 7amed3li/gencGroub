@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { constructMetadata } from "@/lib/seo";
 import { isLocale } from "@/lib/i18n";
-import { CONSTRUCTION_PROJECT_STUDIES } from "@/content/siteData";
+import { CONSTRUCTION_PROJECT_STUDIES, getConstructionProjects } from "@/content/siteData";
 import { ProjectDetailPageClient } from "@/components/pages/ProjectDetailPageClient";
 
 interface ProjectDetailPageProps {
@@ -20,7 +20,10 @@ export async function generateMetadata({
   params,
 }: ProjectDetailPageProps): Promise<Metadata> {
   const { locale, slug } = await params;
-  const project = CONSTRUCTION_PROJECT_STUDIES.find((p) => p.slug === slug);
+  const project =
+    getConstructionProjects(isLocale(locale) ? locale : "tr").find(
+      (p) => p.slug === slug
+    ) ?? CONSTRUCTION_PROJECT_STUDIES.find((p) => p.slug === slug);
 
   if (!project) {
     return constructMetadata({

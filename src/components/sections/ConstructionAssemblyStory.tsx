@@ -99,7 +99,7 @@ export function ConstructionAssemblyStory() {
                   >
                     <Image
                       src="/images/exploded-architecture-4k.jpg"
-                      alt="Traverten Kaide ve Radye Temel"
+                      alt={locale === "ar" ? "قاعدة الترافرتين والأساس الحصيري" : locale === "en" ? "Travertine plinth and raft foundation" : "Traverten Kaide ve Radye Temel"}
                       fill
                       priority
                       className="object-cover object-center"
@@ -118,7 +118,7 @@ export function ConstructionAssemblyStory() {
                   >
                     <Image
                       src="/images/exploded-architecture-4k.jpg"
-                      alt="Taşıyıcı Brüt Beton Kolonlar ve Cam Cephe"
+                      alt={locale === "ar" ? "أعمدة خرسانية حاملة وواجهة زجاجية" : locale === "en" ? "Load-bearing exposed concrete columns and glass facade" : "Taşıyıcı Brüt Beton Kolonlar ve Cam Cephe"}
                       fill
                       className="object-cover object-center"
                     />
@@ -135,7 +135,7 @@ export function ConstructionAssemblyStory() {
                   >
                     <Image
                       src="/images/exploded-architecture-4k.jpg"
-                      alt="Konsol Teras ve Üst Çatı Döşemesi"
+                      alt={locale === "ar" ? "شرفة ناتئة وبلاطة السطح" : locale === "en" ? "Cantilever terrace and roof slab" : "Konsol Teras ve Üst Çatı Döşemesi"}
                       fill
                       className="object-cover object-center"
                     />

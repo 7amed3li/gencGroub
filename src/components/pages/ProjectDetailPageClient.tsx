@@ -302,7 +302,7 @@ export function ProjectDetailPageClient({ slug }: { slug: string }) {
               <div className="relative w-full h-full">
                 <Image
                   src={activeGalleryModal}
-                  alt="Gallery inspection view"
+                  alt={locale === "ar" ? "عرض معاينة المعرض" : locale === "en" ? "Gallery inspection view" : "Galeri inceleme görünümü"}
                   fill
                   sizes="100vw"
                   className="object-contain"

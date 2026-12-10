@@ -157,7 +157,7 @@ export function Navbar() {
 
           {/* Desktop Navigation */}
           <nav
-            aria-label="Primary Navigation"
+            aria-label={locale === "ar" ? "التنقل الرئيسي" : locale === "en" ? "Primary navigation" : "Ana gezinme"}
             className="hidden lg:flex items-center gap-10"
           >
             {PRIMARY_NAV.slice(0, 3).map((item) => {

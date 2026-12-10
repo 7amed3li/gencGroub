@@ -61,7 +61,7 @@ export function ArchitecturalCornerTicks({
  * Fixed Top Progress Hairline + Side Interactive Story Chapter Spine
  */
 export function StoryProgressSpine() {
-  const { t, isRtl } = useLanguage();
+  const { t, isRtl, locale } = useLanguage();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 110,
@@ -109,7 +109,7 @@ export function StoryProgressSpine() {
 
       {/* Side Editorial Chapter Navigator (Desktop) */}
       <aside
-        aria-label="Story Navigation"
+        aria-label={locale === "ar" ? "التنقل بين الأقسام" : locale === "en" ? "Story navigation" : "Bölüm gezinmesi"}
         className={cn(
           "fixed top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col gap-3 pointer-events-auto",
           isRtl ? "left-6 items-start" : "right-6 items-end"

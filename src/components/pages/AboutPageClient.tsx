@@ -379,7 +379,7 @@ export function AboutPageClient() {
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#D8D3C7]">
                   <Image
                     src="/images/atelier-daylight.jpg"
-                    alt="AutoClub Merter, Yüzey ve Karoser Atölyesi"
+                    alt={locale === "ar" ? "ورشة AutoClub Merter للهياكل والطلاء" : locale === "en" ? "AutoClub Merter, bodywork and paint workshop" : "AutoClub Merter, Yüzey ve Karoser Atölyesi"}
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -430,7 +430,7 @@ export function AboutPageClient() {
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#D8D3C7]">
                   <Image
                     src="/images/projects/zeytinburnu-g33/01-facade-hero.webp"
-                    alt="Genç Group İnşaat, Zeytinburnu Telsiz Mahallesi Projesi"
+                    alt={locale === "ar" ? "مشروع Genç Group İnşaat في حي تلسيز بزيتين بورنو" : locale === "en" ? "Genç Group İnşaat, Zeytinburnu Telsiz District project" : "Genç Group İnşaat, Zeytinburnu Telsiz Mahallesi Projesi"}
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"

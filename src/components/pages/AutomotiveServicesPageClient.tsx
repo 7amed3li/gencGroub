@@ -16,6 +16,7 @@ const COPY = {
       "Her araç müdahalesi; yüzey analizi, doğru ekipman seçimi ve aracın orijinal değerini koruma prensibiyle yürütülür.",
     ctaTitle: "Aracınız İçin Ön Değerlendirme Talep Edin",
     ctaBtn: "İletişime Geçin",
+    servicesNav: "Hizmet sayfaları",
   },
   en: {
     headline: "Bodywork, Refinishing & Paintless Dent Repair Solutions.",
@@ -23,6 +24,7 @@ const COPY = {
       "Every vehicle intervention is guided by optical surface analysis, specialized equipment, and preserving original factory value.",
     ctaTitle: "Request a Preliminary Assessment for Your Vehicle",
     ctaBtn: "Get in Touch",
+    servicesNav: "Service pages",
   },
   ar: {
     headline: "حلول إصلاح الهياكل، الطلاء وإصلاح الصدمات بدون طلاء.",
@@ -30,6 +32,7 @@ const COPY = {
       "يتم تنفيذ كل تدخل فني عبر تحليل دقيق للسطح، واختيار المعدات المتخصصة، ومبدأ الحفاظ على القيمة الأصلية للسيارة.",
     ctaTitle: "اطلب تقييماً أولياً لسيارتك",
     ctaBtn: "تواصل معنا",
+    servicesNav: "صفحات الخدمات",
   },
 } as const;
 
@@ -59,7 +62,7 @@ export function AutomotiveServicesPageClient() {
             </p>
           </div>
 
-          <nav aria-label="Hizmet sayfaları" className="mt-10">
+          <nav aria-label={c.servicesNav} className="mt-10">
             <ul className="flex flex-wrap gap-3">
               {AUTOMOTIVE_SERVICE_PAGES.map((p) => (
                 <li key={p.slug}>
