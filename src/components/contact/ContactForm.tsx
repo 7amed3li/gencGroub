@@ -91,7 +91,7 @@ export function ContactForm({
     const divisionLabel =
       values.division === "automotive" ? "AutoClub Merter" : "Genç Group İnşaat";
     const text = [
-      `Web sitesi iletişim formu — ${divisionLabel}`,
+      `Web sitesi iletişim formu, ${divisionLabel}`,
       `Ad Soyad: ${values.fullName}`,
       `Telefon: ${values.phone}`,
       values.email ? `E-posta: ${values.email}` : null,
@@ -133,7 +133,7 @@ export function ContactForm({
               ? "AutoClub Merter"
               : "Genç Group İnşaat"}
           </strong>{" "}
-          — {HANDOFF_NOTE[submittedData.division][locale]}
+         , {HANDOFF_NOTE[submittedData.division][locale]}
         </p>
 
         <button

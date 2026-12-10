@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import type { Locale } from "@/content/siteData";
+import { LOCALES, DEFAULT_LOCALE, localePath, OG_LOCALE } from "@/lib/i18n";
 
 /**
  * Official canonical domain (confirmed by owner; gencgroup.com.tr does not resolve).
@@ -21,6 +23,10 @@ interface PageSEOProps {
   ogImage?: string;
   /** Set to true for pages that must not be indexed (e.g. unverified content). */
   noIndex?: boolean;
+  /** Page locale; canonical and hreflang point at locale-prefixed URLs. */
+  locale?: Locale;
+  /** Locales this page truly exists in (default: all). Turkish-only pages pass ["tr"]. */
+  availableLocales?: Locale[];
 }
 
 export function absoluteUrl(path = "/") {
@@ -33,8 +39,15 @@ export function constructMetadata({
   path = "/",
   ogImage = "/images/hero-automotive.png",
   noIndex = false,
+  locale = DEFAULT_LOCALE,
+  availableLocales = LOCALES,
 }: PageSEOProps): Metadata {
-  const canonicalUrl = absoluteUrl(path);
+  const canonicalUrl = absoluteUrl(localePath(locale, path));
+  const languages: Record<string, string> = {};
+  for (const l of availableLocales) {
+    languages[l] = absoluteUrl(localePath(l, path));
+  }
+  languages["x-default"] = absoluteUrl(localePath(DEFAULT_LOCALE, path));
 
   return {
     title,
@@ -42,19 +55,14 @@ export function constructMetadata({
     metadataBase: new URL(SITE_URL),
     alternates: {
       canonical: canonicalUrl,
-      languages: {
-        "tr": canonicalUrl,
-        "en": canonicalUrl,
-        "ar": canonicalUrl,
-        "x-default": canonicalUrl,
-      },
+      languages,
     },
     openGraph: {
       title,
       description,
       url: canonicalUrl,
       siteName: SITE_NAME,
-      locale: "tr_TR",
+      locale: OG_LOCALE[locale],
       type: "website",
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
     },
@@ -71,7 +79,7 @@ export function constructMetadata({
 }
 
 /* ------------------------------------------------------------------ */
-/* Structured data — only facts that are visible on the site.          */
+/* Structured data, only facts that are visible on the site.          */
 /* No ratings, reviews, opening hours or geo until owner confirms.    */
 /* ------------------------------------------------------------------ */
 

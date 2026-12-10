@@ -9,7 +9,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
 
 export function SplitBusinessSection() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const [activeSide, setActiveSide] = useState<
     "automotive" | "construction" | null
   >(null);
@@ -40,14 +40,14 @@ export function SplitBusinessSection() {
         </div>
       </div>
 
-      {/* Interactive Split-Screen Panels — Framed Cards on Mobile, Split Screen on Desktop */}
+      {/* Interactive Split-Screen Panels, Framed Cards on Mobile, Split Screen on Desktop */}
       <div
         className="flex flex-col lg:flex-row lg:h-[78vh] lg:max-h-[820px] w-full gap-5 lg:gap-0 px-5 sm:px-8 lg:px-0 overflow-hidden"
         onMouseLeave={() => setActiveSide(null)}
       >
-        {/* PANEL 1: AUTOMOTIVE — AUTOCLUB MERTER */}
+        {/* PANEL 1: AUTOMOTIVE, AUTOCLUB MERTER */}
         <Link
-          href="/automotive"
+          href={`/${locale}/automotive`}
           onMouseEnter={() => setActiveSide("automotive")}
           onFocus={() => setActiveSide("automotive")}
           className={cn(
@@ -87,9 +87,9 @@ export function SplitBusinessSection() {
           </div>
         </Link>
 
-        {/* PANEL 2: CONSTRUCTION — GENÇ GROUP İNŞAAT */}
+        {/* PANEL 2: CONSTRUCTION, GENÇ GROUP İNŞAAT */}
         <Link
-          href="/construction"
+          href={`/${locale}/construction`}
           onMouseEnter={() => setActiveSide("construction")}
           onFocus={() => setActiveSide("construction")}
           className={cn(

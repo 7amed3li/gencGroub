@@ -93,7 +93,7 @@ export function ContactCTASection() {
             </a>
 
             <Link
-              href="/contact?division=construction"
+              href={`/${locale}/contact?division=construction`}
               className="group flex items-center justify-between gap-3 border border-[#45483F]/35 bg-[#F3F0E8] px-5 sm:px-7 py-4 sm:py-4.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#45483F] transition-colors hover:bg-[#D8D3C7]"
             >
               <span className="truncate">{t.contactCta.consButton}</span>

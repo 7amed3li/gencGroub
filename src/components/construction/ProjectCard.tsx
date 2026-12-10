@@ -18,7 +18,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <article className="group flex flex-col justify-between">
       <div>
-        <Link href={`/construction/projects/${project.slug}`}>
+        <Link href={`/${locale}/construction/projects/${project.slug}`}>
           <div className="luxury-image-frame is-revealed relative aspect-[16/10] w-full overflow-hidden bg-[#D8D3C7] mb-6 shadow-md">
             <ArchitecturalCornerTicks light />
             <Image
@@ -55,7 +55,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </div>
 
           <h3 className="font-display-editorial text-2xl sm:text-3xl text-[#45483F] group-hover:text-[#2F322A] transition-colors leading-[1.16]">
-            <Link href={`/construction/projects/${project.slug}`}>
+            <Link href={`/${locale}/construction/projects/${project.slug}`}>
               {project.title}
             </Link>
           </h3>
@@ -68,7 +68,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
       <div className="pt-6 mt-6 border-t border-[#D8D3C7]">
         <Link
-          href={`/construction/projects/${project.slug}`}
+          href={`/${locale}/construction/projects/${project.slug}`}
           className="link-editorial"
         >
           <span>{t.selectedWorks.viewProject}</span>

@@ -162,7 +162,7 @@ export const FOUNDER_INFO: FounderData = {
   quoteTr:
     "1991 yılında pazar tezgahında öğrendiğim en kıymetli ders şuydu: Gerçek sermaye para değil; verilen söz, ardında durulan iş ve insanlara bırakılan sarsılmaz güvendir. Bugün çelik karkasından radye temeline bir bina yükseltirken de, bir aracın karoserini mikron mikron yenilerken de aynı esnaflık ahlakıyla çalışıyoruz.",
   quoteEn:
-    "The greatest lesson I learned on the market floor in 1991 was simple: true capital is never money—it is keeping your word, standing behind your craftsmanship, and building unshakeable trust. Whether raising a seismic-grade building from its raft foundation or restoring a vehicle's bodywork micron by micron, we operate with that same unwavering tradesman code.",
+    "The greatest lesson I learned on the market floor in 1991 was simple: true capital is never money, it is keeping your word, standing behind your craftsmanship, and building unshakeable trust. Whether raising a seismic-grade building from its raft foundation or restoring a vehicle's bodywork micron by micron, we operate with that same unwavering tradesman code.",
   quoteAr:
     "أعظم درس تعلمته في أسواق التجارة عام 1991 هو أن رأس المال الحقيقي ليس المال، بل هو الالتزام بالكلمة، وإتقان العمل، وبناء ثقة راسخة تدوم عبر الأجيال. واليوم، سواء كنا نشيد مبنى مقاوماً للزلازل من أساساته الحصيرية أو نجدد هيكل سيارة بدقة الميكرون، فإننا نعمل بنفس الانضباط وأخلاق التجارة الصادقة.",
   bioTr: {
@@ -368,7 +368,7 @@ export const BRAND_INFO = {
   primaryMarket: "Türkiye",
   automotiveDivision: {
     name: "AutoClub Merter",
-    officialTitle: "AutoClub Merter — Platform",
+    officialTitle: "AutoClub Merter, Platform",
     logo: "/images/instagram/logo-autoclubmerter.jpg",
     sectorTr: "Otomotiv",
     sectorEn: "Automotive",
@@ -537,7 +537,7 @@ const AUTOMOTIVE_SERVICES_BY_LOCALE: Record<Locale, AutomotiveService[]> = {
       titleEn: "Original Paint Preservation",
       subtitle: "LED Light-Tunnel Surface Calibration Without Touching Factory Paint",
       description:
-        "Parking dents, hail impressions, and minor body creases where the paint surface remains intact are eliminated inside our LED inspection tunnel—preserving 100% of the factory finish alongside multi-stage paint correction.",
+        "Parking dents, hail impressions, and minor body creases where the paint surface remains intact are eliminated inside our LED inspection tunnel, preserving 100% of the factory finish alongside multi-stage paint correction.",
       technicalApproach: [
         "Surface tension mapping under optical LED reflection lines",
         "Millimetric metal memory restoration preserving original clearcoat",
@@ -613,7 +613,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "01",
       category: "LED Stüdyo · PPF & Seramik Zırh",
       vehicle: "Mercedes-AMG GLE Coupe",
-      title: "Mercedes-AMG GLE Coupe — Optik Polisaj & NDOUR PPF Koruma",
+      title: "Mercedes-AMG GLE Coupe, Optik Polisaj & NDOUR PPF Koruma",
       summary:
         "AutoClub Merter LED ışık tünelinde gerçekleştirilen çok aşamalı optik yüzey kalibrasyonu, NDOUR PPF koruma ve 9H kristal seramik uygulaması.",
       operations: [
@@ -629,7 +629,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "02",
       category: "AutoClub Ceramic · Nano Coating",
       vehicle: "Mercedes-Benz GLE SUV",
-      title: "Mercedes-Benz GLE — AutoClub Ceramic Nano Coating Uygulaması",
+      title: "Mercedes-Benz GLE, AutoClub Ceramic Nano Coating Uygulaması",
       summary:
         "Siyah metalik karoser yüzeyinde derin ayna yansıması ve hidrofobik koruma sağlayan orijinal AutoClub Ceramic Nano Coating kalkanı.",
       operations: [
@@ -645,7 +645,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "03",
       category: "NDOUR Paint Protection Film",
       vehicle: "BMW M-Sport",
-      title: "BMW M-Sport — NDOUR Tam Gövde PPF & Yüzey Koruma",
+      title: "BMW M-Sport, NDOUR Tam Gövde PPF & Yüzey Koruma",
       summary:
         "Özel cam stüdyo kabininde uygulanan kendi kendini yenileyen NDOUR Paint Protection Film (PPF) ile taş vuruklarına ve çiziklere karşı tam koruma.",
       operations: [
@@ -661,7 +661,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "04",
       category: "Karoser, Boya & Detailing",
       vehicle: "Mercedes-Benz CLA AMG",
-      title: "Mercedes-Benz CLA AMG — Karoser Hizalama & Ayna Parlaklığı",
+      title: "Mercedes-Benz CLA AMG, Karoser Hizalama & Ayna Parlaklığı",
       summary:
         "Stüdyo liftinde gerçekleştirilen alt-üst karoser kontrolü, parlak siyah aerodinamik detaylar ve derin parlaklık artırıcı polisaj uygulaması.",
       operations: [
@@ -677,7 +677,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "05",
       category: "Optik Boya Düzeltme",
       vehicle: "Audi A3 Sedan",
-      title: "Audi A3 Sedan — LED Işık Tünelinde Kusursuz Yüzey Restorasyonu",
+      title: "Audi A3 Sedan, LED Işık Tünelinde Kusursuz Yüzey Restorasyonu",
       summary:
         "Lineer LED ışık hatları altında mikron düzeyinde çizik giderimi, boya koruma ve cam filmi uygulaması.",
       operations: [
@@ -693,7 +693,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "06",
       category: "VIP Kabin & Karoser Bakımı",
       vehicle: "Mercedes-Benz S-Class",
-      title: "Mercedes-Benz S-Serisi — VIP İç Kabin & Dış Yüzey Restorasyonu",
+      title: "Mercedes-Benz S-Serisi, VIP İç Kabin & Dış Yüzey Restorasyonu",
       summary:
         "Bej deri kabin döşemelerinin antibakteriyel restorasyonu ve siyah sedefli gövdede bütünsel yüzey yenileme çalışması.",
       operations: [
@@ -709,7 +709,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "07",
       category: "Spor Sedan Detailing",
       vehicle: "Porsche Taycan",
-      title: "Porsche Taycan — Hassas Yüzey Arındırma & Boya Koruma",
+      title: "Porsche Taycan, Hassas Yüzey Arındırma & Boya Koruma",
       summary:
         "Elektrikli spor sedanın aerodinamik gövde hatlarında uygulanan hassas yıkama, yüzey dekontaminasyonu ve parlaklık koruma işlemi.",
       operations: [
@@ -725,7 +725,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "08",
       category: "Karoser, Boya & Black Pack",
       vehicle: "Range Rover Vogue",
-      title: "Range Rover Vogue — Black Pack Dönüşümü & Seramik Koruma",
+      title: "Range Rover Vogue, Black Pack Dönüşümü & Seramik Koruma",
       summary:
         "Tampon restorasyonu, gri gövde detaylarının parlak siyaha dönüştürüldüğü Black Pack uygulaması ve 9H seramik kaplama ile kusursuz yüzey bütünlüğü.",
       operations: [
@@ -741,7 +741,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "09",
       category: "Saten Mat PPF Zırhı",
       vehicle: "Opel Frontera",
-      title: "Opel Frontera — Saten Siyah Mat PPF Kaplama",
+      title: "Opel Frontera, Saten Siyah Mat PPF Kaplama",
       summary:
         "Karakteristik saten mat doku ve yüksek darbe dayanımını tek katmanda birleştiren tam gövde PPF koruma uygulaması.",
       operations: [
@@ -759,7 +759,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "01",
       category: "LED Studio · PPF & Ceramic Armor",
       vehicle: "Mercedes-AMG GLE Coupe",
-      title: "Mercedes-AMG GLE Coupe — Optical Polishing & NDOUR PPF Protection",
+      title: "Mercedes-AMG GLE Coupe, Optical Polishing & NDOUR PPF Protection",
       summary:
         "Multi-stage optical surface calibration, NDOUR Paint Protection Film, and 9H crystal ceramic armor executed inside the AutoClub Merter LED tunnel.",
       operations: [
@@ -775,7 +775,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "02",
       category: "AutoClub Ceramic · Nano Coating",
       vehicle: "Mercedes-Benz GLE SUV",
-      title: "Mercedes-Benz GLE — AutoClub Ceramic Nano Coating Application",
+      title: "Mercedes-Benz GLE, AutoClub Ceramic Nano Coating Application",
       summary:
         "Official AutoClub Ceramic Nano Coating shield delivering deep mirror reflection and hydrophobic protection across metallic black bodywork.",
       operations: [
@@ -791,7 +791,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "03",
       category: "NDOUR Paint Protection Film",
       vehicle: "BMW M-Sport",
-      title: "BMW M-Sport — NDOUR Full-Body PPF & Surface Armor",
+      title: "BMW M-Sport, NDOUR Full-Body PPF & Surface Armor",
       summary:
         "Self-healing NDOUR Paint Protection Film (PPF) applied in our glass-enclosed LED booth for complete defense against stone chips and scratches.",
       operations: [
@@ -807,7 +807,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "04",
       category: "Bodywork, Refinishing & Detailing",
       vehicle: "Mercedes-Benz CLA AMG",
-      title: "Mercedes-Benz CLA AMG — Body Alignment & Mirror Gloss Finish",
+      title: "Mercedes-Benz CLA AMG, Body Alignment & Mirror Gloss Finish",
       summary:
         "Studio-lift structural inspection, gloss-black aerodynamic detailing, and deep mirror-finish optical polishing.",
       operations: [
@@ -823,7 +823,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "05",
       category: "Optical Paint Correction",
       vehicle: "Audi A3 Sedan",
-      title: "Audi A3 Sedan — LED Light-Tunnel Surface Restoration",
+      title: "Audi A3 Sedan, LED Light-Tunnel Surface Restoration",
       summary:
         "Micron-level swirl removal, paint protection, and solar window film installation under linear LED inspection lines.",
       operations: [
@@ -839,7 +839,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "06",
       category: "VIP Cabin & Exterior Care",
       vehicle: "Mercedes-Benz S-Class",
-      title: "Mercedes-Benz S-Class — VIP Leather Cabin & Exterior Restoration",
+      title: "Mercedes-Benz S-Class, VIP Leather Cabin & Exterior Restoration",
       summary:
         "Antibacterial restoration of beige Nappa leather seating paired with comprehensive exterior surface rejuvenation.",
       operations: [
@@ -855,7 +855,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "07",
       category: "Sports Sedan Detailing",
       vehicle: "Porsche Taycan",
-      title: "Porsche Taycan — Precision Surface Decontamination & Protection",
+      title: "Porsche Taycan, Precision Surface Decontamination & Protection",
       summary:
         "Delicate snow-foam decontamination and gloss protection tailored to the aerodynamic contours of the Porsche Taycan.",
       operations: [
@@ -871,7 +871,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "08",
       category: "Bodywork, Refinishing & Black Pack",
       vehicle: "Range Rover Vogue",
-      title: "Range Rover Vogue — Black Pack Conversion & Ceramic Armor",
+      title: "Range Rover Vogue, Black Pack Conversion & Ceramic Armor",
       summary:
         "Bumper restoration, gloss-black Black Pack exterior trim conversion, multi-stage polishing, and 9H ceramic coating.",
       operations: [
@@ -887,7 +887,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "09",
       category: "Satin Matte PPF Armor",
       vehicle: "Opel Frontera",
-      title: "Opel Frontera — Satin Black Matte PPF Wrap",
+      title: "Opel Frontera, Satin Black Matte PPF Wrap",
       summary:
         "Full-body satin matte PPF application combining a bold architectural matte texture with high-impact stone-chip resistance.",
       operations: [
@@ -905,7 +905,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "01",
       category: "استوديو LED · حماية PPF وسيراميك",
       vehicle: "Mercedes-AMG GLE Coupe",
-      title: "مرسيدس AMG GLE كوبيه — تلميع بصري وحماية NDOUR PPF",
+      title: "مرسيدس AMG GLE كوبيه, تلميع بصري وحماية NDOUR PPF",
       summary:
         "معايرة بصرية متعددة المراحل للسطح وتطبيق فيلم الحماية NDOUR PPF ودرع السيراميك الكريستالي 9H داخل نفق الإضاءة في AutoClub Merter.",
       operations: [
@@ -921,7 +921,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "02",
       category: "AutoClub Ceramic · نانو سيراميك",
       vehicle: "Mercedes-Benz GLE SUV",
-      title: "مرسيدس GLE — تطبيق AutoClub Ceramic Nano Coating الأصلي",
+      title: "مرسيدس GLE, تطبيق AutoClub Ceramic Nano Coating الأصلي",
       summary:
         "حماية متكاملة بتقنية AutoClub Ceramic Nano Coating تمنح الهيكل الأسود الميتاليك انعكاس المرآة العميق ومقاومة فائقة للماء والعوامل الجوية.",
       operations: [
@@ -937,7 +937,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "03",
       category: "أفلام حماية الطلاء NDOUR PPF",
       vehicle: "BMW M-Sport",
-      title: "بي إم دبليو M-Sport — تغليف كامل بفيلم الحماية NDOUR PPF",
+      title: "بي إم دبليو M-Sport, تغليف كامل بفيلم الحماية NDOUR PPF",
       summary:
         "تطبيق فيلم الحماية الذاتي المعالجة NDOUR Paint Protection Film داخل الكابينة الزجاجية المعزولة لحماية الطلاء الأصلي من الخدوش والحصى.",
       operations: [
@@ -953,7 +953,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "04",
       category: "الهيكل والتلميع البصري",
       vehicle: "Mercedes-Benz CLA AMG",
-      title: "مرسيدس CLA AMG — ضبط الهيكل واستعادة لمعان المرآة",
+      title: "مرسيدس CLA AMG, ضبط الهيكل واستعادة لمعان المرآة",
       summary:
         "فحص شامل للهيكل على رافعة الاستوديو مع تلميع بصري عميق وعناية تفصيلية بالجنوط والتفاصيل الرياضية السوداء.",
       operations: [
@@ -969,7 +969,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "05",
       category: "تصحيح الطلاء البصري",
       vehicle: "Audi A3 Sedan",
-      title: "أودي A3 سيدان — استعادة نقاء السطح داخل نفق إضاءة LED",
+      title: "أودي A3 سيدان, استعادة نقاء السطح داخل نفق إضاءة LED",
       summary:
         "إزالة الدوائر والخدوش الدقيقة تحت خطوط إضاءة LED مع تطبيق حماية الطلاء وأفلام العزل الحراري للنوافذ.",
       operations: [
@@ -985,7 +985,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "06",
       category: "عناية VIP بالمقصورة والهيكل",
       vehicle: "Mercedes-Benz S-Class",
-      title: "مرسيدس S-Class — ترميم مقصورة الجلد الفاخر وتجديد الهيكل",
+      title: "مرسيدس S-Class, ترميم مقصورة الجلد الفاخر وتجديد الهيكل",
       summary:
         "عناية تفصيلية وتعقيم للجلد الطبيعي الفاتح داخل المقصورة مع تلميع وحماية السطح الخارجي الأسود.",
       operations: [
@@ -1001,7 +1001,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "07",
       category: "العناية بالسيارات الرياضية",
       vehicle: "Porsche Taycan",
-      title: "بورش تايكان — تطهير السطح وحماية الطلاء الفائق",
+      title: "بورش تايكان, تطهير السطح وحماية الطلاء الفائق",
       summary:
         "غسيل احترافي بالرغوة النشطة المتعادلة وتطهير مسام الطلاء وحماية اللمعان لسيارة بورش تايكان الكهربائية.",
       operations: [
@@ -1017,7 +1017,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "08",
       category: "الهيكل والطلاء وتحويل Black Pack",
       vehicle: "Range Rover Vogue",
-      title: "رينج روفر فوج — تحويل Black Pack وحماية النانو سيراميك",
+      title: "رينج روفر فوج, تحويل Black Pack وحماية النانو سيراميك",
       summary:
         "ترميم وطلاء المصدات، وتحويل التفاصيل الرمادية إلى الأسود اللامع (Black Pack)، مع تلميع متعدد المراحل وطبقة سيراميك 9H.",
       operations: [
@@ -1033,7 +1033,7 @@ const AUTOMOTIVE_PORTFOLIO_BY_LOCALE: Record<Locale, AutomotivePortfolioItem[]> 
       code: "09",
       category: "درع حماية الأسطح PPF",
       vehicle: "Opel Frontera",
-      title: "أوبل فرونتيرا — تغليف فيلم حماية أسود ساتان مطفي PPF",
+      title: "أوبل فرونتيرا, تغليف فيلم حماية أسود ساتان مطفي PPF",
       summary:
         "تطبيق فيلم حماية كامل للهيكل باللون الأسود الساتان المطفي يجمع بين المظهر الجريء والحماية الفائقة ضد الخدوش والحصى.",
       operations: [

@@ -24,7 +24,7 @@ interface LuxuryLightboxModalProps {
 
 const MODAL_COPY = {
   tr: {
-    studioBadge: "AutoClub Merter — Platform Stüdyosu",
+    studioBadge: "AutoClub Merter, Platform Stüdyosu",
     opsTitle: "Uygulanan İşlemler",
     whatsappBtn: "WhatsApp Randevu",
     formBtn: "Randevu Formu",
@@ -33,7 +33,7 @@ const MODAL_COPY = {
     closeLabel: "Kapat",
   },
   en: {
-    studioBadge: "AutoClub Merter — Platform Studio",
+    studioBadge: "AutoClub Merter, Platform Studio",
     opsTitle: "Executed Operations",
     whatsappBtn: "WhatsApp Booking",
     formBtn: "Consultation Form",
@@ -42,7 +42,7 @@ const MODAL_COPY = {
     closeLabel: "Close",
   },
   ar: {
-    studioBadge: "استوديو AutoClub Merter — Platform",
+    studioBadge: "استوديو AutoClub Merter, Platform",
     opsTitle: "العمليات المنفذة",
     whatsappBtn: "حجز عبر واتساب",
     formBtn: "نموذج الحجز",
@@ -212,7 +212,7 @@ export function LuxuryLightboxModal({
                   </a>
 
                   <Link
-                    href="/contact?division=automotive"
+                    href={`/${locale}/contact?division=automotive`}
                     onClick={onClose}
                     className="btn-stone-outline justify-center w-full"
                   >

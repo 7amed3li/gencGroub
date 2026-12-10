@@ -1,21 +1,23 @@
 import React from "react";
 import type { Metadata } from "next";
 import { constructMetadata } from "@/lib/seo";
+import { PAGE_META } from "@/lib/pageMeta";
+import { isLocale } from "@/lib/i18n";
 import { CaseStudyView } from "@/components/case-study/CaseStudyView";
 
-export const metadata: Metadata = constructMetadata({
-  title: "Hamed Mohamed — 3D & AI Dijital Mimari Vaka Çalışması | Creative Dev",
-  description:
-    "Yazılım mühendisi Hamed Mohamed tarafından geliştirilen etkileşimli 3D ve AI destekli mekânsal mimari konsept stüdyosu ve web teknolojileri vaka çalışması.",
-  path: "/case-study",
-  ogImage: "/images/hero-construction.png",
-});
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const l = isLocale(locale) ? locale : "tr";
+  return constructMetadata({ ...PAGE_META.caseStudy[l], path: "/case-study", locale: l, ogImage: "/images/hero-construction.png" });
+}
+
+
 
 export default function RootCaseStudyPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    headline: "Genç Group 3D & AI Digital Architecture Case Study — Hamed Mohamed",
+    headline: "Genç Group 3D & AI Digital Architecture Case Study, Hamed Mohamed",
     url: "https://www.gencgroupinsaat.com.tr/case-study",
     author: {
       "@type": "Person",

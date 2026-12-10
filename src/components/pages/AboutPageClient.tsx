@@ -199,7 +199,7 @@ export function AboutPageClient() {
                   >
                     <Image
                       src={portraits[activePortraitIndex].src}
-                      alt={`Davut Genç — ${
+                      alt={`Davut Genç, ${
                         locale === "tr"
                           ? portraits[activePortraitIndex].labelTr
                           : locale === "ar"
@@ -289,7 +289,7 @@ export function AboutPageClient() {
                   “{quote}”
                 </p>
                 <p className="mt-3 text-xs uppercase tracking-[0.18em] font-mono text-[#69715F] font-bold">
-                  — {founder.name}, {title}
+                 , {founder.name}, {title}
                 </p>
               </div>
 
@@ -379,7 +379,7 @@ export function AboutPageClient() {
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#D8D3C7]">
                   <Image
                     src="/images/atelier-daylight.jpg"
-                    alt="AutoClub Merter — Yüzey ve Karoser Atölyesi"
+                    alt="AutoClub Merter, Yüzey ve Karoser Atölyesi"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -409,7 +409,7 @@ export function AboutPageClient() {
 
               <div className="p-6 sm:p-8 pt-0">
                 <Link
-                  href="/automotive"
+                  href={`/${locale}/automotive`}
                   className="group/btn w-full inline-flex items-center justify-between gap-2 px-6 py-4 bg-[#45483F] hover:bg-[#353830] text-[#F3F0E8] text-xs font-semibold uppercase tracking-[0.14em] transition-colors shadow-sm"
                 >
                   <span>
@@ -430,7 +430,7 @@ export function AboutPageClient() {
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#D8D3C7]">
                   <Image
                     src="/images/projects/zeytinburnu-g33/01-facade-hero.webp"
-                    alt="Genç Group İnşaat — Zeytinburnu Telsiz Mahallesi Projesi"
+                    alt="Genç Group İnşaat, Zeytinburnu Telsiz Mahallesi Projesi"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -484,7 +484,7 @@ export function AboutPageClient() {
 
               <div className="p-6 sm:p-8 pt-0">
                 <Link
-                  href="/construction"
+                  href={`/${locale}/construction`}
                   className="group/btn w-full inline-flex items-center justify-between gap-2 px-6 py-4 bg-[#45483F] hover:bg-[#353830] text-[#F3F0E8] text-xs font-semibold uppercase tracking-[0.14em] transition-colors shadow-sm"
                 >
                   <span>

@@ -239,7 +239,7 @@ export const AUTOMOTIVE_SERVICE_PAGES: AutomotiveServicePage[] = [
     seoTitle: "İstanbul PPF Kaplama ve Seramik Kaplama | AutoClub Merter",
     metaDescription:
       "Merter / Güngören'deki atölyemizde şeffaf veya saten mat NDOUR PPF boya koruma filmi ve AutoClub Ceramic nano seramik kaplama uygulamaları.",
-    h1: "PPF Kaplama ve Seramik Kaplama — Merter, İstanbul",
+    h1: "PPF Kaplama ve Seramik Kaplama, Merter, İstanbul",
     lead: "Aracınızın boyasını taş izi, çizik ve dış etkenlere karşı korumak için PPF (boya koruma filmi) ve seramik kaplama uyguluyoruz. Uygulamalar Merter / Güngören'deki atölyemizde yapılır.",
     image: "/images/atelier/amg-gle-coupe-landscape.jpg",
     imageAlt: "AutoClub Merter atölyesinde Mercedes-AMG GLE Coupe PPF uygulaması",

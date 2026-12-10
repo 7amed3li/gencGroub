@@ -28,7 +28,7 @@ export function DivisionsShowcase() {
             <div className="lg:col-span-7 order-1 lg:order-2">
               <ParallaxImageWindow
                 src="/images/atelier/amg-gle-coupe-landscape.jpg"
-                alt="AutoClub Merter — Mercedes-AMG GLE Coupe LED Studio"
+                alt="AutoClub Merter, Mercedes-AMG GLE Coupe LED Studio"
                 aspectClassName="aspect-[16/10] sm:aspect-[16/11]"
                 parallaxStrength={8}
               />
@@ -65,7 +65,7 @@ export function DivisionsShowcase() {
                     transition={{ duration: 0.5, delay: idx * 0.07 }}
                   >
                     <Link
-                      href={`/automotive/services/${service.slug}`}
+                      href={`/tr/automotive/services/${service.slug}`}
                       className="group flex items-center justify-between gap-4 py-3.5 sm:py-4 transition-colors hover:text-[#69715F]"
                     >
                       <div className="min-w-0">
@@ -84,7 +84,7 @@ export function DivisionsShowcase() {
 
               <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
                 <Link
-                  href="/automotive"
+                  href={`/${locale}/automotive`}
                   className="btn-olive-primary justify-between sm:justify-center w-full sm:w-auto"
                 >
                   <span>{t.divisions.autoCta}</span>
@@ -148,14 +148,14 @@ export function DivisionsShowcase() {
 
               <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
                 <Link
-                  href="/construction"
+                  href={`/${locale}/construction`}
                   className="btn-olive-primary justify-between sm:justify-center w-full sm:w-auto"
                 >
                   <span>{t.divisions.consCta}</span>
                   <ArrowRightIcon className="h-4 w-4 rtl:rotate-180" />
                 </Link>
                 <Link
-                  href="/construction/projects"
+                  href={`/${locale}/construction/projects`}
                   className="link-editorial self-center sm:self-auto"
                 >
                   <span>{t.divisions.consSecondaryCta}</span>

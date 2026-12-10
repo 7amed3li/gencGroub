@@ -156,7 +156,7 @@ export const CASE_STUDY_IMAGES = {
 
 export const caseStudyTranslations: Record<Language, CaseStudyTranslation> = {
   tr: {
-    metaTitle: "Hamed Mohamed — 3D & AI Dijital Mimari Vaka Çalışması | Creative Dev",
+    metaTitle: "Hamed Mohamed, 3D & AI Dijital Mimari Vaka Çalışması | Creative Dev",
     metaDescription:
       "Hamed Mohamed tarafından geliştirilen etkileşimli 3D ve AI destekli mekânsal mimari konsept stüdyosu ve yazılım mühendisliği vaka çalışması.",
     languageName: "Türkçe",
@@ -229,7 +229,7 @@ export const caseStudyTranslations: Record<Language, CaseStudyTranslation> = {
       city: "İSTANBUL",
       concept: "KONSEPT",
       exploreDesign: "TASARIMI KEŞFET",
-      stage: "01 — 03",
+      stage: "01, 03",
       modes: { massing: "Kütle", materials: "Malzeme", atmosphere: "Atmosfer" },
       options: {
         massing: [
@@ -338,7 +338,7 @@ export const caseStudyTranslations: Record<Language, CaseStudyTranslation> = {
     },
   },
   ar: {
-    metaTitle: "حامد محمد — دراسة معمارية وبرمجية تفاعلية 3D / AI | معرض المطور الإبداعي",
+    metaTitle: "حامد محمد, دراسة معمارية وبرمجية تفاعلية 3D / AI | معرض المطور الإبداعي",
     metaDescription:
       "معرض ودراسة حالة تفاعلية للمهندس والمطور حامد محمد؛ استكشاف مفاهيمي للكتل المعمارية والمواد والإضاءة بتقنيات 3D والذكاء الاصطناعي.",
     languageName: "العربية",
@@ -411,7 +411,7 @@ export const caseStudyTranslations: Record<Language, CaseStudyTranslation> = {
       city: "إسطنبول",
       concept: "تصوّر",
       exploreDesign: "استكشف التصميم",
-      stage: "01 — 03",
+      stage: "01, 03",
       modes: { massing: "الكتلة", materials: "المواد", atmosphere: "الإضاءة" },
       options: {
         massing: [
@@ -517,7 +517,7 @@ export const caseStudyTranslations: Record<Language, CaseStudyTranslation> = {
     },
   },
   en: {
-    metaTitle: "Hamed Mohamed — Interactive 3D & AI Architectural Case Study | Creative Dev",
+    metaTitle: "Hamed Mohamed, Interactive 3D & AI Architectural Case Study | Creative Dev",
     metaDescription:
       "Interactive architectural concept lab designed and engineered by creative technologist Hamed Mohamed, exploring real-time 3D massing, materiality and AI-assisted spatial visuals.",
     languageName: "English",
@@ -590,7 +590,7 @@ export const caseStudyTranslations: Record<Language, CaseStudyTranslation> = {
       city: "ISTANBUL",
       concept: "CONCEPT",
       exploreDesign: "EXPLORE THE DESIGN",
-      stage: "01 — 03",
+      stage: "01, 03",
       modes: {
         massing: "Massing",
         materials: "Materials",

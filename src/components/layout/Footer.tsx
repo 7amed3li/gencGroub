@@ -53,7 +53,7 @@ export function Footer() {
               {services.map((service) => (
                 <li key={service.id}>
                   <Link
-                    href={`/automotive/services/${service.slug}`}
+                    href={`/tr/automotive/services/${service.slug}`}
                     className="text-[#D8D3C7] hover:text-[#F3F0E8] transition-colors"
                   >
                     {service.title}
@@ -106,7 +106,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link
-                  href="/construction"
+                  href={`/${locale}/construction`}
                   className="text-[#D8D3C7] hover:text-[#F3F0E8] transition-colors"
                 >
                   {t.footer.archApproach}
@@ -114,7 +114,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/construction/projects"
+                  href={`/${locale}/construction/projects`}
                   className="text-[#D8D3C7] hover:text-[#F3F0E8] transition-colors"
                 >
                   {t.footer.projectPortfolio}
@@ -147,7 +147,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link
-                  href="/about"
+                  href={`/${locale}/about`}
                   className="text-[#D8D3C7] hover:text-[#F3F0E8] transition-colors"
                 >
                   {t.nav.about}
@@ -155,7 +155,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/contact"
+                  href={`/${locale}/contact`}
                   className="text-[#D8D3C7] hover:text-[#F3F0E8] transition-colors"
                 >
                   {t.nav.contact}
@@ -171,13 +171,13 @@ export function Footer() {
           <p>© {currentYear} Genç Group.</p>
           <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-8">
             <Link
-              href="/automotive"
+              href={`/${locale}/automotive`}
               className="hover:text-[#F3F0E8] transition-colors"
             >
               AutoClub Merter
             </Link>
             <Link
-              href="/construction"
+              href={`/${locale}/construction`}
               className="hover:text-[#F3F0E8] transition-colors"
             >
               Genç Group İnşaat
@@ -186,7 +186,7 @@ export function Footer() {
           <p className="flex items-center justify-center gap-1.5 text-xs text-[#A5AA98]">
             <span>{t.footer.devLabel}</span>
             <Link
-              href="/case-study"
+              href={`/${locale}/case-study`}
               className="text-[#F3F0E8] hover:text-white underline underline-offset-4 font-medium transition-colors"
             >
               {t.footer.devName}

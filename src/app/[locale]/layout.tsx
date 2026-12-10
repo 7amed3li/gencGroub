@@ -4,17 +4,18 @@ import {
   Plus_Jakarta_Sans,
   Noto_Kufi_Arabic,
 } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingConciergeBar } from "@/components/ui/FloatingConciergeBar";
 import { LanguageProvider } from "@/context/LanguageContext";
 import {
-  constructMetadata,
   getAutoClubSchema,
   getGencInsaatSchema,
   getOrganizationSchema,
 } from "@/lib/seo";
+import { LOCALES, isLocale } from "@/lib/i18n";
+import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 const cormorant = Cormorant_Garamond({
@@ -40,12 +41,6 @@ const notoKufiArabic = Noto_Kufi_Arabic({
 });
 
 export const metadata: Metadata = {
-  ...constructMetadata({
-    title: "Genç Group | Merter Oto Kaporta, Boya & PPF · Genç Group İnşaat",
-    description:
-      "Genç Group; Merter / Güngören'deki AutoClub Merter atölyesinde kaporta, oto boya, boyasız göçük düzeltme ve PPF hizmetleri, Genç Group İnşaat ile yapı çözümleri sunar.",
-    path: "/",
-  }),
   verification: {
     yandex: "aad829628f1f511d",
     other: {
@@ -54,21 +49,29 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export function generateStaticParams() {
+  return LOCALES.map((locale) => ({ locale }));
+}
+
+export default async function RootLayout({
   children,
+  params,
 }: Readonly<{
   children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }>) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
 
   return (
     <html
-      lang="tr"
-      dir="ltr"
+      lang={locale}
+      dir={locale === "ar" ? "rtl" : "ltr"}
       suppressHydrationWarning
       className={`${cormorant.variable} ${plusJakarta.variable} ${notoKufiArabic.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-[#F3F0E8] text-[#45483F] antialiased">
-        <LanguageProvider>
+        <LanguageProvider initialLocale={locale}>
           {/* Structured data: Organization, AutoClub Merter, and Genç İnşaat entities */}
           <JsonLd data={[getOrganizationSchema(), getAutoClubSchema(), getGencInsaatSchema()]} />
           <Navbar />

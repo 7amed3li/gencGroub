@@ -36,7 +36,7 @@ export function HeroSection() {
         >
           <Image
             src="/images/atelier-daylight.jpg"
-            alt="Genç Group — Otomotiv ve Mimari Yapı"
+            alt="Genç Group, Otomotiv ve Mimari Yapı"
             fill
             priority
             sizes="100vw"
@@ -113,7 +113,7 @@ export function HeroSection() {
             </a>
 
             <Link
-              href="/contact"
+              href={`/${locale}/contact`}
               className="group inline-flex items-center justify-center sm:justify-start gap-2 py-1 text-xs font-medium uppercase tracking-[0.18em] text-[#F3F0E8] border-b border-[#D8D3C7]/50 pb-1.5 self-center sm:self-auto hover:border-[#F3F0E8] transition-colors"
             >
               <span>{t.hero.secondaryCta}</span>
@@ -128,14 +128,14 @@ export function HeroSection() {
         <div className="flex items-center justify-between border-t border-[#D8D3C7]/20 pt-4 sm:pt-5 text-[11px] uppercase tracking-[0.16em] text-[#D8D3C7]/85">
           <div className="flex items-center gap-4 sm:gap-8">
             <Link
-              href="/automotive"
+              href={`/${locale}/automotive`}
               className="hover:text-[#F3F0E8] transition-colors"
             >
               AutoClub Merter
             </Link>
             <span className="text-[#A5AA98]/50">/</span>
             <Link
-              href="/construction"
+              href={`/${locale}/construction`}
               className="hover:text-[#F3F0E8] transition-colors"
             >
               Genç Group İnşaat

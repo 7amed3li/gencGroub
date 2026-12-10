@@ -33,7 +33,7 @@ const CONCIERGE_COPY = {
   },
   ar: {
     pillLabel: "الخط المباشر والاستشارة",
-    title: "الخط المباشر — Genç Group",
+    title: "الخط المباشر, Genç Group",
     whatsappLabel: "واتساب",
     mapsAutoLabel: "موقع AutoClub Merter",
     mapsConsLabel: "موقع Genç İnşaat (زيتين بورنو)",
@@ -51,7 +51,7 @@ type Division = {
 
 /**
  * One compact card per division: the number appears exactly once, as the
- * call button, with WhatsApp merged beside it and the map as a pin icon —
+ * call button, with WhatsApp merged beside it and the map as a pin icon , 
  * instead of separate stacked rows for WhatsApp / phone / map per brand.
  */
 function DivisionBlock({
@@ -168,7 +168,7 @@ export function FloatingConciergeBar() {
                 />
 
                 <Link
-                  href="/contact?division=construction"
+                  href={`/${locale}/contact?division=construction`}
                   onClick={() => setOpen(false)}
                   className="flex items-center justify-between px-3.5 py-2.5 bg-[#E8E4DA] text-[#45483F] border border-[#D8D3C7] text-xs hover:bg-[#D8D3C7] transition-colors"
                 >

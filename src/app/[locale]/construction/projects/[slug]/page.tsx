@@ -2,23 +2,24 @@ import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { constructMetadata } from "@/lib/seo";
+import { isLocale } from "@/lib/i18n";
 import { CONSTRUCTION_PROJECT_STUDIES } from "@/content/siteData";
 import { ProjectDetailPageClient } from "@/components/pages/ProjectDetailPageClient";
 
 interface ProjectDetailPageProps {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }
 
 export async function generateStaticParams() {
-  return CONSTRUCTION_PROJECT_STUDIES.map((project) => ({
-    slug: project.slug,
-  }));
+  return ["tr", "en", "ar"].flatMap((locale) =>
+    CONSTRUCTION_PROJECT_STUDIES.map((project) => ({ locale, slug: project.slug }))
+  );
 }
 
 export async function generateMetadata({
   params,
 }: ProjectDetailPageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const project = CONSTRUCTION_PROJECT_STUDIES.find((p) => p.slug === slug);
 
   if (!project) {
@@ -26,6 +27,7 @@ export async function generateMetadata({
       title: "Proje Bulunamadı | Genç Group İnşaat",
       description: "Aradığınız proje bulunamadı.",
       path: "/construction/projects",
+      locale: isLocale(locale) ? locale : "tr",
       noIndex: true,
     });
   }
@@ -36,6 +38,7 @@ export async function generateMetadata({
     title: `${project.title} | Genç Group İnşaat`,
     description: project.editorialSummary,
     path: `/construction/projects/${project.slug}`,
+    locale: isLocale(locale) ? locale : "tr",
     ogImage: project.heroImage,
     // Real verified project is indexed; concept studies remain noindex.
     noIndex: !isVerifiedProject,

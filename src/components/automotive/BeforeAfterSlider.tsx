@@ -46,11 +46,11 @@ export function BeforeAfterSlider() {
         role="group"
         aria-label={t.automotivePage.sliderCaption}
       >
-        {/* Base Layer: Gloss Ceramic & Black Pack Finish — Range Rover Vogue */}
+        {/* Base Layer: Gloss Ceramic & Black Pack Finish, Range Rover Vogue */}
         <div className="absolute inset-0">
           <Image
             src="/images/instagram/post-2.jpg"
-            alt="AutoClub Merter — Range Rover Vogue"
+            alt="AutoClub Merter, Range Rover Vogue"
             fill
             sizes="(max-width: 1024px) 100vw, 80vw"
             className="object-cover object-center"
@@ -61,14 +61,14 @@ export function BeforeAfterSlider() {
           </span>
         </div>
 
-        {/* Clipped Overlay Layer: Satin Matte PPF Finish — Opel Frontera */}
+        {/* Clipped Overlay Layer: Satin Matte PPF Finish, Opel Frontera */}
         <div
           className="absolute inset-0 overflow-hidden"
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
         >
           <Image
             src="/images/instagram/post-1.jpg"
-            alt="AutoClub Merter — Opel Frontera"
+            alt="AutoClub Merter, Opel Frontera"
             fill
             sizes="(max-width: 1024px) 100vw, 80vw"
             className="object-cover object-center"

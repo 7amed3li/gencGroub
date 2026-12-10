@@ -208,7 +208,7 @@ export function AutomotivePageClient() {
                   </span>
 
                   <Link
-                    href="/contact?division=automotive"
+                    href={`/${locale}/contact?division=automotive`}
                     className="inline-flex items-center gap-1.5 shrink-0 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#45483F] hover:text-[#69715F]"
                   >
                     <span>{t.selectedWorks.bookAppointment}</span>

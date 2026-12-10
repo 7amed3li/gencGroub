@@ -30,7 +30,7 @@ export function BrandStatementSection() {
         dir="ltr"
         className="pointer-events-none select-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap font-display-editorial text-[12vw] sm:text-[11vw] lg:text-[9vw] leading-none text-[#F3F0E8]/[0.055] tracking-tight will-change-transform"
       >
-        GENÇ GROUP — AUTOCLUB MERTER — GENÇ GROUP İNŞAAT — GENÇ GROUP —
+        GENÇ GROUP, AUTOCLUB MERTER, GENÇ GROUP İNŞAAT, GENÇ GROUP , 
       </motion.div>
 
       {/* Foreground Editorial Quote */}

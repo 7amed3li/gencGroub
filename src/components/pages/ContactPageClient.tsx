@@ -23,10 +23,10 @@ const MAP_COPY = {
     overline: "Merkez ve Atölye Konumları",
     autoTab: "AutoClub Merter (Platform Sitesi)",
     consTab: "Genç İnşaat (Zeytinburnu)",
-    autoHeadline: "AutoClub Merter — Platform Atölyesi",
+    autoHeadline: "AutoClub Merter, Platform Atölyesi",
     autoSubheadline:
       "Platform Merter Suites otopark katında yer alan uygulama merkezimize Google Haritalar üzerinden doğrudan yol tarifi alabilirsiniz.",
-    consHeadline: "Genç İnşaat — Zeytinburnu Merkez & Yönetim",
+    consHeadline: "Genç İnşaat, Zeytinburnu Merkez & Yönetim",
     consSubheadline:
       "Zeytinburnu Seyitnizam ve Telsiz bölgesindeki merkez yönetim ve şantiye ofisimize Google Haritalar üzerinden doğrudan yol tarifi alabilirsiniz.",
     openInMaps: "Google Haritalar'da Aç",
@@ -36,10 +36,10 @@ const MAP_COPY = {
     overline: "Atelier & Corporate Locations",
     autoTab: "AutoClub Merter (Platform Merter)",
     consTab: "Genç İnşaat (Zeytinburnu)",
-    autoHeadline: "AutoClub Merter — Platform Atelier",
+    autoHeadline: "AutoClub Merter, Platform Atelier",
     autoSubheadline:
       "Get direct live directions to our detailing & application center located at Platform Merter Suites parking level via Google Maps.",
-    consHeadline: "Genç İnşaat — Zeytinburnu Head Office",
+    consHeadline: "Genç İnşaat, Zeytinburnu Head Office",
     consSubheadline:
       "Get live directions to our Zeytinburnu engineering management and site office in Istanbul via Google Maps.",
     openInMaps: "Open in Google Maps",
@@ -49,10 +49,10 @@ const MAP_COPY = {
     overline: "المواقع الميدانية والمقرات",
     autoTab: "AutoClub Merter (بلاتفورم ميرتر)",
     consTab: "Genç İnşaat (زيتين بورنو)",
-    autoHeadline: "AutoClub Merter — Platform Atölyesi",
+    autoHeadline: "AutoClub Merter, Platform Atölyesi",
     autoSubheadline:
       "يمكنك الحصول على اتجاهات الوصول المباشرة إلى مركزنا الواقع في طابق مواقف Platform Merter Suites عبر خرائط جوجل بكل سهولة.",
-    consHeadline: "Genç İnşaat — المقر الإنشائي (زيتين بورنو)",
+    consHeadline: "Genç İnşaat, المقر الإنشائي (زيتين بورنو)",
     consSubheadline:
       "احصل على مسار الوصول المباشر إلى مقر الإدارة الهندسية والمشاريع الميدانية في منطقة زيتين بورنو عبر خرائط جوجل.",
     openInMaps: "افتح في خرائط جوجل",

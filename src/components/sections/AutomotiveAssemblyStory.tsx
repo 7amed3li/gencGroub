@@ -72,7 +72,7 @@ export function AutomotiveAssemblyStory() {
     <section
       id="otomotiv-montaj-hikayesi"
       ref={containerRef}
-      aria-label="AutoClub Merter — 4K Automotive Assembly"
+      aria-label="AutoClub Merter, 4K Automotive Assembly"
       className="relative h-[210vh] lg:h-[260vh] bg-[#45483F] text-[#F3F0E8] border-b border-[#69715F]/40"
     >
       {/* Sticky Viewport: Smooth scroll scrubbing on both mobile and desktop */}
@@ -126,7 +126,7 @@ export function AutomotiveAssemblyStory() {
 
               <div className="pt-0.5 sm:pt-2">
                 <Link
-                  href="/automotive"
+                  href={`/${locale}/automotive`}
                   className="inline-flex items-center gap-2 border-b border-[#F3F0E8]/40 pb-1 text-[11px] sm:text-xs font-medium uppercase tracking-[0.16em] text-[#F3F0E8] hover:border-[#F3F0E8] transition-colors"
                 >
                   <span>{t.assembly.autoCta}</span>

@@ -1,6 +1,8 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { LOCALES, LOCALE_COOKIE } from "@/lib/i18n";
 import type { Locale, AssemblyStageData } from "@/content/siteData";
 
 export const AUTO_ASSEMBLY_STAGES_BY_LOCALE: Record<Locale, AssemblyStageData[]> = {
@@ -283,7 +285,7 @@ export const AUTO_ASSEMBLY_STAGES_BY_LOCALE: Record<Locale, AssemblyStageData[]>
       title: "Paintless Dent Repair & Optical Calibration",
       subtitle: "Layer Three: LED Light-Refraction Surface Scan",
       description:
-        "An optical LED inspection beam sweeps across the rear haunches, roof arch, and fender contours—eliminating microscopic surface depressions without touching the original factory paint.",
+        "An optical LED inspection beam sweeps across the rear haunches, roof arch, and fender contours, eliminating microscopic surface depressions without touching the original factory paint.",
       metricLabel: "Optical Surface Calibration",
       metricValue: "Zero Distortion",
       callouts: [
@@ -835,7 +837,7 @@ export const CONSTRUCTION_ASSEMBLY_STAGES_BY_LOCALE: Record<
       title: "Cantilever Floor Slab & Upper Architectural Volume",
       subtitle: "Layer Three: Wide-Span Canopy & Upper Massing",
       description:
-        "Atop the stone walls and steel columns, the wide-span cantilevered concrete slab and upper penthouse volume—clad in board-formed concrete and timber louvers—lock into place.",
+        "Atop the stone walls and steel columns, the wide-span cantilevered concrete slab and upper penthouse volume, clad in board-formed concrete and timber louvers, lock into place.",
       metricLabel: "Superstructure",
       metricValue: "Cantilever Slab & Terrace",
       callouts: [
@@ -1132,7 +1134,7 @@ export const UI_DICTIONARY = {
       { id: "bolum-iletisim", roman: "IX", label: "Doğrudan İletişim" },
     ],
     hero: {
-      overline: "Genç Group — Merter Oto Kaporta, Boya & PPF · Genç Group İnşaat",
+      overline: "Genç Group, Merter Oto Kaporta, Boya & PPF · Genç Group İnşaat",
       headline: "Hassasiyetle Şekillenen Kusursuzluk.",
       introPart1: "otomotiv estetiğinde",
       introPart2: "ve çağdaş yapı alanında",
@@ -1146,10 +1148,10 @@ export const UI_DICTIONARY = {
       headline: "İki Uzmanlık Dünyası.",
       description:
         "Otomotiv atölyemiz veya mimari yapı bölümümüzü incelemek için ilgili alanı seçin.",
-      autoOverline: "Otomotiv Atölyesi — Merter, İstanbul",
+      autoOverline: "Otomotiv Atölyesi, Merter, İstanbul",
       autoSpecs: "Kaporta Onarımı · Oto Boya & PPF · Boyasız Göçük Düzeltme",
       autoCta: "Otomotiv Bölümünü Keşfet",
-      consOverline: "Mimari & Yapı — Türkiye",
+      consOverline: "Mimari & Yapı, Türkiye",
       consSpecs: "Modern Yapı Uygulamaları · Mimari Tasarım · Anahtar Teslim Projeler",
       consCta: "İnşaat Bölümünü Keşfet",
     },
@@ -1176,11 +1178,11 @@ export const UI_DICTIONARY = {
       cta: "Kurumsal Yapıyı İnceleyin",
     },
     divisions: {
-      autoOverline: "Otomotiv Atölyesi — Merter, İstanbul",
+      autoOverline: "Otomotiv Atölyesi, Merter, İstanbul",
       autoBody:
         "Karoser geometrisi, optik renk eşleştirmeli oto boya, boyasız göçük düzeltme ve PPF koruma uygulamalarında aracınızın fabrika çıkış değerini koruyan bütünsel atölye yaklaşımı.",
       autoCta: "Atölyeyi Keşfet",
-      consOverline: "Mimari & Yapı — Türkiye",
+      consOverline: "Mimari & Yapı, Türkiye",
       consBody:
         "Çağdaş mimari ilkeler, güçlü taşıyıcı sistem mühendisliği ve nitelikli malzeme seçimiyle bulunduğu çevreye kalıcı değer katan konut ve ticari yapılar inşa ediyoruz.",
       consSubBody:
@@ -1223,7 +1225,7 @@ export const UI_DICTIONARY = {
       devName: "Hamed Mohamed",
     },
     automotivePage: {
-      overline: "AutoClub Merter — Merter / Güngören Kaporta, Oto Boya, Boyasız Göçük Düzeltme & PPF",
+      overline: "AutoClub Merter, Merter / Güngören Kaporta, Oto Boya, Boyasız Göçük Düzeltme & PPF",
       headline: "Aracınız İçin Kusursuz Dokunuş.",
       subheadline:
         "Kaporta onarımı, renk eşleştirmeli oto boya, boyasız göçük düzeltme ve PPF yüzey koruma uygulamalarında milimetrik atölye disiplini.",
@@ -1247,7 +1249,7 @@ export const UI_DICTIONARY = {
       sliderValueLabel: "Kaydırıcı",
     },
     constructionPage: {
-      overline: "Genç Group İnşaat — İnşaat ve Yapı Çözümleri",
+      overline: "Genç Group İnşaat, İnşaat ve Yapı Çözümleri",
       headline: "Zamansız Yapılar, Kalıcı Değer.",
       subheadline:
         "Doğal malzeme kültürü, mühendislik hassasiyeti ve çağdaş mimari estetikle şekillenen nitelikli yaşam alanları.",
@@ -1380,7 +1382,7 @@ export const UI_DICTIONARY = {
       { id: "bolum-iletisim", roman: "IX", label: "Direct Consultation" },
     ],
     hero: {
-      overline: "Genç Group — Merter Auto Body, Paint & PPF · Genç Group Construction",
+      overline: "Genç Group, Merter Auto Body, Paint & PPF · Genç Group Construction",
       headline: "Perfection Shaped by Precision.",
       introPart1: "unites two worlds of mastery under a single culture of quality:",
       introPart2: "in automotive restoration and",
@@ -1394,10 +1396,10 @@ export const UI_DICTIONARY = {
       headline: "Two Worlds of Mastery.",
       description:
         "Select a division below to explore our automotive restoration atelier or our architectural construction studio.",
-      autoOverline: "Automotive Atelier — Merter, Istanbul",
+      autoOverline: "Automotive Atelier, Merter, Istanbul",
       autoSpecs: "Bodywork Restoration · Refinishing & PPF · Paintless Dent Repair",
       autoCta: "Explore Automotive Division",
-      consOverline: "Architecture & Construction — Türkiye",
+      consOverline: "Architecture & Construction, Türkiye",
       consSpecs: "Modern Construction · Architectural Design · Turnkey Projects",
       consCta: "Explore Construction Division",
     },
@@ -1424,11 +1426,11 @@ export const UI_DICTIONARY = {
       cta: "Explore Corporate Structure",
     },
     divisions: {
-      autoOverline: "Automotive Atelier — Merter, Istanbul",
+      autoOverline: "Automotive Atelier, Merter, Istanbul",
       autoBody:
         "A holistic atelier approach preserving your vehicle’s factory value through bodywork geometry, optical color-matched refinishing, paintless dent repair, and self-healing PPF armor.",
       autoCta: "Explore the Atelier",
-      consOverline: "Architecture & Construction — Türkiye",
+      consOverline: "Architecture & Construction, Türkiye",
       consBody:
         "We build residential and commercial structures that add enduring value to their surroundings through contemporary architectural design, resilient structural engineering, and curated materials.",
       consSubBody:
@@ -1471,7 +1473,7 @@ export const UI_DICTIONARY = {
       devName: "Hamed Mohamed",
     },
     automotivePage: {
-      overline: "Genç Group Automotive Atelier — Merter, Istanbul",
+      overline: "Genç Group Automotive Atelier, Merter, Istanbul",
       headline: "The Flawless Touch For Your Vehicle.",
       subheadline:
         "Millimetric atelier precision in bodywork restoration, optical color-matched refinishing, paintless dent repair, and PPF surface protection.",
@@ -1495,7 +1497,7 @@ export const UI_DICTIONARY = {
       sliderValueLabel: "Slider",
     },
     constructionPage: {
-      overline: "Genç Group Architecture & Construction — Türkiye",
+      overline: "Genç Group Architecture & Construction, Türkiye",
       headline: "Timeless Structures, Enduring Value.",
       subheadline:
         "Distinguished living and commercial spaces shaped by natural material culture, structural engineering precision, and contemporary architectural aesthetics.",
@@ -1642,10 +1644,10 @@ export const UI_DICTIONARY = {
       headline: "عالَمان من التخصص والإتقان.",
       description:
         "اختر القطاع المطلوب لاستكشاف أتلييه العناية بالسيارات أو قسم العمارة والإنشاءات.",
-      autoOverline: "أتلييه السيارات — مرتر، إسطنبول",
+      autoOverline: "أتلييه السيارات, مرتر، إسطنبول",
       autoSpecs: "إصلاح الهياكل · طلاء السيارات و PPF · إصلاح الصدمات بدون طلاء",
       autoCta: "استكشف قطاع السيارات",
-      consOverline: "العمارة والإنشاءات — تركيا",
+      consOverline: "العمارة والإنشاءات, تركيا",
       consSpecs: "تطبيقات البناء الحديثة · التصميم المعماري · مشاريع تسليم مفتاح",
       consCta: "استكشف قطاع الإنشاءات",
     },
@@ -1672,11 +1674,11 @@ export const UI_DICTIONARY = {
       cta: "تعرف على الهيكل المؤسسي",
     },
     divisions: {
-      autoOverline: "أتلييه السيارات — مرتر، إسطنبول",
+      autoOverline: "أتلييه السيارات, مرتر، إسطنبول",
       autoBody:
         "نهج متكامل يحافظ على القيمة الأصلية لسيارتك عبر هندسة الهياكل، والطلاء المطابق بصرياً، وإصلاح الصدمات بدون طلاء، وأفلام الحماية الذاتية PPF.",
       autoCta: "استكشف الأتلييه",
-      consOverline: "العمارة والإنشاءات — تركيا",
+      consOverline: "العمارة والإنشاءات, تركيا",
       consBody:
         "نشيد مباني سكنية وتجارية تضيف قيمة مستدامة لمحيطها من خلال المبادئ المعمارية المعاصرة، والهندسة الإنشائية المتينة، واختيار الخامات الأصيلة.",
       consSubBody:
@@ -1719,7 +1721,7 @@ export const UI_DICTIONARY = {
       devName: "حامد محمد",
     },
     automotivePage: {
-      overline: "أتلييه مجموعة Genç Group للسيارات — مرتر، إسطنبول",
+      overline: "أتلييه مجموعة Genç Group للسيارات, مرتر، إسطنبول",
       headline: "اللمسة المتقنة لسيارتك.",
       subheadline:
         "انضباط هندسي دقيق في إصلاح الهياكل، وطلاء السيارات بمطابقة لونية بصرية، وإصلاح الصدمات بدون طلاء، وأفلام الحماية PPF والنانو سيراميك.",
@@ -1743,7 +1745,7 @@ export const UI_DICTIONARY = {
       sliderValueLabel: "المؤشر",
     },
     constructionPage: {
-      overline: "قطاع العمارة والإنشاءات في Genç Group — تركيا",
+      overline: "قطاع العمارة والإنشاءات في Genç Group, تركيا",
       headline: "عمارة خالدة، وقيمة تدوم.",
       subheadline:
         "مساحات سكنية وتجارية راقية تتشكل بثقافة المواد الطبيعية، والدقة الهندسية الإنشائية، والجماليات المعمارية المعاصرة.",
@@ -1865,20 +1867,36 @@ const LanguageContext = createContext<LanguageContextValue>({
   t: UI_DICTIONARY.tr,
 });
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("tr");
-
-  useEffect(() => {
-    try {
-      // Clear any legacy localStorage value so the site always defaults to Turkish ("tr") on entry
-      window.localStorage.removeItem("genc_group_locale");
-    } catch {
-      // ignore storage errors
-    }
-  }, []);
+export function LanguageProvider({
+  children,
+  initialLocale = "tr",
+}: {
+  children: React.ReactNode;
+  initialLocale?: Locale;
+}) {
+  const [locale, setLocaleState] = useState<Locale>(initialLocale);
+  const pathname = usePathname();
+  const router = useRouter();
 
   const setLocale = (next: Locale) => {
     setLocaleState(next);
+    try {
+      // Persist the choice across pages and visits (cookie for the
+      // redirect proxy, localStorage as a client-side record).
+      document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+      window.localStorage.setItem(LOCALE_COOKIE, next);
+    } catch {
+      // ignore storage errors
+    }
+    // Navigate to the same page under the chosen locale prefix so the
+    // URL, html lang and hreflang always match the visible language.
+    const segments = (pathname || "/").split("/").filter(Boolean);
+    if (segments.length && (LOCALES as string[]).includes(segments[0])) {
+      segments[0] = next;
+    } else {
+      segments.unshift(next);
+    }
+    router.push(`/${segments.join("/")}`);
   };
 
   const isRtl = locale === "ar";

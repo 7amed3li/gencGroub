@@ -158,7 +158,7 @@ export function CaseStudyView() {
           <strong>{t.project.languageValue}</strong>
         </div>
         <div className="project-strip__stamp" aria-hidden="true">
-          HM<span>—</span>LAB
+          HM<span>-</span>LAB
         </div>
       </section>
 

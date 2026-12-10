@@ -76,7 +76,7 @@ export function ProjectDetailPageClient({ slug }: { slug: string }) {
         <div className="container-editorial">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8">
             <Link
-              href="/construction/projects"
+              href={`/${locale}/construction/projects`}
               className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-[#69715F] hover:text-[#45483F]"
             >
               <ArrowLeftIcon className="h-4 w-4 rtl:rotate-180" />
@@ -162,7 +162,7 @@ export function ProjectDetailPageClient({ slug }: { slug: string }) {
                 </p>
               </div>
               <Link
-                href="/case-study"
+                href={`/${locale}/case-study`}
                 className="btn-editorial bg-[#F3F0E8] text-[#45483F] hover:bg-[#E8E4DA] border-0 shrink-0"
               >
                 <span>{c.interactiveStudy}</span>
@@ -232,7 +232,7 @@ export function ProjectDetailPageClient({ slug }: { slug: string }) {
                     <ArchitecturalCornerTicks />
                     <Image
                       src={img}
-                      alt={`${project.title} — ${i + 1}`}
+                      alt={`${project.title}, ${i + 1}`}
                       fill
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -261,7 +261,7 @@ export function ProjectDetailPageClient({ slug }: { slug: string }) {
             </p>
           </div>
           <Link
-            href="/contact?division=construction"
+            href={`/${locale}/contact?division=construction`}
             className="btn-olive-primary w-full sm:w-auto text-center justify-center shrink-0"
           >
             <span>{c.ctaBtn}</span>

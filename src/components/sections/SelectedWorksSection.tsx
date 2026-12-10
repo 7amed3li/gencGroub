@@ -47,13 +47,13 @@ export function SelectedWorksSection() {
               </h2>
             </EditorialReveal>
           </div>
-          <Link href="/automotive#gercek-uygulamalar" className="link-editorial">
+          <Link href={`/${locale}/automotive#gercek-uygulamalar`} className="link-editorial">
             <span>{t.selectedWorks.allAutoCta}</span>
             <ArrowRightIcon className="h-4 w-4 rtl:rotate-180" />
           </Link>
         </div>
 
-        {/* Real Automotive Works — Framed Architectural Cards on Mobile & Desktop */}
+        {/* Real Automotive Works, Framed Architectural Cards on Mobile & Desktop */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
           {featuredAutoWorks.map((item, idx) => (
             <motion.div
@@ -112,7 +112,7 @@ export function SelectedWorksSection() {
                     {item.operations[0]}
                   </span>
                   <Link
-                    href="/contact?division=automotive"
+                    href={`/${locale}/contact?division=automotive`}
                     className="inline-flex items-center gap-1.5 shrink-0 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#45483F] hover:text-[#69715F] transition-colors"
                   >
                     <span>{t.selectedWorks.bookAppointment}</span>
@@ -137,7 +137,7 @@ export function SelectedWorksSection() {
                 </h3>
               </EditorialReveal>
             </div>
-            <Link href="/construction/projects" className="link-editorial">
+            <Link href={`/${locale}/construction/projects`} className="link-editorial">
               <span>{t.selectedWorks.allConsCta}</span>
               <ArrowRightIcon className="h-4 w-4 rtl:rotate-180" />
             </Link>
@@ -154,7 +154,7 @@ export function SelectedWorksSection() {
                 className="h-full"
               >
                 <CreativePerspectiveCard tiltIntensity={4} className="group bg-[#E8E4DA]/55 border border-[#D8D3C7] p-4 sm:p-6 shadow-sm hover:shadow-xl flex flex-col justify-between h-full">
-                  <Link href={`/construction/projects/${project.slug}`}>
+                  <Link href={`/${locale}/construction/projects/${project.slug}`}>
                     <div className="mb-4 sm:mb-5 relative">
                       <ParallaxImageWindow
                         src={project.heroImage}

@@ -84,7 +84,7 @@ export function ServiceEditorialBlock({
 
           <div className="pt-4 flex flex-wrap gap-x-8 gap-y-3">
             <Link
-              href={`/automotive/services/${service.slug}`}
+              href={`/tr/automotive/services/${service.slug}`}
               className="link-editorial"
             >
               <span>{DETAIL_LABEL[locale]}</span>
@@ -92,7 +92,7 @@ export function ServiceEditorialBlock({
             </Link>
             {service.slug === "oto-boya" && (
               <Link
-                href="/automotive/services/ppf-seramik-kaplama"
+                href={`/tr/automotive/services/ppf-seramik-kaplama`}
                 className="link-editorial"
               >
                 <span>PPF & Seramik Kaplama</span>
@@ -100,7 +100,7 @@ export function ServiceEditorialBlock({
               </Link>
             )}
             <Link
-              href={`/contact?division=automotive&service=${service.slug}`}
+              href={`/${locale}/contact?division=automotive&service=${service.slug}`}
               className="link-editorial"
             >
               <span>{t.automotivePage.bookServiceCta}</span>

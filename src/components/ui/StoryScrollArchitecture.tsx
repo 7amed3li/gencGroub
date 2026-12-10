@@ -132,7 +132,7 @@ export function StoryProgressSpine() {
                     : "opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 bg-[#F3F0E8]/90 text-[#45483F]"
                 )}
               >
-                {chapter.roman} — {chapter.label}
+                {chapter.roman}, {chapter.label}
               </span>
               <span
                 className={cn(

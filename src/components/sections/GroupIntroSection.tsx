@@ -54,7 +54,7 @@ export function GroupIntroSection() {
             </div>
           </div>
 
-          {/* Right Narrative Column — Structured Architectural Cards on Mobile & Desktop */}
+          {/* Right Narrative Column, Structured Architectural Cards on Mobile & Desktop */}
           <div className="lg:col-span-7 space-y-7 sm:space-y-10">
             <motion.p
               initial={{ opacity: 0, y: 18 }}
@@ -129,7 +129,7 @@ export function GroupIntroSection() {
                 </p>
               </div>
               <Link
-                href="/about#kurucumuz"
+                href={`/${locale}/about#kurucumuz`}
                 className="inline-flex items-center gap-1.5 uppercase font-mono tracking-wider text-[11px] font-semibold text-[#45483F] hover:text-[#69715F] shrink-0"
               >
                 <span>
@@ -145,7 +145,7 @@ export function GroupIntroSection() {
 
             <div className="pt-1">
               <Link
-                href="/about"
+                href={`/${locale}/about`}
                 className="inline-flex items-center justify-between sm:justify-start w-full sm:w-auto gap-3 border border-[#D8D3C7] sm:border-0 sm:border-b sm:border-[#A5AA98] bg-[#E8E4DA]/50 sm:bg-transparent px-5 py-3.5 sm:px-0 sm:py-0 sm:pb-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#45483F] hover:text-[#69715F] transition-colors"
               >
                 <span>{t.philosophy.cta}</span>

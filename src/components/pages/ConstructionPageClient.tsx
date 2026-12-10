@@ -51,14 +51,14 @@ export function ConstructionPageClient() {
 
             <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-5 sm:gap-8">
               <Link
-                href="/construction/projects"
+                href={`/${locale}/construction/projects`}
                 className="inline-flex items-center gap-3 bg-[#F3F0E8] text-[#45483F] px-7 py-4 text-xs font-semibold uppercase tracking-[0.18em] transition-colors hover:bg-[#D8D3C7]"
               >
                 <span>{t.constructionPage.portfolioBtn}</span>
                 <ArrowUpRightIcon className="h-4 w-4" />
               </Link>
               <Link
-                href="/contact?division=construction"
+                href={`/${locale}/contact?division=construction`}
                 className="group inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#F3F0E8] border-b border-[#D8D3C7]/50 pb-1.5 hover:border-[#F3F0E8] transition-colors"
               >
                 <span>{t.constructionPage.contactLink}</span>
@@ -257,7 +257,7 @@ export function ConstructionPageClient() {
               </h2>
             </div>
 
-            <Link href="/construction/projects" className="link-editorial">
+            <Link href={`/${locale}/construction/projects`} className="link-editorial">
               <span>{t.constructionPage.allProjectsLink}</span>
               <ArrowRightIcon className="h-4 w-4 rtl:rotate-180" />
             </Link>

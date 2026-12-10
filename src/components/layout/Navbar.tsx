@@ -139,7 +139,7 @@ export function Navbar() {
         <div className="container-editorial flex items-center justify-between gap-3 sm:gap-6">
           {/* Pure Editorial Wordmark */}
           <Link
-            href="/"
+            href={`/${locale}`}
             className="focus:outline-none group shrink-0"
             aria-label="Genç Group"
           >
@@ -164,12 +164,12 @@ export function Navbar() {
               const isActive =
                 item.href === "/"
                   ? pathname === "/"
-                  : pathname.startsWith(item.href);
+                  : pathname.startsWith(`/${locale}${item.href}`);
 
               return (
                 <Link
                   key={item.href}
-                  href={item.href}
+                  href={`/${locale}${item.href}`}
                   className={cn(
                     "group relative py-1 text-xs font-medium tracking-[0.16em] uppercase transition-colors",
                     overlayOpen || useLightTextOnHero
@@ -283,7 +283,7 @@ export function Navbar() {
             </div>
 
             <Link
-              href="/contact"
+              href={`/${locale}/contact`}
               className={cn(
                 "hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] transition-colors",
                 overlayOpen || useLightTextOnHero
@@ -341,7 +341,7 @@ export function Navbar() {
                   {PRIMARY_NAV.map((item) => (
                     <Link
                       key={item.href}
-                      href={item.href}
+                      href={`/${locale}${item.href}`}
                       onClick={() => setOverlayOpen(false)}
                       className="group flex items-baseline justify-between py-6 sm:py-7 transition-colors hover:text-[#D8D3C7]"
                     >

@@ -35,7 +35,7 @@ export function ConstructionProjectsPageClient() {
       <section className="py-16 lg:py-24 border-b border-[#D8D3C7] bg-[#E8E4DA]">
         <div className="container-editorial">
           <Link
-            href="/construction"
+            href={`/${locale}/construction`}
             className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-[#69715F] hover:text-[#45483F] mb-8"
           >
             <ArrowLeftIcon className="h-4 w-4 rtl:rotate-180" />

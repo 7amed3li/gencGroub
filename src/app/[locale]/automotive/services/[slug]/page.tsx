@@ -25,13 +25,13 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { MarketingLocationMap } from "@/components/ui/MarketingLocationMap";
 
 interface Props {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return AUTOMOTIVE_SERVICE_PAGES.map((p) => ({ slug: p.slug }));
+  return AUTOMOTIVE_SERVICE_PAGES.map((p) => ({ locale: "tr", slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -43,6 +43,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: page.metaDescription,
     path: `/automotive/services/${page.slug}`,
     ogImage: page.image,
+    locale: "tr",
+    availableLocales: ["tr"],
   });
 }
 
@@ -52,20 +54,20 @@ export default async function AutomotiveServiceDetailPage({ params }: Props) {
   if (!page) notFound();
 
   const auto = BRAND_INFO.automotiveDivision;
-  const path = `/automotive/services/${page.slug}`;
+  const path = `/tr/automotive/services/${page.slug}`;
   const related = page.related
     .map((s) => getAutomotiveServicePage(s))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
-  const contactHref = `/contact?division=automotive&service=${page.slug}`;
+  const contactHref = `/tr/contact?division=automotive&service=${page.slug}`;
 
   return (
     <div className="bg-[#F3F0E8] text-[#45483F] pt-28">
       <JsonLd
         data={[
           getBreadcrumbSchema([
-            { name: "Ana Sayfa", path: "/" },
-            { name: "AutoClub Merter", path: "/automotive" },
-            { name: "Hizmetler", path: "/automotive/services" },
+            { name: "Ana Sayfa", path: "/tr" },
+            { name: "AutoClub Merter", path: "/tr/automotive" },
+            { name: "Hizmetler", path: "/tr/automotive/services" },
             { name: page.name, path },
           ]),
           getServiceSchema({
@@ -85,9 +87,9 @@ export default async function AutomotiveServiceDetailPage({ params }: Props) {
             <ol className="flex flex-wrap items-center gap-2">
               <li><Link href="/" className="hover:text-[#45483F]">Ana Sayfa</Link></li>
               <li aria-hidden="true">/</li>
-              <li><Link href="/automotive" className="hover:text-[#45483F]">AutoClub Merter</Link></li>
+              <li><Link href="/tr/automotive" className="hover:text-[#45483F]">AutoClub Merter</Link></li>
               <li aria-hidden="true">/</li>
-              <li><Link href="/automotive/services" className="hover:text-[#45483F]">Hizmetler</Link></li>
+              <li><Link href="/tr/automotive/services" className="hover:text-[#45483F]">Hizmetler</Link></li>
               <li aria-hidden="true">/</li>
               <li aria-current="page" className="text-[#45483F]">{page.name}</li>
             </ol>
@@ -229,7 +231,7 @@ export default async function AutomotiveServiceDetailPage({ params }: Props) {
             {related.map((r) => (
               <li key={r.slug}>
                 <Link
-                  href={`/automotive/services/${r.slug}`}
+                  href={`/tr/automotive/services/${r.slug}`}
                   className="group flex items-center justify-between border border-[#D8D3C7] p-6 hover:border-[#45483F] transition-colors"
                 >
                   <span className="font-display-editorial text-2xl">{r.name}</span>
@@ -239,7 +241,7 @@ export default async function AutomotiveServiceDetailPage({ params }: Props) {
             ))}
             <li>
               <Link
-                href="/automotive/services"
+                href="/tr/automotive/services"
                 className="group flex items-center justify-between border border-[#D8D3C7] p-6 hover:border-[#45483F] transition-colors"
               >
                 <span className="font-display-editorial text-2xl">Tüm Otomotiv Hizmetleri</span>

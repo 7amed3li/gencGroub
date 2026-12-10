@@ -60,7 +60,7 @@ export function ConstructionAssemblyStory() {
     <section
       id="insaat-montaj-hikayesi"
       ref={containerRef}
-      aria-label="Genç Group İnşaat — 4K Architectural Build"
+      aria-label="Genç Group İnşaat, 4K Architectural Build"
       className="relative h-[210vh] lg:h-[260vh] bg-[#E8E4DA] text-[#45483F] border-b border-[#D8D3C7]"
     >
       {/* Sticky Viewport: Smooth scroll scrubbing on both mobile and desktop */}
@@ -324,7 +324,7 @@ export function ConstructionAssemblyStory() {
 
               <div className="pt-0.5 sm:pt-2">
                 <Link
-                  href="/construction"
+                  href={`/${locale}/construction`}
                   className="inline-flex items-center gap-2 border-b border-[#45483F]/60 pb-1 text-[11px] sm:text-xs font-medium uppercase tracking-[0.16em] text-[#45483F] hover:border-[#45483F] transition-colors"
                 >
                   <span>{t.assembly.consCta}</span>
