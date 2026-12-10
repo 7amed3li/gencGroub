@@ -12,6 +12,8 @@ import {
 import { ProjectCard } from "@/components/construction/ProjectCard";
 import { ConstructionAssemblyStory } from "@/components/sections/ConstructionAssemblyStory";
 import { MarketingLocationMap } from "@/components/ui/MarketingLocationMap";
+import { IntentFaq } from "@/components/sections/IntentFaq";
+import { CONSTRUCTION_FAQ } from "@/content/intentFaq";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function ConstructionPageClient() {
@@ -275,6 +277,8 @@ export function ConstructionPageClient() {
           </div>
         </div>
       </section>
+
+      <IntentFaq content={CONSTRUCTION_FAQ} headingId="construction-faq-heading" />
 
       {/* Full Interactive Marketing Construction Headquarters & Field Management Map */}
       <MarketingLocationMap division="construction" />

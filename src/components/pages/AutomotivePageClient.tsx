@@ -23,6 +23,8 @@ import { LuxuryMarqueeStrip } from "@/components/ui/LuxuryMarqueeStrip";
 import { LuxuryLightboxModal } from "@/components/ui/LuxuryLightboxModal";
 import { ArchitecturalCornerTicks } from "@/components/ui/StoryScrollArchitecture";
 import { MarketingLocationMap } from "@/components/ui/MarketingLocationMap";
+import { IntentFaq } from "@/components/sections/IntentFaq";
+import { AUTOMOTIVE_FAQ } from "@/content/intentFaq";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function AutomotivePageClient() {
@@ -282,6 +284,8 @@ export function AutomotivePageClient() {
 
         </div>
       </section>
+
+      <IntentFaq content={AUTOMOTIVE_FAQ} headingId="automotive-faq-heading" />
 
       {/* Full Interactive Marketing Workshop Location & Map */}
       <MarketingLocationMap division="automotive" />

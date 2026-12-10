@@ -76,36 +76,36 @@ export const PAGE_META: Record<
   },
   construction: {
     tr: {
-      title: "Genç Group İnşaat | İnşaat ve Yapı Çözümleri, Genç Group",
+      title: "İstanbul İnşaat Firması ve Kentsel Dönüşüm | Genç Group İnşaat, Zeytinburnu",
       description:
-        "Genç Group İnşaat; modern yapı anlayışı, kaliteli işçilik ve mühendislik disipliniyle profesyonel yapı çözümleri sunar.",
+        "Genç Group İnşaat, Zeytinburnu merkezli İstanbul inşaat firması: kentsel dönüşüm, betonarme ve çelik taşıyıcı sistem, doğal taş cephe, renovasyon ve anahtar teslim yapı. İletişim: 0532 600 95 61.",
     },
     en: {
-      title: "Genç Group Construction | Building and Construction Solutions",
+      title: "Construction Company in Istanbul and Urban Transformation | Genç Group Construction",
       description:
-        "Genç Group Construction builds residential and commercial projects with contemporary architecture, strong structural engineering and quality materials in Istanbul.",
+        "Genç Group Construction is an Istanbul construction company based in Zeytinburnu: urban transformation, reinforced concrete and steel structures, natural stone facades, renovation and turnkey building. Contact: 0532 600 95 61.",
     },
     ar: {
-      title: "Genç Group للإنشاءات | حلول البناء والمشاريع الإنشائية",
+      title: "شركة إنشاءات في إسطنبول والتحول الحضري | Genç Group للإنشاءات",
       description:
-        "تبني Genç Group للإنشاءات مشاريع سكنية وتجارية بعمارة معاصرة وهندسة إنشائية قوية ومواد عالية الجودة في إسطنبول.",
+        "Genç Group للإنشاءات شركة إنشاءات في إسطنبول مقرها زيتين بورنو: التحول الحضري، الهياكل الخرسانية المسلحة والفولاذية، واجهات الحجر الطبيعي، التجديد والبناء بتسليم مفتاح. للتواصل: 0532 600 95 61.",
     },
   },
   constructionProjects: {
     tr: {
-      title: "Mimari Yaklaşım ve Proje Portfolyosu | Genç Group İnşaat",
+      title: "İnşaat Projelerimiz ve Telsiz Projesi | Genç Group İnşaat, Zeytinburnu",
       description:
-        "Genç Group İnşaat mimari proje portfolyosu ve yapı yaklaşımları.",
+        "Genç Group İnşaat proje portfolyosu: Zeytinburnu Telsiz projesi başta olmak üzere betonarme yapı, mimari cephe ve anahtar teslim işlerin aşama aşama dönüşümü.",
     },
     en: {
-      title: "Architectural Approach and Project Portfolio | Genç Group Construction",
+      title: "Construction Projects and the Telsiz Project | Genç Group Construction",
       description:
-        "The Genç Group Construction project portfolio and architectural approach, including the Telsiz project and selected building work.",
+        "The Genç Group Construction project portfolio: the Telsiz project in Zeytinburnu and selected reinforced concrete, facade and turnkey building work, stage by stage.",
     },
     ar: {
-      title: "النهج المعماري ومحفظة المشاريع | Genç Group للإنشاءات",
+      title: "مشاريع الإنشاءات ومشروع تلسيز | Genç Group للإنشاءات",
       description:
-        "محفظة مشاريع Genç Group للإنشاءات ونهجها المعماري، بما فيها مشروع تلسيز وأعمال بناء مختارة.",
+        "محفظة مشاريع Genç Group للإنشاءات: مشروع تلسيز في زيتين بورنو وأعمال مختارة في الخرسانة المسلحة والواجهات والبناء بتسليم مفتاح، مرحلة بعد مرحلة.",
     },
   },
   contact: {
