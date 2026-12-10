@@ -11,7 +11,7 @@ import { AUTOMOTIVE_SERVICE_PAGES } from "@/content/automotiveServicePages";
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(CONTENT_LAST_UPDATED);
 
-  const routes: { path: string; priority: number }[] = [
+  const routes: { path: string; priority: number; lastModified?: string }[] = [
     { path: "/", priority: 1 },
     { path: "/automotive", priority: 0.9 },
     { path: "/automotive/services", priority: 0.8 },
@@ -21,15 +21,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { path: "/construction", priority: 0.8 },
     { path: "/construction/projects", priority: 0.8 },
-    { path: "/construction/projects/zeytinburnu-seyitnizam-g33", priority: 0.85 },
+    {
+      path: "/construction/projects/zeytinburnu-seyitnizam-g33",
+      priority: 0.85,
+      // Stage-header fix (commit 2216f2e) changed this page on 2026-12-07,
+      // after the shared content date. Keep its own honest date.
+      lastModified: "2026-12-07",
+    },
     { path: "/case-study", priority: 0.5 },
     { path: "/about", priority: 0.5 },
     { path: "/contact", priority: 0.7 },
   ];
 
-  return routes.map(({ path, priority }) => ({
+  return routes.map(({ path, priority, lastModified: routeLastModified }) => ({
     url: `${SITE_URL}${path}`,
-    lastModified,
+    lastModified: new Date(routeLastModified ?? CONTENT_LAST_UPDATED),
     changeFrequency: "monthly" as const,
     priority,
     alternates: {
