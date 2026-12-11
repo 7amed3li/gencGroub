@@ -1,15 +1,12 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowRightIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { EditorialReveal } from "@/components/ui/StoryScrollArchitecture";
-import { BRAND_INFO } from "@/content/siteData";
-import { useLanguage } from "@/context/LanguageContext";
+import { BRAND_INFO } from "@/content/brand";
+import type { Locale } from "@/content/siteData";
+import type { UiDictionary } from "@/content/dictionary";
 
-export function ContactCTASection() {
-  const { locale, t } = useLanguage();
+export function ContactCTASection({ locale, t }: { locale: Locale; t: UiDictionary }) {
   const auto = BRAND_INFO.automotiveDivision;
 
   return (
@@ -19,15 +16,11 @@ export function ContactCTASection() {
       className="section-padding bg-[#E8E4DA] text-[#45483F]"
     >
       <div className="container-editorial">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-10% 0px" }}
-          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+        <div
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-end"
         >
           <div className="lg:col-span-7 space-y-4 sm:space-y-5">
-            <p className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#69715F]">
+            <p className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#4F5747]">
               {t.contactCta.overline}
             </p>
             <EditorialReveal>
@@ -38,7 +31,7 @@ export function ContactCTASection() {
                 {t.contactCta.headline}
               </h2>
             </EditorialReveal>
-            <p className="text-sm sm:text-lg text-[#69715F] max-w-xl font-light leading-relaxed pt-1">
+            <p className="text-sm sm:text-lg text-[#4F5747] max-w-xl font-light leading-relaxed pt-1">
               {locale === "tr" ? (
                 <>
                   {t.contactCta.bodyPart1}{" "}
@@ -72,7 +65,7 @@ export function ContactCTASection() {
               href={auto.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between gap-3 bg-[#45483F] text-[#F3F0E8] px-5 sm:px-7 py-4 sm:py-4.5 transition-colors hover:bg-[#69715F]"
+              className="group flex items-center justify-between gap-3 bg-[#45483F] text-[#F3F0E8] px-5 sm:px-7 py-4 sm:py-4.5 transition-colors hover:bg-[#4F5747]"
             >
               <span className="inline-flex items-center gap-3 min-w-0">
                 <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#D8D3C7]" />
@@ -80,7 +73,7 @@ export function ContactCTASection() {
                   <span className="text-xs font-semibold uppercase tracking-[0.14em] leading-tight">
                     AutoClub Merter
                   </span>
-                  <span className="hidden sm:inline text-[#A5AA98]">·</span>
+                  <span className="hidden sm:inline text-[#B9BFA9]">·</span>
                   <span
                     dir="ltr"
                     className="text-[11px] sm:text-xs font-medium tracking-[0.1em] text-[#D8D3C7] whitespace-nowrap mt-0.5 sm:mt-0"
@@ -92,7 +85,7 @@ export function ContactCTASection() {
               <ArrowRightIcon className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1 rtl:rotate-180" />
             </a>
 
-            <Link
+            <Link prefetch={false}
               href={`/${locale}/contact?division=construction`}
               className="group flex items-center justify-between gap-3 border border-[#45483F]/35 bg-[#F3F0E8] px-5 sm:px-7 py-4 sm:py-4.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#45483F] transition-colors hover:bg-[#D8D3C7]"
             >
@@ -100,7 +93,7 @@ export function ContactCTASection() {
               <ArrowRightIcon className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1 rtl:rotate-180" />
             </Link>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

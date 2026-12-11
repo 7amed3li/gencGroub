@@ -1,24 +1,23 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import { ArchitecturalCornerTicks } from "@/components/ui/StoryScrollArchitecture";
-import type { ConstructionProjectStudy } from "@/content/siteData";
-import { useLanguage } from "@/context/LanguageContext";
+import type { ConstructionProjectStudy, Locale } from "@/content/siteData";
+import type { UiDictionary } from "@/content/dictionary";
 
 interface ProjectCardProps {
   project: ConstructionProjectStudy;
+  locale: Locale;
+  t: UiDictionary;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
-  const { t, locale } = useLanguage();
+export function ProjectCard({ project, locale, t }: ProjectCardProps) {
 
   return (
     <article className="group flex flex-col justify-between">
       <div>
-        <Link href={`/${locale}/construction/projects/${project.slug}`}>
+        <Link prefetch={false} href={`/${locale}/construction/projects/${project.slug}`}>
           <div className="luxury-image-frame is-revealed relative aspect-[16/10] w-full overflow-hidden bg-[#D8D3C7] mb-6 shadow-md">
             <ArchitecturalCornerTicks light />
             <Image
@@ -45,29 +44,29 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </Link>
 
         <div className="space-y-3">
-          <div className="flex items-center justify-between text-xs text-[#69715F]">
+          <div className="flex items-center justify-between text-xs text-[#4F5747]">
             <span className="uppercase tracking-[0.16em] font-medium">
               {project.category}
             </span>
-            <span className="font-mono text-[11px] text-[#8E9A7C]">
+            <span className="font-mono text-[11px] text-[#4F5747]">
               {project.location}
             </span>
           </div>
 
           <h3 className="font-display-editorial text-2xl sm:text-3xl text-[#45483F] group-hover:text-[#2F322A] transition-colors leading-[1.16]">
-            <Link href={`/${locale}/construction/projects/${project.slug}`}>
+            <Link prefetch={false} href={`/${locale}/construction/projects/${project.slug}`}>
               {project.title}
             </Link>
           </h3>
 
-          <p className="text-sm text-[#69715F] leading-relaxed line-clamp-3">
+          <p className="text-sm text-[#4F5747] leading-relaxed line-clamp-3">
             {project.editorialSummary}
           </p>
         </div>
       </div>
 
       <div className="pt-6 mt-6 border-t border-[#D8D3C7]">
-        <Link
+        <Link prefetch={false}
           href={`/${locale}/construction/projects/${project.slug}`}
           className="link-editorial"
         >

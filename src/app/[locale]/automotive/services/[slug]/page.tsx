@@ -10,7 +10,7 @@ import {
   WhatsAppIcon,
   MapPinIcon,
 } from "@/components/ui/Icons";
-import { BRAND_INFO } from "@/content/siteData";
+import { BRAND_INFO } from "@/content/brand";
 import {
   AUTOMOTIVE_SERVICE_PAGES,
   getAutomotiveServicePage,
@@ -84,13 +84,13 @@ export default async function AutomotiveServiceDetailPage({ params }: Props) {
       {/* Hero */}
       <section className="border-b border-[#D8D3C7] bg-[#E8E4DA]">
         <div className="container-editorial py-12 lg:py-20">
-          <nav aria-label="Breadcrumb" className="mb-8 text-xs text-[#69715F]">
+          <nav aria-label="Breadcrumb" className="mb-8 text-xs text-[#4F5747]">
             <ol className="flex flex-wrap items-center gap-2">
-              <li><Link href="/" className="hover:text-[#45483F]">Ana Sayfa</Link></li>
+              <li><Link prefetch={false} href="/" className="hover:text-[#45483F]">Ana Sayfa</Link></li>
               <li aria-hidden="true">/</li>
-              <li><Link href="/tr/automotive" className="hover:text-[#45483F]">AutoClub Merter</Link></li>
+              <li><Link prefetch={false} href="/tr/automotive" className="hover:text-[#45483F]">AutoClub Merter</Link></li>
               <li aria-hidden="true">/</li>
-              <li><Link href="/tr/automotive/services" className="hover:text-[#45483F]">Hizmetler</Link></li>
+              <li><Link prefetch={false} href="/tr/automotive/services" className="hover:text-[#45483F]">Hizmetler</Link></li>
               <li aria-hidden="true">/</li>
               <li aria-current="page" className="text-[#45483F]">{page.name}</li>
             </ol>
@@ -127,6 +127,8 @@ export default async function AutomotiveServiceDetailPage({ params }: Props) {
                   alt={page.imageAlt}
                   fill
                   priority
+                  fetchPriority="high"
+                  quality={65}
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
@@ -146,7 +148,7 @@ export default async function AutomotiveServiceDetailPage({ params }: Props) {
             {page.whatWeDo.map((b) => (
               <div key={b.heading} className="space-y-3">
                 <h3 className="font-display-editorial text-2xl">{b.heading}</h3>
-                <p className="text-sm text-[#69715F] leading-relaxed">{b.body}</p>
+                <p className="text-sm text-[#4F5747] leading-relaxed">{b.body}</p>
               </div>
             ))}
           </div>
@@ -190,11 +192,11 @@ export default async function AutomotiveServiceDetailPage({ params }: Props) {
           <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
             {page.steps.map((s, i) => (
               <li key={s.title} className="border-t border-[#45483F] pt-5 space-y-2">
-                <span className="text-xs tracking-[0.18em] text-[#69715F]">
+                <span className="text-xs tracking-[0.18em] text-[#4F5747]">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="font-display-editorial text-xl">{s.title}</h3>
-                <p className="text-sm text-[#69715F] leading-relaxed">{s.body}</p>
+                <p className="text-sm text-[#4F5747] leading-relaxed">{s.body}</p>
               </li>
             ))}
           </ol>
@@ -212,7 +214,7 @@ export default async function AutomotiveServiceDetailPage({ params }: Props) {
       </section>
 
       {/* Interactive Marketing Atelier Location & Map */}
-      <MarketingLocationMap division="automotive" />
+      <MarketingLocationMap locale="tr" division="automotive" />
 
       {/* Related services */}
       <section className="section-padding">
@@ -221,7 +223,7 @@ export default async function AutomotiveServiceDetailPage({ params }: Props) {
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {related.map((r) => (
               <li key={r.slug}>
-                <Link
+                <Link prefetch={false}
                   href={`/tr/automotive/services/${r.slug}`}
                   className="group flex items-center justify-between border border-[#D8D3C7] p-6 hover:border-[#45483F] transition-colors"
                 >
@@ -231,7 +233,7 @@ export default async function AutomotiveServiceDetailPage({ params }: Props) {
               </li>
             ))}
             <li>
-              <Link
+              <Link prefetch={false}
                 href="/tr/automotive/services"
                 className="group flex items-center justify-between border border-[#D8D3C7] p-6 hover:border-[#45483F] transition-colors"
               >

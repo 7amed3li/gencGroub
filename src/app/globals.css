@@ -52,8 +52,16 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Arabic RTL Typography & Script Continuity */
+/* Arabic font is self-hosted and only referenced under RTL, so tr/en
+   pages never download it. Preloaded manually on Arabic pages. */
+@font-face {
+  font-family: "Noto Kufi Arabic";
+  src: url("/fonts/noto-kufi-arabic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
 [dir="rtl"] {
+  --font-arabic: "Noto Kufi Arabic";
   font-family: var(--font-arabic), var(--font-sans);
 }
 
@@ -300,5 +308,82 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* CSS-only motion (replaces framer-motion on the public pages) */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-bg-parallax {
+  from { transform: translateY(0) scale(1.02); }
+  to { transform: translateY(14%) scale(1.12); }
+}
+@keyframes hero-content-drift {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(10%); opacity: 0.15; }
+}
+@keyframes story-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes editorial-reveal {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes brand-bg-drift {
+  from { transform: translate(4%, -50%); }
+  to { transform: translate(-24%, -50%); }
+}
+@keyframes group-line-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+.hero-bg-parallax {
+  animation: hero-bg-parallax linear both;
+  animation-timeline: scroll(root);
+  animation-range: 0 100vh;
+}
+.hero-content-drift {
+  animation: hero-content-drift linear both;
+  animation-timeline: scroll(root);
+  animation-range: 0 85vh;
+}
+.story-progress-line {
+  transform: scaleX(0);
+  animation: story-progress linear both;
+  animation-timeline: scroll(root);
+}
+.editorial-reveal {
+  animation: editorial-reveal linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 55%;
+}
+.brand-bg-drift {
+  animation: brand-bg-drift linear both;
+  animation-timeline: view();
+  animation-range: entry 0% exit 100%;
+}
+.group-line-grow {
+  transform-origin: top;
+  animation: group-line-grow linear both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 60%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-parallax,
+  .hero-content-drift,
+  .story-progress-line,
+  .editorial-reveal,
+  .brand-bg-drift,
+  .group-line-grow {
+    animation: none;
+    transform: none;
+    opacity: 1;
   }
 }

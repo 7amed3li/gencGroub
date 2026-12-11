@@ -4,6 +4,7 @@ import { constructMetadata } from "@/lib/seo";
 import { PAGE_META } from "@/lib/pageMeta";
 import { isLocale } from "@/lib/i18n";
 import { ContactPageClient } from "@/components/pages/ContactPageClient";
+import { UI_DICTIONARY } from "@/content/dictionary";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -14,10 +15,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 
 interface ContactPageProps {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<{ division?: string; service?: string }>;
 }
 
-export default async function ContactPage({ searchParams }: ContactPageProps) {
+export default async function ContactPage({ params, searchParams }: ContactPageProps) {
+  const { locale: raw } = await params;
+  const locale = isLocale(raw) ? raw : "tr";
   const resolvedParams = await searchParams;
   const defaultDivision =
     resolvedParams.division === "construction" ? "construction" : "automotive";
@@ -25,6 +29,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
   return (
     <ContactPageClient
+      locale={locale}
+      t={UI_DICTIONARY[locale]}
       defaultDivision={defaultDivision}
       defaultService={defaultService}
     />

@@ -2,8 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { usePathname, useRouter } from "next/navigation";
 import {
   MenuIcon,
   CloseIcon,
@@ -18,8 +17,10 @@ import {
   FlagEnIcon,
   FlagArIcon,
 } from "@/components/ui/Icons";
-import { BRAND_INFO, type Locale } from "@/content/siteData";
-import { useLanguage } from "@/context/LanguageContext";
+import { BRAND_INFO } from "@/content/brand";
+import type { Locale } from "@/content/siteData";
+import { LOCALES as LOCALE_CODES, LOCALE_COOKIE } from "@/lib/i18n";
+import type { UiDictionary } from "@/content/dictionary";
 import { cn } from "@/lib/utils";
 
 const LOCALES: {
@@ -33,9 +34,31 @@ const LOCALES: {
   { code: "ar", label: "AR", fullName: "العربية", Flag: FlagArIcon },
 ];
 
-export function Navbar() {
+export function Navbar({
+  locale,
+  nav,
+}: {
+  locale: Locale;
+  nav: UiDictionary["nav"];
+}) {
   const pathname = usePathname();
-  const { locale, setLocale, t } = useLanguage();
+  const router = useRouter();
+  const t = { nav };
+  const setLocale = (next: Locale) => {
+    try {
+      document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+      window.localStorage.setItem(LOCALE_COOKIE, next);
+    } catch {
+      // ignore storage errors
+    }
+    const segments = (pathname || "/").split("/").filter(Boolean);
+    if (segments.length && (LOCALE_CODES as string[]).includes(segments[0])) {
+      segments[0] = next;
+    } else {
+      segments.unshift(next);
+    }
+    router.push(`/${segments.join("/")}`);
+  };
   const [scrolled, setScrolled] = useState(false);
   const [overlayOpen, setOverlayOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
@@ -68,12 +91,13 @@ export function Navbar() {
     },
   ];
 
+  const pathWithoutLocale = pathname.replace(/^\/(tr|en|ar)(?=\/|$)/, "") || "/";
   const isHeroPage =
-    pathname === "/" ||
-    pathname === "/automotive" ||
-    pathname === "/construction" ||
-    pathname.startsWith("/construction/case-study") ||
-    pathname === "/case-study";
+    pathWithoutLocale === "/" ||
+    pathWithoutLocale === "/automotive" ||
+    pathWithoutLocale === "/construction" ||
+    pathWithoutLocale.startsWith("/construction/case-study") ||
+    pathWithoutLocale === "/case-study";
   const useLightTextOnHero = isHeroPage && !scrolled && !overlayOpen;
 
   useEffect(() => {
@@ -138,7 +162,7 @@ export function Navbar() {
       >
         <div className="container-editorial flex items-center justify-between gap-3 sm:gap-6">
           {/* Pure Editorial Wordmark */}
-          <Link
+          <Link prefetch={false}
             href={`/${locale}`}
             className="focus:outline-none group shrink-0"
             aria-label="Genç Group"
@@ -167,7 +191,7 @@ export function Navbar() {
                   : pathname.startsWith(`/${locale}${item.href}`);
 
               return (
-                <Link
+                <Link prefetch={false}
                   key={item.href}
                   href={`/${locale}${item.href}`}
                   className={cn(
@@ -178,7 +202,7 @@ export function Navbar() {
                         : "text-[#D8D3C7] hover:text-[#F3F0E8]"
                       : isActive
                         ? "text-[#45483F]"
-                        : "text-[#69715F] hover:text-[#45483F]"
+                        : "text-[#4F5747] hover:text-[#45483F]"
                   )}
                 >
                   <span>{item.label}</span>
@@ -205,7 +229,7 @@ export function Navbar() {
                 onClick={() => setLangMenuOpen((prev) => !prev)}
                 aria-expanded={langMenuOpen}
                 aria-haspopup="listbox"
-                aria-label="Dil Seçimi / Language Selection"
+                aria-label={`${currentLocaleObj.label}, ${locale === "ar" ? "اختيار اللغة" : locale === "en" ? "Language selection" : "Dil seçimi"}`}
                 className={cn(
                   "inline-flex items-center gap-2 px-3 py-2 text-xs font-semibold uppercase tracking-[0.1em] border transition-colors cursor-pointer",
                   overlayOpen || useLightTextOnHero
@@ -223,15 +247,10 @@ export function Navbar() {
                 />
               </button>
 
-              <AnimatePresence>
-                {langMenuOpen && (
-                  <motion.div
+              <>{langMenuOpen && (
+                  <div
                     role="listbox"
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 6 }}
-                    transition={{ duration: 0.18 }}
-                    className="absolute right-0 mt-2 w-40 border border-[#D8D3C7] bg-[#F3F0E8] text-[#45483F] shadow-xl py-1 z-50"
+                    className="absolute right-0 mt-2 w-40 border border-[#D8D3C7] bg-[#F3F0E8] text-[#45483F] shadow-xl py-1 z-50 animate-[fade-up_0.18s_ease_both]"
                   >
                     {LOCALES.map(({ code, label, fullName, Flag }) => {
                       const active = locale === code;
@@ -249,7 +268,7 @@ export function Navbar() {
                             "w-full flex items-center justify-between px-3.5 py-2.5 text-xs transition-colors cursor-pointer",
                             active
                               ? "bg-[#E8E4DA] text-[#45483F] font-semibold"
-                              : "text-[#69715F] hover:bg-[#E8E4DA]/60 hover:text-[#45483F]"
+                              : "text-[#4F5747] hover:bg-[#E8E4DA]/60 hover:text-[#45483F]"
                           )}
                         >
                           <span className="inline-flex items-center gap-2.5">
@@ -270,25 +289,24 @@ export function Navbar() {
                           {active ? (
                             <CheckIcon className="h-3.5 w-3.5 text-[#45483F]" />
                           ) : (
-                            <span className="text-[10px] uppercase text-[#A5AA98]">
+                            <span className="text-[10px] uppercase text-[#4F5747]">
                               {label}
                             </span>
                           )}
                         </button>
                       );
                     })}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                  </div>
+                )}</>
             </div>
 
-            <Link
+            <Link prefetch={false}
               href={`/${locale}/contact`}
               className={cn(
                 "hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] transition-colors",
                 overlayOpen || useLightTextOnHero
                   ? "bg-[#F3F0E8] text-[#45483F] hover:bg-[#D8D3C7]"
-                  : "bg-[#45483F] text-[#F3F0E8] hover:bg-[#69715F]"
+                  : "bg-[#45483F] text-[#F3F0E8] hover:bg-[#4F5747]"
               )}
             >
               <span>{t.nav.contact}</span>
@@ -305,7 +323,7 @@ export function Navbar() {
                 "lg:hidden inline-flex items-center gap-2 py-1.5 text-xs uppercase tracking-[0.18em] transition-colors",
                 overlayOpen || useLightTextOnHero
                   ? "text-[#F3F0E8]"
-                  : "text-[#45483F] hover:text-[#69715F]"
+                  : "text-[#45483F] hover:text-[#4F5747]"
               )}
             >
               <span className="hidden sm:inline text-[11px] font-medium">
@@ -322,24 +340,19 @@ export function Navbar() {
       </header>
 
       {/* Fullscreen Editorial Overlay Navigation in Deep Olive (#45483F) */}
-      <AnimatePresence>
-        {overlayOpen && (
-          <motion.div
+      <>{overlayOpen && (
+          <div
             id="fullscreen-navigation-overlay"
             role="dialog"
             aria-modal="true"
-            aria-label="Site Navigation"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
-            className="fixed inset-0 z-40 bg-[#45483F] text-[#F3F0E8] pt-28 pb-12 overflow-y-auto"
+            aria-label={locale === "ar" ? "التنقل في الموقع" : locale === "en" ? "Site navigation" : "Site gezinmesi"}
+            className="fixed inset-0 z-40 bg-[#45483F] text-[#F3F0E8] pt-28 pb-12 overflow-y-auto animate-[fade-in_0.35s_ease_both]"
           >
             <div className="container-editorial min-h-[calc(100vh-10rem)] flex flex-col justify-between">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-6">
                 <div className="lg:col-span-7 flex flex-col justify-center divide-y divide-[#A5AA98]/25">
                   {PRIMARY_NAV.map((item) => (
-                    <Link
+                    <Link prefetch={false}
                       key={item.href}
                       href={`/${locale}${item.href}`}
                       onClick={() => setOverlayOpen(false)}
@@ -348,7 +361,7 @@ export function Navbar() {
                       <span className="font-display-editorial text-4xl sm:text-6xl font-normal tracking-tight text-[#F3F0E8]">
                         {item.label}
                       </span>
-                      <span className="text-sm text-[#A5AA98]">
+                      <span className="text-sm text-[#B9BFA9]">
                         {item.sublabel}
                       </span>
                     </Link>
@@ -357,7 +370,7 @@ export function Navbar() {
 
                 <div className="lg:col-span-4 lg:col-start-9 flex flex-col justify-center space-y-10">
                   <div className="space-y-3">
-                    <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#A5AA98]">
+                    <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#B9BFA9]">
                       AutoClub Merter
                     </h3>
                     <a
@@ -367,11 +380,11 @@ export function Navbar() {
                       title="Google Haritalar'da Aç (AutoClub Merter)"
                       className="group flex items-start gap-2 text-sm text-[#D8D3C7] hover:text-[#F3F0E8] leading-relaxed transition-colors"
                     >
-                      <MapPinIcon className="h-4 w-4 shrink-0 text-[#A5AA98] mt-1 group-hover:text-[#F3F0E8]" />
+                      <MapPinIcon className="h-4 w-4 shrink-0 text-[#B9BFA9] mt-1 group-hover:text-[#F3F0E8]" />
                       <span className="group-hover:underline underline-offset-4">
                         {BRAND_INFO.automotiveDivision.address}
                       </span>
-                      <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-[#A5AA98] mt-1 opacity-70 group-hover:opacity-100" />
+                      <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-[#B9BFA9] mt-1 opacity-70 group-hover:opacity-100" />
                     </a>
                     <div className="pt-2 flex flex-col gap-2.5 text-sm">
                       <a
@@ -379,7 +392,7 @@ export function Navbar() {
                         dir="ltr"
                         className="inline-flex items-center gap-2 text-[#F3F0E8] hover:text-[#D8D3C7]"
                       >
-                        <PhoneIcon className="h-4 w-4 text-[#A5AA98]" />
+                        <PhoneIcon className="h-4 w-4 text-[#B9BFA9]" />
                         <span>{BRAND_INFO.automotiveDivision.phoneDisplay}</span>
                       </a>
                       <a
@@ -389,15 +402,15 @@ export function Navbar() {
                         aria-label="AutoClub Merter Instagram"
                         className="inline-flex items-center gap-2 text-[#D8D3C7] hover:text-[#F3F0E8]"
                       >
-                        <InstagramIcon className="h-4 w-4 text-[#A5AA98]" />
+                        <InstagramIcon className="h-4 w-4 text-[#B9BFA9]" />
                         <span>Instagram</span>
-                        <ArrowUpRightIcon className="h-3.5 w-3.5 text-[#A5AA98]" />
+                        <ArrowUpRightIcon className="h-3.5 w-3.5 text-[#B9BFA9]" />
                       </a>
                     </div>
                   </div>
 
                   <div className="space-y-3 border-t border-[#A5AA98]/25 pt-8">
-                    <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#A5AA98]">
+                    <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#B9BFA9]">
                       Genç Group İnşaat
                     </h3>
                     <a
@@ -407,22 +420,21 @@ export function Navbar() {
                       title="Google Haritalar'da Aç (Genç İnşaat)"
                       className="group flex items-start gap-2 text-sm text-[#D8D3C7] hover:text-[#F3F0E8] leading-relaxed transition-colors"
                     >
-                      <MapPinIcon className="h-4 w-4 shrink-0 text-[#A5AA98] mt-1 group-hover:text-[#F3F0E8]" />
+                      <MapPinIcon className="h-4 w-4 shrink-0 text-[#B9BFA9] mt-1 group-hover:text-[#F3F0E8]" />
                       <span className="group-hover:underline underline-offset-4">
                         {BRAND_INFO.constructionDivision.address}
                       </span>
-                      <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-[#A5AA98] mt-1 opacity-70 group-hover:opacity-100" />
+                      <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-[#B9BFA9] mt-1 opacity-70 group-hover:opacity-100" />
                     </a>
-                    <p className="text-xs text-[#A5AA98] leading-relaxed pt-1">
+                    <p className="text-xs text-[#B9BFA9] leading-relaxed pt-1">
                       {t.nav.constructionNote}
                     </p>
                   </div>
                 </div>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        )}</>
     </>
   );
 }

@@ -1,12 +1,10 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, CheckIcon } from "@/components/ui/Icons";
 import { ArchitecturalCornerTicks } from "@/components/ui/StoryScrollArchitecture";
-import type { AutomotiveService } from "@/content/siteData";
-import { useLanguage } from "@/context/LanguageContext";
+import type { AutomotiveService, Locale } from "@/content/siteData";
+import type { UiDictionary } from "@/content/dictionary";
 import { cn } from "@/lib/utils";
 
 const DETAIL_LABEL = {
@@ -18,13 +16,16 @@ const DETAIL_LABEL = {
 interface ServiceEditorialBlockProps {
   service: AutomotiveService;
   reversed?: boolean;
+  locale: Locale;
+  t: UiDictionary;
 }
 
 export function ServiceEditorialBlock({
   service,
   reversed = false,
+  locale,
+  t,
 }: ServiceEditorialBlockProps) {
-  const { t, locale } = useLanguage();
 
   return (
     <article
@@ -57,16 +58,16 @@ export function ServiceEditorialBlock({
           )}
         >
           <div className="space-y-2">
-            <p className="text-xs uppercase tracking-[0.18em] text-[#69715F]">
+            <p className="text-xs uppercase tracking-[0.18em] text-[#4F5747]">
               {service.index} · {service.titleEn}
             </p>
             <h2 className="font-display-editorial text-4xl sm:text-5xl text-[#45483F]">
               {service.title}
             </h2>
-            <p className="text-sm text-[#69715F] pt-1">{service.subtitle}</p>
+            <p className="text-sm text-[#4F5747] pt-1">{service.subtitle}</p>
           </div>
 
-          <p className="text-base text-[#45483F]/85 font-light leading-relaxed">
+          <p className="text-base text-[#45483F] font-light leading-relaxed">
             {service.description}
           </p>
 
@@ -74,7 +75,7 @@ export function ServiceEditorialBlock({
             {service.technicalApproach.map((step) => (
               <li
                 key={step}
-                className="flex items-start gap-3 text-sm text-[#69715F]"
+                className="flex items-start gap-3 text-sm text-[#4F5747]"
               >
                 <CheckIcon className="h-4 w-4 text-[#45483F] shrink-0 mt-1" />
                 <span>{step}</span>
@@ -83,7 +84,7 @@ export function ServiceEditorialBlock({
           </ul>
 
           <div className="pt-4 flex flex-wrap gap-x-8 gap-y-3">
-            <Link
+            <Link prefetch={false}
               href={`/tr/automotive/services/${service.slug}`}
               className="link-editorial"
             >
@@ -91,7 +92,7 @@ export function ServiceEditorialBlock({
               <ArrowRightIcon className="h-4 w-4 rtl:rotate-180" />
             </Link>
             {service.slug === "oto-boya" && (
-              <Link
+              <Link prefetch={false}
                 href={`/tr/automotive/services/ppf-seramik-kaplama`}
                 className="link-editorial"
               >
@@ -99,7 +100,7 @@ export function ServiceEditorialBlock({
                 <ArrowRightIcon className="h-4 w-4 rtl:rotate-180" />
               </Link>
             )}
-            <Link
+            <Link prefetch={false}
               href={`/${locale}/contact?division=automotive&service=${service.slug}`}
               className="link-editorial"
             >

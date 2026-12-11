@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import {
@@ -9,14 +7,21 @@ import {
   MailIcon,
   ArrowUpRightIcon,
 } from "@/components/ui/Icons";
-import { BRAND_INFO, getAutomotiveServices } from "@/content/siteData";
-import { useLanguage } from "@/context/LanguageContext";
+import { BRAND_INFO } from "@/content/brand";
+import type { AutomotiveService, Locale } from "@/content/siteData";
+import type { UiDictionary } from "@/content/dictionary";
 
-export function Footer() {
+export function Footer({
+  locale,
+  t,
+  services,
+}: {
+  locale: Locale;
+  t: UiDictionary;
+  services: AutomotiveService[];
+}) {
   const currentYear = new Date().getFullYear();
-  const { locale, t } = useLanguage();
   const auto = BRAND_INFO.automotiveDivision;
-  const services = getAutomotiveServices(locale);
 
   return (
     <footer className="bg-[#45483F] text-[#F3F0E8] border-t border-[#69715F]/40">
@@ -46,13 +51,13 @@ export function Footer() {
 
           {/* Column 2: Automotive Division */}
           <div className="lg:col-span-3 space-y-4">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#A5AA98]">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#B9BFA9]">
               AutoClub Merter
             </p>
             <ul className="space-y-2.5 text-sm">
               {services.map((service) => (
                 <li key={service.id}>
-                  <Link
+                  <Link prefetch={false}
                     href={`/tr/automotive/services/${service.slug}`}
                     className="text-[#D8D3C7] hover:text-[#F3F0E8] transition-colors"
                   >
@@ -70,14 +75,14 @@ export function Footer() {
                 title="Google Haritalar'da Aç (AutoClub Merter)"
                 className="inline-flex items-center gap-1.5 group hover:text-[#F3F0E8] transition-colors"
               >
-                <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#A5AA98] group-hover:text-[#F3F0E8]" />
+                <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#B9BFA9] group-hover:text-[#F3F0E8]" />
                 <span className="group-hover:underline underline-offset-4">
                   {auto.shortAddress || "Platform Merter, İstanbul"}
                 </span>
-                <ArrowUpRightIcon className="h-3 w-3 text-[#A5AA98] opacity-75 group-hover:opacity-100" />
+                <ArrowUpRightIcon className="h-3 w-3 text-[#B9BFA9] opacity-75 group-hover:opacity-100" />
               </a>
               <p className="flex items-center gap-2">
-                <PhoneIcon className="h-3.5 w-3.5 shrink-0 text-[#A5AA98]" />
+                <PhoneIcon className="h-3.5 w-3.5 shrink-0 text-[#B9BFA9]" />
                 <a
                   href={auto.phoneHref}
                   className="text-[#F3F0E8] hover:underline"
@@ -87,7 +92,7 @@ export function Footer() {
                 </a>
               </p>
               <p className="flex items-center gap-2">
-                <MailIcon className="h-3.5 w-3.5 shrink-0 text-[#A5AA98]" />
+                <MailIcon className="h-3.5 w-3.5 shrink-0 text-[#B9BFA9]" />
                 <a
                   href={`mailto:${auto.email}`}
                   className="hover:text-[#F3F0E8]"
@@ -100,12 +105,12 @@ export function Footer() {
 
           {/* Column 3: Construction Division */}
           <div className="lg:col-span-3 space-y-4">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#A5AA98]">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#B9BFA9]">
               Genç Group İnşaat
             </p>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link
+                <Link prefetch={false}
                   href={`/${locale}/construction`}
                   className="text-[#D8D3C7] hover:text-[#F3F0E8] transition-colors"
                 >
@@ -113,7 +118,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href={`/${locale}/construction/projects`}
                   className="text-[#D8D3C7] hover:text-[#F3F0E8] transition-colors"
                 >
@@ -130,23 +135,23 @@ export function Footer() {
                 title="Google Haritalar'da Aç (Genç İnşaat)"
                 className="inline-flex items-center gap-1.5 group hover:text-[#F3F0E8] transition-colors"
               >
-                <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#A5AA98] group-hover:text-[#F3F0E8]" />
+                <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#B9BFA9] group-hover:text-[#F3F0E8]" />
                 <span className="group-hover:underline underline-offset-4">
                   {BRAND_INFO.constructionDivision.shortAddress || "Zeytinburnu, İstanbul"}
                 </span>
-                <ArrowUpRightIcon className="h-3 w-3 text-[#A5AA98] opacity-75 group-hover:opacity-100" />
+                <ArrowUpRightIcon className="h-3 w-3 text-[#B9BFA9] opacity-75 group-hover:opacity-100" />
               </a>
             </div>
           </div>
 
           {/* Column 4: Corporate */}
           <div className="lg:col-span-2 space-y-4">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#A5AA98]">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#B9BFA9]">
               {t.footer.corporate}
             </p>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link
+                <Link prefetch={false}
                   href={`/${locale}/about`}
                   className="text-[#D8D3C7] hover:text-[#F3F0E8] transition-colors"
                 >
@@ -154,7 +159,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href={`/${locale}/contact`}
                   className="text-[#D8D3C7] hover:text-[#F3F0E8] transition-colors"
                 >
@@ -167,29 +172,29 @@ export function Footer() {
       </div>
 
       <div className="border-t border-[#69715F]/40 py-6 pb-24 sm:pb-6">
-        <div className="container-editorial flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#A5AA98] text-center md:text-start">
+        <div className="container-editorial flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#B9BFA9] text-center md:text-start">
           <p>© {currentYear} Genç Group.</p>
           <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-8">
-            <Link
+            <Link prefetch={false}
               href={`/${locale}/automotive`}
               className="hover:text-[#F3F0E8] transition-colors"
             >
               AutoClub Merter
             </Link>
-            <Link
+            <Link prefetch={false}
               href={`/${locale}/construction`}
               className="hover:text-[#F3F0E8] transition-colors"
             >
               Genç Group İnşaat
             </Link>
           </div>
-          <p className="flex items-center justify-center gap-1.5 text-xs text-[#A5AA98]">
+          <p className="flex items-center justify-center gap-1.5 text-xs text-[#B9BFA9]">
             <span>{t.footer.devLabel}</span>
             <a
               href={`https://www.hamedmohamed.dev/${locale}`}
               target="_blank"
               rel="noopener"
-              className="text-[#A5AA98] underline underline-offset-4 transition-colors"
+              className="text-[#B9BFA9] underline underline-offset-4 transition-colors"
             >
               {t.footer.devName}
             </a>

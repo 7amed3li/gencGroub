@@ -5,11 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRightIcon } from "@/components/ui/Icons";
 import { ArchitecturalCornerTicks } from "@/components/ui/StoryScrollArchitecture";
-import { useLanguage } from "@/context/LanguageContext";
+import type { Locale } from "@/content/siteData";
+import type { UiDictionary } from "@/content/dictionary";
 import { cn } from "@/lib/utils";
 
-export function SplitBusinessSection() {
-  const { t, locale } = useLanguage();
+export function SplitBusinessSection({ locale, t }: { locale: Locale; t: UiDictionary["split"] }) {
   const [activeSide, setActiveSide] = useState<
     "automotive" | "construction" | null
   >(null);
@@ -24,18 +24,18 @@ export function SplitBusinessSection() {
       <div className="container-editorial py-12 sm:py-16 lg:py-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
           <div>
-            <p className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#69715F] mb-2.5 sm:mb-3">
-              {t.split.overline}
+            <p className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#4F5747] mb-2.5 sm:mb-3">
+              {t.overline}
             </p>
             <h2
               id="split-business-heading"
               className="font-display-editorial text-3xl sm:text-5xl lg:text-6xl text-[#45483F]"
             >
-              {t.split.headline}
+              {t.headline}
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-[#69715F] max-w-md font-light leading-relaxed">
-            {t.split.description}
+          <p className="text-sm sm:text-base text-[#4F5747] max-w-md font-light leading-relaxed">
+            {t.description}
           </p>
         </div>
       </div>
@@ -46,7 +46,7 @@ export function SplitBusinessSection() {
         onMouseLeave={() => setActiveSide(null)}
       >
         {/* PANEL 1: AUTOMOTIVE, AUTOCLUB MERTER */}
-        <Link
+        <Link prefetch={false}
           href={`/${locale}/automotive`}
           onMouseEnter={() => setActiveSide("automotive")}
           onFocus={() => setActiveSide("automotive")}
@@ -65,30 +65,31 @@ export function SplitBusinessSection() {
             alt="AutoClub Merter"
             fill
             sizes="(max-width: 1024px) 100vw, 60vw"
+            quality={60}
             className="object-cover object-center transition-transform duration-1000 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#262822]/95 via-[#2C2F28]/45 to-transparent" />
 
           <div className="relative z-10 max-w-lg">
             <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#D8D3C7] mb-1.5 sm:mb-2">
-              {t.split.autoOverline}
+              {t.autoOverline}
             </p>
             <h3 className="font-display-editorial text-3xl sm:text-5xl text-[#F3F0E8]">
               AutoClub Merter
             </h3>
             <p className="mt-2 text-xs sm:text-sm text-[#D8D3C7]/90 font-light leading-relaxed">
-              {t.split.autoSpecs}
+              {t.autoSpecs}
             </p>
 
             <div className="mt-4 sm:mt-6 inline-flex items-center gap-2 border-b border-[#F3F0E8]/60 pb-1.5 text-[11px] sm:text-xs font-medium uppercase tracking-[0.16em] text-[#F3F0E8] group-hover:border-[#F3F0E8]">
-              <span>{t.split.autoCta}</span>
+              <span>{t.autoCta}</span>
               <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </div>
           </div>
         </Link>
 
         {/* PANEL 2: CONSTRUCTION, GENÇ GROUP İNŞAAT */}
-        <Link
+        <Link prefetch={false}
           href={`/${locale}/construction`}
           onMouseEnter={() => setActiveSide("construction")}
           onFocus={() => setActiveSide("construction")}
@@ -107,23 +108,24 @@ export function SplitBusinessSection() {
             alt="Genç Group İnşaat"
             fill
             sizes="(max-width: 1024px) 100vw, 60vw"
+            quality={60}
             className="object-cover object-center transition-transform duration-1000 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#262822]/95 via-[#2C2F28]/45 to-transparent" />
 
           <div className="relative z-10 max-w-lg">
             <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#D8D3C7] mb-1.5 sm:mb-2">
-              {t.split.consOverline}
+              {t.consOverline}
             </p>
             <h3 className="font-display-editorial text-3xl sm:text-5xl text-[#F3F0E8]">
               Genç Group İnşaat
             </h3>
             <p className="mt-2 text-xs sm:text-sm text-[#D8D3C7]/90 font-light leading-relaxed">
-              {t.split.consSpecs}
+              {t.consSpecs}
             </p>
 
             <div className="mt-4 sm:mt-6 inline-flex items-center gap-2 border-b border-[#F3F0E8]/60 pb-1.5 text-[11px] sm:text-xs font-medium uppercase tracking-[0.16em] text-[#F3F0E8] group-hover:border-[#F3F0E8]">
-              <span>{t.split.consCta}</span>
+              <span>{t.consCta}</span>
               <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </div>
           </div>

@@ -51,12 +51,13 @@ export async function generateMetadata({
 export default async function ProjectDetailPage({
   params,
 }: ProjectDetailPageProps) {
-  const { slug } = await params;
-  const project = CONSTRUCTION_PROJECT_STUDIES.find((p) => p.slug === slug);
+  const { locale: raw, slug } = await params;
+  const locale = isLocale(raw) ? raw : "tr";
+  const project = getConstructionProjects(locale).find((p) => p.slug === slug);
 
   if (!project) {
     notFound();
   }
 
-  return <ProjectDetailPageClient slug={slug} />;
+  return <ProjectDetailPageClient locale={locale} project={project} />;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
   MapPinIcon,
   PhoneIcon,
@@ -9,10 +9,11 @@ import {
   ArrowRightIcon,
 } from "@/components/ui/Icons";
 import { ArchitecturalCornerTicks } from "@/components/ui/StoryScrollArchitecture";
-import { BRAND_INFO } from "@/content/siteData";
-import { useLanguage } from "@/context/LanguageContext";
+import { BRAND_INFO } from "@/content/brand";
+import type { Locale } from "@/content/siteData";
 
 interface MarketingLocationMapProps {
+  locale: Locale;
   division: "automotive" | "construction";
   badge?: string;
   title?: string;
@@ -114,13 +115,14 @@ const COPY = {
 } as const;
 
 export function MarketingLocationMap({
+  locale,
   division,
   badge,
   title,
   description,
   className = "",
 }: MarketingLocationMapProps) {
-  const { locale } = useLanguage();
+  const [mapLoaded, setMapLoaded] = useState(false);
   const c = COPY[locale][division];
   const auto = BRAND_INFO.automotiveDivision;
   const cons = BRAND_INFO.constructionDivision;
@@ -150,7 +152,7 @@ export function MarketingLocationMap({
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-2">
               <div className="inline-block border-s-2 border-[#69715F] ps-3 py-0.5">
-                <span className="text-[11px] uppercase tracking-[0.22em] text-[#69715F] font-bold font-mono">
+                <span className="text-[11px] uppercase tracking-[0.22em] text-[#4F5747] font-bold font-mono">
                   {badge || c.badge}
                 </span>
               </div>
@@ -159,7 +161,7 @@ export function MarketingLocationMap({
               </h2>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#69715F] leading-relaxed font-light">
+            <p className="text-xs sm:text-sm text-[#4F5747] leading-relaxed font-light">
               {description || c.description}
             </p>
 
@@ -167,7 +169,7 @@ export function MarketingLocationMap({
             <ul className="space-y-2.5 pt-2 border-t border-[#D8D3C7] text-xs sm:text-sm font-medium text-[#45483F]">
               {c.perks.map((perk, i) => (
                 <li key={i} className="flex items-center gap-2.5">
-                  <span className="w-1.5 h-1.5 bg-[#69715F] shrink-0" />
+                  <span className="w-1.5 h-1.5 bg-[#4F5747] shrink-0" />
                   <span>{perk}</span>
                 </li>
               ))}
@@ -181,7 +183,7 @@ export function MarketingLocationMap({
                   <strong className="block text-[#45483F] font-semibold">
                     {entity.officialTitle || entity.name}
                   </strong>
-                  <span className="text-[#69715F]">{entity.address}</span>
+                  <span className="text-[#4F5747]">{entity.address}</span>
                 </div>
               </div>
             </div>
@@ -196,7 +198,7 @@ export function MarketingLocationMap({
                 className="group w-full flex items-center justify-between gap-3 px-5 sm:px-6 py-4 bg-[#45483F] hover:bg-[#353830] text-[#F3F0E8] text-xs font-semibold uppercase tracking-[0.14em] transition-all duration-300 shadow-md"
               >
                 <span className="inline-flex items-center gap-3 min-w-0">
-                  <MapPinIcon className="h-4 w-4 shrink-0 text-[#A5AA98] group-hover:text-[#F3F0E8]" />
+                  <MapPinIcon className="h-4 w-4 shrink-0 text-[#B9BFA9] group-hover:text-[#F3F0E8]" />
                   <span className="truncate">{c.openInMaps}</span>
                 </span>
                 <ArrowUpRightIcon className="h-4 w-4 shrink-0 opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -222,17 +224,33 @@ export function MarketingLocationMap({
           <div className="lg:col-span-7">
             <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-[#D8D3C7] border-2 border-[#D8D3C7] shadow-xl">
               <ArchitecturalCornerTicks />
-              <iframe
-                src={entity.mapsEmbedUrl}
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title={`${entity.name} Google Maps Embed`}
-                className="w-full h-full"
-              />
+              {mapLoaded ? (
+                <iframe
+                  src={entity.mapsEmbedUrl}
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title={`${entity.name} Google Maps`}
+                  className="w-full h-full"
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setMapLoaded(true)}
+                  className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#E8E4DA] text-[#45483F] cursor-pointer"
+                >
+                  <MapPinIcon className="h-8 w-8 text-[#4F5747]" />
+                  <span className="text-xs font-semibold uppercase tracking-[0.16em]">
+                    {c.openInMaps}
+                  </span>
+                  <span className="text-xs text-[#4F5747] px-6 text-center">
+                    {entity.address}
+                  </span>
+                </button>
+              )}
 
               {/* Floating Quick Direction Bar */}
               <div className="absolute bottom-3 start-3 end-3 sm:start-auto sm:end-3 z-10 bg-[#45483F]/95 backdrop-blur-md text-[#F3F0E8] p-3 text-xs flex items-center justify-between gap-3 shadow-2xl border border-[#69715F]/40">
@@ -250,7 +268,7 @@ export function MarketingLocationMap({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#8E9A7C] hover:bg-[#A1AF8E] text-[#1E201A] font-bold text-[10px] uppercase tracking-wider transition-colors"
                 >
-                  <span>Yol Tarifi</span>
+                  <span>{locale === "ar" ? "الاتجاهات" : locale === "en" ? "Directions" : "Yol Tarifi"}</span>
                   <ArrowUpRightIcon className="h-3 w-3" />
                 </a>
               </div>

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
   ArrowDownRight,
@@ -16,13 +15,13 @@ import {
   type DesignMode,
   type Language,
 } from "@/content/caseStudyData";
-import { useLanguage } from "@/context/LanguageContext";
+import type { Locale } from "@/content/siteData";
 import "./CaseStudy.css";
 
 const developerUrl = "https://www.hamedmohamed.dev";
 
-export function CaseStudyView() {
-  const { locale, isRtl } = useLanguage();
+export function CaseStudyView({ locale }: { locale: Locale }) {
+  const isRtl = locale === "ar";
   const dir = isRtl ? "rtl" : "ltr";
   const language: Language = (locale as Language) || "tr";
   const [activeMode, setActiveMode] = useState<DesignMode>("massing");
@@ -32,7 +31,6 @@ export function CaseStudyView() {
     atmosphere: 0,
   });
 
-  const reduceMotion = useReducedMotion();
   const t = caseStudyTranslations[language] || caseStudyTranslations.tr;
   const currentChoice = activeChoices[activeMode] ?? 0;
   const activeConcept =
@@ -80,30 +78,21 @@ export function CaseStudyView() {
         </div>
 
         <div className="hero__content">
-          <motion.p
+          <p
             className="eyebrow eyebrow--light"
-            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.12 }}
           >
             {t.hero.eyebrow}
-          </motion.p>
+          </p>
 
-          <motion.h1
+          <h1
             id="hero-title"
-            initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.22 }}
           >
             {t.hero.title}
             <em> {t.hero.italic}</em>
-          </motion.h1>
+          </h1>
 
-          <motion.div
+          <div
             className="hero__bottom"
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.42 }}
           >
             <p>{t.hero.description}</p>
             <div className="hero__actions">
@@ -119,7 +108,7 @@ export function CaseStudyView() {
                 <span>{t.hero.contact}</span> <ArrowUpRight size={15} />
               </a>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         <div className="hero__caption">
@@ -283,21 +272,14 @@ export function CaseStudyView() {
             aria-label={t.lab.viewerLabel}
           >
             <div className="concept-viewer__image-wrap">
-              <AnimatePresence mode="wait">
-                <motion.img
+              <>
+                <img
                   key={activeImage}
                   className="concept-viewer__image"
                   src={activeImage}
                   alt={t.imageAlt.concept(activeConcept?.title || "")}
-                  initial={reduceMotion ? false : { opacity: 0, scale: 1.035 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={reduceMotion ? undefined : { opacity: 0, scale: 0.99 }}
-                  transition={{
-                    duration: reduceMotion ? 0 : 0.5,
-                    ease: "easeOut",
-                  }}
                 />
-              </AnimatePresence>
+              </>
               <div className="concept-viewer__veil" aria-hidden="true" />
               <div className="concept-viewer__meta">
                 <span>

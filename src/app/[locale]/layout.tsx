@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import {
-  Cormorant_Garamond,
-  Plus_Jakarta_Sans,
-  Noto_Kufi_Arabic,
-} from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "../globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { FloatingConciergeBar } from "@/components/ui/FloatingConciergeBar";
-import { LanguageProvider } from "@/context/LanguageContext";
+import { LazyFloatingConciergeBar } from "@/components/ui/LazyFloatingConciergeBar";
+import { UI_DICTIONARY } from "@/content/dictionary";
+import { getAutomotiveServices } from "@/content/siteData";
 import {
   getAutoClubSchema,
   getGencInsaatSchema,
@@ -18,25 +15,18 @@ import { LOCALES, isLocale } from "@/lib/i18n";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 
+// Variable fonts: one file per subset instead of one per weight.
+// Arabic is not preloaded; it only downloads on Arabic pages.
 const cormorant = Cormorant_Garamond({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
   variable: "--font-cormorant",
-  display: "swap",
+  display: "optional",
+  preload: false,
 });
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500", "600"],
   variable: "--font-jakarta",
-  display: "swap",
-});
-
-const notoKufiArabic = Noto_Kufi_Arabic({
-  subsets: ["arabic"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-arabic",
   display: "swap",
 });
 
@@ -63,24 +53,42 @@ export default async function RootLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
+  const content = (
+    <>
+      <JsonLd data={[getOrganizationSchema(), getAutoClubSchema(), getGencInsaatSchema()]} />
+      <Navbar locale={locale} nav={UI_DICTIONARY[locale].nav} />
+      <main id="main-content" className="flex-1">
+        {children}
+      </main>
+      <LazyFloatingConciergeBar locale={locale} />
+      <Footer locale={locale} t={UI_DICTIONARY[locale]} services={getAutomotiveServices(locale)} />
+    </>
+  );
+
   return (
     <html
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
       suppressHydrationWarning
-      className={`${cormorant.variable} ${plusJakarta.variable} ${notoKufiArabic.variable}`}
+      className={`${cormorant.variable} ${plusJakarta.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-[#F3F0E8] text-[#45483F] antialiased">
-        <LanguageProvider initialLocale={locale}>
-          {/* Structured data: Organization, AutoClub Merter, and Genç İnşaat entities */}
-          <JsonLd data={[getOrganizationSchema(), getAutoClubSchema(), getGencInsaatSchema()]} />
-          <Navbar />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <FloatingConciergeBar />
-          <Footer />
-        </LanguageProvider>
+        <div
+          dir={locale === "ar" ? "rtl" : "ltr"}
+          lang={locale}
+          className="flex min-h-screen flex-col flex-1"
+        >
+          {locale === "ar" && (
+            <link
+              rel="preload"
+              href="/fonts/noto-kufi-arabic.woff2"
+              as="font"
+              type="font/woff2"
+              crossOrigin="anonymous"
+            />
+          )}
+          {content}
+        </div>
       </body>
     </html>
   );

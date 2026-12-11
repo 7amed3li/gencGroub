@@ -1,8 +1,6 @@
-"use client";
-
 import React from "react";
-import { motion } from "framer-motion";
-import { useLanguage } from "@/context/LanguageContext";
+import type { Locale } from "@/content/siteData";
+import type { UiDictionary } from "@/content/dictionary";
 
 const METRICS_BY_LOCALE = {
   tr: [
@@ -97,34 +95,25 @@ const METRICS_BY_LOCALE = {
   ],
 } as const;
 
-export function PrecisionMetricsStrip() {
-  const { locale } = useLanguage();
+export function PrecisionMetricsStrip({ locale }: { locale: Locale }) {
   const metrics = METRICS_BY_LOCALE[locale];
 
   return (
     <section
-      aria-label="Precision Standards"
+      aria-label={locale === "ar" ? "معايير الدقة" : locale === "en" ? "Precision standards" : "Hassasiyet standartları"}
       className="bg-[#E8E4DA] text-[#45483F] border-b border-[#D8D3C7]"
     >
       <div className="container-editorial py-10 sm:py-14 lg:py-18">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
-          {metrics.map((m, idx) => (
-            <motion.div
+          {metrics.map((m) => (
+            <div
               key={m.index}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-10% 0px" }}
-              transition={{
-                duration: 0.65,
-                delay: idx * 0.08,
-                ease: [0.16, 1, 0.3, 1],
-              }}
               className="bg-[#F3F0E8]/80 border border-[#D8D3C7] p-4 sm:p-6 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.14em] text-[#69715F] mb-2 sm:mb-3">
+                <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.14em] text-[#4F5747] mb-2 sm:mb-3">
                   <span className="font-semibold text-[#45483F]">{m.index}</span>
-                  <span className="text-[#69715F]">{m.unit}</span>
+                  <span className="text-[#4F5747]">{m.unit}</span>
                 </div>
 
                 <p className="font-display-editorial text-3xl sm:text-5xl text-[#45483F] tracking-tight leading-none">
@@ -136,11 +125,11 @@ export function PrecisionMetricsStrip() {
                 <h3 className="text-xs sm:text-sm font-medium text-[#45483F] leading-snug">
                   {m.label}
                 </h3>
-                <p className="mt-1 text-[10px] sm:text-xs text-[#69715F] leading-relaxed">
+                <p className="mt-1 text-[10px] sm:text-xs text-[#4F5747] leading-relaxed">
                   {m.detail}
                 </p>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

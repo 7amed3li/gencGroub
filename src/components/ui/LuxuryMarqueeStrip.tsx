@@ -1,7 +1,5 @@
-"use client";
-
 import React from "react";
-import { useLanguage } from "@/context/LanguageContext";
+import type { Locale } from "@/content/siteData";
 import { cn } from "@/lib/utils";
 
 const MARQUEE_ITEMS = {
@@ -39,10 +37,11 @@ const MARQUEE_ITEMS = {
 
 export function LuxuryMarqueeStrip({
   variant = "stone",
+  locale,
 }: {
   variant?: "stone" | "olive";
+  locale: Locale;
 }) {
-  const { locale } = useLanguage();
   const items = MARQUEE_ITEMS[locale];
   const repeated = [...items, ...items];
 
@@ -66,7 +65,7 @@ export function LuxuryMarqueeStrip({
             <span
               className={cn(
                 "text-[8px]",
-                variant === "olive" ? "text-[#A5AA98]" : "text-[#69715F]"
+                variant === "olive" ? "text-[#B9BFA9]" : "text-[#4F5747]"
               )}
             >
               ◆

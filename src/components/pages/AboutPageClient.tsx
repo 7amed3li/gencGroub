@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
@@ -11,48 +10,37 @@ import {
   MapPinIcon,
   WhatsAppIcon,
 } from "@/components/ui/Icons";
-import {
-  BRAND_INFO,
-  FOUNDER_INFO,
-  getAutomotiveServices,
+import { BRAND_INFO } from "@/content/brand";
+import type {
+  AutomotiveService,
+  LeadershipMilestone,
+  Locale,
 } from "@/content/siteData";
+import type { UiDictionary } from "@/content/dictionary";
 import { ArchitecturalCornerTicks } from "@/components/ui/StoryScrollArchitecture";
-import { useLanguage } from "@/context/LanguageContext";
 import { FounderJourneyMap } from "@/components/about/FounderJourneyMap";
 
-export function AboutPageClient() {
-  const { locale, t } = useLanguage();
-  const services = getAutomotiveServices(locale);
-  const founder = FOUNDER_INFO;
+export interface FounderLocalized {
+  name: string;
+  title: string;
+  quote: string;
+  bio: { heroLead: string; lead: string; paragraphs: string[] };
+  milestones: LeadershipMilestone[];
+  images: { officeEmblem: string; standing: string; seated: string };
+}
 
-  // Localized founder content
-  const title =
-    locale === "tr"
-      ? founder.titleTr
-      : locale === "ar"
-      ? founder.titleAr
-      : founder.titleEn;
-
-  const quote =
-    locale === "tr"
-      ? founder.quoteTr
-      : locale === "ar"
-      ? founder.quoteAr
-      : founder.quoteEn;
-
-  const bio =
-    locale === "tr"
-      ? founder.bioTr
-      : locale === "ar"
-      ? founder.bioAr
-      : founder.bioEn;
-
-  const milestones =
-    locale === "tr"
-      ? founder.milestonesTr
-      : locale === "ar"
-      ? founder.milestonesAr
-      : founder.milestonesEn;
+export function AboutPageClient({
+  locale,
+  t,
+  services,
+  founder,
+}: {
+  locale: Locale;
+  t: UiDictionary;
+  services: AutomotiveService[];
+  founder: FounderLocalized;
+}) {
+  const { title, quote, bio, milestones } = founder;
 
   const whatsappMessage = encodeURIComponent(
     locale === "tr"
@@ -105,7 +93,7 @@ export function AboutPageClient() {
         <div className="container-editorial relative z-10">
           <div className="max-w-4xl space-y-4 sm:space-y-5">
             <div className="inline-block border-s-2 border-[#69715F] ps-3 py-0.5">
-              <span className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.22em] text-[#69715F] font-bold">
+              <span className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.22em] text-[#4F5747] font-bold">
                 {t.aboutPage.heroBadge}
               </span>
             </div>
@@ -114,7 +102,7 @@ export function AboutPageClient() {
               {t.aboutPage.heroHeadline}
             </h1>
 
-            <p className="text-sm sm:text-lg lg:text-xl text-[#69715F] max-w-3xl font-light leading-relaxed pt-1 sm:pt-2">
+            <p className="text-sm sm:text-lg lg:text-xl text-[#4F5747] max-w-3xl font-light leading-relaxed pt-1 sm:pt-2">
               {t.aboutPage.heroSubheadline}
             </p>
           </div>
@@ -125,7 +113,7 @@ export function AboutPageClient() {
               <p className="font-display-editorial text-2xl sm:text-4xl text-[#45483F] font-medium">
                 1976
               </p>
-              <p className="text-[10px] sm:text-xs text-[#69715F] uppercase tracking-[0.14em]">
+              <p className="text-[10px] sm:text-xs text-[#4F5747] uppercase tracking-[0.14em]">
                 {locale === "tr"
                   ? "Zeytinburnu Doğumlu"
                   : locale === "ar"
@@ -138,7 +126,7 @@ export function AboutPageClient() {
               <p className="font-display-editorial text-2xl sm:text-4xl text-[#45483F] font-medium">
                 1991
               </p>
-              <p className="text-[10px] sm:text-xs text-[#69715F] uppercase tracking-[0.14em]">
+              <p className="text-[10px] sm:text-xs text-[#4F5747] uppercase tracking-[0.14em]">
                 {locale === "tr"
                   ? "Ticari Başlangıç (30+ Yıl)"
                   : locale === "ar"
@@ -151,7 +139,7 @@ export function AboutPageClient() {
               <p className="font-display-editorial text-2xl sm:text-4xl text-[#45483F] font-medium">
                 2007
               </p>
-              <p className="text-[10px] sm:text-xs text-[#69715F] uppercase tracking-[0.14em]">
+              <p className="text-[10px] sm:text-xs text-[#4F5747] uppercase tracking-[0.14em]">
                 {locale === "tr"
                   ? "İnşaat & Otomotiv İhtisası"
                   : locale === "ar"
@@ -164,7 +152,7 @@ export function AboutPageClient() {
               <p className="font-display-editorial text-2xl sm:text-4xl text-[#45483F] font-medium">
                 2
               </p>
-              <p className="text-[10px] sm:text-xs text-[#69715F] uppercase tracking-[0.14em]">
+              <p className="text-[10px] sm:text-xs text-[#4F5747] uppercase tracking-[0.14em]">
                 {locale === "tr"
                   ? "Kurumsal Sektör Gücü"
                   : locale === "ar"
@@ -188,13 +176,9 @@ export function AboutPageClient() {
             <div className="lg:col-span-5 relative space-y-3 max-w-sm sm:max-w-md mx-auto lg:max-w-none w-full">
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#D8D3C7] border-2 border-[#D8D3C7] shadow-2xl">
                 <ArchitecturalCornerTicks />
-                <AnimatePresence mode="wait">
-                  <motion.div
+                <>
+                  <div
                     key={activePortraitIndex}
-                    initial={{ opacity: 0, scale: 0.98 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 1.02 }}
-                    transition={{ duration: 0.35 }}
                     className="relative w-full h-full"
                   >
                     <Image
@@ -211,12 +195,12 @@ export function AboutPageClient() {
                       className="object-cover object-center"
                       priority
                     />
-                  </motion.div>
-                </AnimatePresence>
+                  </div>
+                </>
 
                 {/* Overlaid Editorial Badge */}
                 <div className="absolute bottom-4 start-4 end-4 bg-[#2C2F28]/90 backdrop-blur-md text-[#F3F0E8] p-3.5 border border-[#F3F0E8]/20 shadow-xl z-10">
-                  <span className="text-[10px] uppercase font-mono tracking-[0.2em] text-[#A5AA98] block">
+                  <span className="text-[10px] uppercase font-mono tracking-[0.2em] text-[#B9BFA9] block">
                     {title}
                   </span>
                   <p className="font-display-editorial text-xl font-semibold mt-0.5">
@@ -243,7 +227,7 @@ export function AboutPageClient() {
                       className={`px-2 py-2 text-center text-[10px] sm:text-xs font-mono uppercase tracking-wider transition-all duration-200 border ${
                         isSelected
                           ? "bg-[#45483F] text-[#F3F0E8] border-[#45483F] font-bold shadow-sm"
-                          : "bg-[#E8E4DA] text-[#69715F] border-[#D8D3C7] hover:bg-[#F3F0E8] hover:text-[#45483F]"
+                          : "bg-[#E8E4DA] text-[#4F5747] border-[#D8D3C7] hover:bg-[#F3F0E8] hover:text-[#45483F]"
                       }`}
                     >
                       {label}
@@ -253,7 +237,7 @@ export function AboutPageClient() {
               </div>
 
               {/* Secondary Detail Note */}
-              <div className="p-3 sm:p-4 bg-[#E8E4DA] border border-[#D8D3C7] flex items-center justify-between text-xs text-[#69715F]">
+              <div className="p-3 sm:p-4 bg-[#E8E4DA] border border-[#D8D3C7] flex items-center justify-between text-xs text-[#4F5747]">
                 <span className="font-mono uppercase tracking-wider text-[11px]">
                   {locale === "tr"
                     ? "Genç Group Genel Merkez"
@@ -271,7 +255,7 @@ export function AboutPageClient() {
             <div className="lg:col-span-7 space-y-6">
               <div className="space-y-2">
                 <div className="inline-block border-s-2 border-[#69715F] ps-3.5 py-0.5">
-                  <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#69715F] font-bold">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#4F5747] font-bold">
                     {t.aboutPage.founderSectionBadge}
                   </span>
                 </div>
@@ -288,7 +272,7 @@ export function AboutPageClient() {
                 <p className="font-display-editorial text-base sm:text-xl italic leading-relaxed text-[#353830]">
                   “{quote}”
                 </p>
-                <p className="mt-3 text-xs uppercase tracking-[0.18em] font-mono text-[#69715F] font-bold">
+                <p className="mt-3 text-xs uppercase tracking-[0.18em] font-mono text-[#4F5747] font-bold">
                  , {founder.name}, {title}
                 </p>
               </div>
@@ -321,7 +305,7 @@ export function AboutPageClient() {
                   <button
                     type="button"
                     onClick={() => setShowFullBio((prev) => !prev)}
-                    className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#45483F] font-semibold underline underline-offset-4 hover:text-[#69715F] pt-1"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#45483F] font-semibold underline underline-offset-4 hover:text-[#4F5747] pt-1"
                   >
                     <span>
                       {showFullBio
@@ -351,7 +335,7 @@ export function AboutPageClient() {
         className="section-padding bg-[#E8E4DA] border-b border-[#D8D3C7]"
       >
         <div className="container-editorial">
-          <FounderJourneyMap milestones={milestones} />
+          <FounderJourneyMap milestones={milestones} locale={locale} />
         </div>
       </section>
 
@@ -360,14 +344,14 @@ export function AboutPageClient() {
         <div className="container-editorial">
           <div className="max-w-3xl mb-12 space-y-3">
             <div className="inline-block border-s-2 border-[#69715F] ps-3.5 py-0.5">
-              <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#69715F] font-bold">
+              <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#4F5747] font-bold">
                 {t.aboutPage.divisionsBadge}
               </span>
             </div>
             <h2 className="font-display-editorial text-3xl sm:text-5xl text-[#45483F]">
               {t.aboutPage.twoDomainsTitle}
             </h2>
-            <p className="text-sm text-[#69715F] leading-relaxed font-light">
+            <p className="text-sm text-[#4F5747] leading-relaxed font-light">
               {t.aboutPage.twoDomainsDesc}
             </p>
           </div>
@@ -393,13 +377,13 @@ export function AboutPageClient() {
                   <h3 className="font-display-editorial text-2xl sm:text-3xl text-[#45483F]">
                     AutoClub Merter
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#69715F] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#4F5747] leading-relaxed">
                     {t.aboutPage.autoDesc}
                   </p>
                   <ul className="space-y-2 text-xs sm:text-sm text-[#45483F] pt-2 border-t border-[#D8D3C7]">
                     {services.map((s) => (
                       <li key={s.id} className="flex items-center gap-2.5">
-                        <CheckIcon className="h-4 w-4 text-[#69715F] shrink-0" />
+                        <CheckIcon className="h-4 w-4 text-[#4F5747] shrink-0" />
                         <span>{s.title}</span>
                       </li>
                     ))}
@@ -408,7 +392,7 @@ export function AboutPageClient() {
               </div>
 
               <div className="p-6 sm:p-8 pt-0">
-                <Link
+                <Link prefetch={false}
                   href={`/${locale}/automotive`}
                   className="group/btn w-full inline-flex items-center justify-between gap-2 px-6 py-4 bg-[#45483F] hover:bg-[#353830] text-[#F3F0E8] text-xs font-semibold uppercase tracking-[0.14em] transition-colors shadow-sm"
                 >
@@ -444,12 +428,12 @@ export function AboutPageClient() {
                   <h3 className="font-display-editorial text-2xl sm:text-3xl text-[#45483F]">
                     Genç Group İnşaat
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#69715F] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#4F5747] leading-relaxed">
                     {t.aboutPage.consDesc}
                   </p>
                   <ul className="space-y-2 text-xs sm:text-sm text-[#45483F] pt-2 border-t border-[#D8D3C7]">
                     <li className="flex items-center gap-2.5">
-                      <CheckIcon className="h-4 w-4 text-[#69715F] shrink-0" />
+                      <CheckIcon className="h-4 w-4 text-[#4F5747] shrink-0" />
                       <span>
                         {locale === "tr"
                           ? "Depreme Dayanıklı Radye Temel ve Statik Güvenlik"
@@ -459,7 +443,7 @@ export function AboutPageClient() {
                       </span>
                     </li>
                     <li className="flex items-center gap-2.5">
-                      <CheckIcon className="h-4 w-4 text-[#69715F] shrink-0" />
+                      <CheckIcon className="h-4 w-4 text-[#4F5747] shrink-0" />
                       <span>
                         {locale === "tr"
                           ? "Zeytinburnu & İstanbul Kentsel Dönüşüm Uzmanlığı"
@@ -469,7 +453,7 @@ export function AboutPageClient() {
                       </span>
                     </li>
                     <li className="flex items-center gap-2.5">
-                      <CheckIcon className="h-4 w-4 text-[#69715F] shrink-0" />
+                      <CheckIcon className="h-4 w-4 text-[#4F5747] shrink-0" />
                       <span>
                         {locale === "tr"
                           ? "Anahtar Teslim İnşaat & Mimari Proje Yönetimi"
@@ -483,7 +467,7 @@ export function AboutPageClient() {
               </div>
 
               <div className="p-6 sm:p-8 pt-0">
-                <Link
+                <Link prefetch={false}
                   href={`/${locale}/construction`}
                   className="group/btn w-full inline-flex items-center justify-between gap-2 px-6 py-4 bg-[#45483F] hover:bg-[#353830] text-[#F3F0E8] text-xs font-semibold uppercase tracking-[0.14em] transition-colors shadow-sm"
                 >
@@ -509,7 +493,7 @@ export function AboutPageClient() {
             <ArchitecturalCornerTicks />
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
               <div className="lg:col-span-8 space-y-4">
-                <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#A5AA98] font-bold block">
+                <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#B9BFA9] font-bold block">
                   {t.aboutPage.contactBadge}
                 </span>
                 <h3 className="font-display-editorial text-3xl sm:text-4xl lg:text-5xl text-[#F3F0E8] leading-tight">
@@ -519,7 +503,7 @@ export function AboutPageClient() {
                   {t.aboutPage.contactDesc}
                 </p>
 
-                <div className="pt-2 flex items-center gap-2 text-xs text-[#A5AA98]">
+                <div className="pt-2 flex items-center gap-2 text-xs text-[#B9BFA9]">
                   <MapPinIcon className="h-4 w-4 shrink-0 text-[#8E9A7C]" />
                   <span>{BRAND_INFO.constructionDivision.address}</span>
                 </div>
@@ -552,7 +536,7 @@ export function AboutPageClient() {
                   className="w-full inline-flex items-center justify-between gap-3 px-6 py-4 bg-[#353830] hover:bg-[#2C2F28] text-[#F3F0E8] border border-[#69715F]/40 text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
                 >
                   <span className="inline-flex items-center gap-2.5">
-                    <MapPinIcon className="h-4 w-4 text-[#A5AA98]" />
+                    <MapPinIcon className="h-4 w-4 text-[#B9BFA9]" />
                     <span>
                       {locale === "tr"
                         ? "Haritada Yol Tarifi"
@@ -561,7 +545,7 @@ export function AboutPageClient() {
                         : "Directions on Maps"}
                     </span>
                   </span>
-                  <ArrowUpRightIcon className="h-4 w-4 text-[#A5AA98]" />
+                  <ArrowUpRightIcon className="h-4 w-4 text-[#B9BFA9]" />
                 </a>
               </div>
             </div>

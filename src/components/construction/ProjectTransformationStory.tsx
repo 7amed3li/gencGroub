@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   CheckIcon,
   CloseIcon,
@@ -19,11 +18,12 @@ import type {
   ProjectTransformationStage,
   ConstructionProjectStudy,
 } from "@/content/siteData";
-import { useLanguage } from "@/context/LanguageContext";
-import { BRAND_INFO } from "@/content/siteData";
+import { BRAND_INFO } from "@/content/brand";
+import type { Locale } from "@/content/siteData";
 
 interface ProjectTransformationStoryProps {
-  project: ConstructionProjectStudy;
+  project: Pick<ConstructionProjectStudy, "stages" | "beforeAfter">;
+  locale: Locale;
 }
 
 const COPY = {
@@ -121,8 +121,8 @@ const COPY = {
 
 export function ProjectTransformationStory({
   project,
+  locale,
 }: ProjectTransformationStoryProps) {
-  const { locale } = useLanguage();
   const c = COPY[locale];
   const stages = project.stages || [];
   const auto = BRAND_INFO.automotiveDivision;
@@ -232,7 +232,7 @@ export function ProjectTransformationStory({
             <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.24em] text-[#8E9A7C] font-bold block">
               {c.sectionBadge}
             </span>
-            <span className="text-[10px] text-[#A5AA98] font-mono tracking-wider">
+            <span className="text-[10px] text-[#B9BFA9] font-mono tracking-wider">
               ZEYTİNBURNU TELSİZ MAHALLESİ · FIELD DOSSIER
             </span>
           </div>
@@ -252,7 +252,6 @@ export function ProjectTransformationStory({
           <button
             type="button"
             onClick={toggleAutoPlay}
-            aria-label={isPlaying ? c.stopTour : c.startTour}
             className={`w-full relative overflow-hidden py-4 sm:py-5 px-5 sm:px-6 transition-all duration-300 flex items-center justify-between shadow-2xl group border-2 ${
               isPlaying
                 ? "bg-[#AB563F] text-white border-[#E8927C] shadow-[0_0_35px_rgba(171,86,63,0.45)]"
@@ -261,10 +260,9 @@ export function ProjectTransformationStory({
           >
             {/* Live Progress Indicator when playing */}
             {isPlaying && (
-              <motion.div
+              <div
                 className="absolute inset-0 bg-white/20 origin-left pointer-events-none"
                 style={{ width: `${tourProgress}%` }}
-                transition={{ ease: "linear" }}
               />
             )}
 
@@ -283,12 +281,12 @@ export function ProjectTransformationStory({
                 )}
               </div>
               <div>
-                <p className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] font-bold opacity-85">
+                <p className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] font-bold">
                   {isPlaying ? c.tourPlayingBadge : c.tourSubtitle}
                 </p>
-                <h4 className="font-display-editorial text-lg sm:text-2xl font-bold leading-tight mt-0.5">
+                <h3 className="font-display-editorial text-lg sm:text-2xl font-bold leading-tight mt-0.5">
                   {isPlaying ? c.stopTour : c.startTour}
-                </h4>
+                </h3>
               </div>
             </div>
 
@@ -347,7 +345,7 @@ export function ProjectTransformationStory({
                     setIsPlaying(false);
                     scrollToStage(stage.id);
                   }}
-                  aria-label={`${c.stageLabel} ${stage.number}`}
+                  aria-label={`${c.stageLabel} ${stage.number}, %${stage.progressPercent}`}
                   className={`flex flex-col items-center justify-center py-2 sm:py-2.5 transition-all duration-300 ${
                     isActive
                       ? "bg-[#8E9A7C] text-[#1E201A] font-bold shadow-lg scale-105 ring-2 ring-[#B8C4A6]"
@@ -357,7 +355,7 @@ export function ProjectTransformationStory({
                   <span className="text-sm sm:text-base font-mono font-bold leading-none">
                     {stage.number}
                   </span>
-                  <span className="text-[9px] font-mono opacity-80 mt-1 hidden sm:inline">
+                  <span className="text-[9px] font-mono mt-1 hidden sm:inline">
                     %{stage.progressPercent}
                   </span>
                 </button>
@@ -386,7 +384,7 @@ export function ProjectTransformationStory({
                     className={`py-3 px-3 text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 border ${
                       beforeAfterMode === "before"
                         ? "bg-red-950/80 text-red-200 border-red-700 shadow-md font-bold"
-                        : "bg-[#1E201A] text-[#A5AA98] border-[#3E4336] hover:text-[#F3F0E8]"
+                        : "bg-[#1E201A] text-[#B9BFA9] border-[#3E4336] hover:text-[#F3F0E8]"
                     }`}
                   >
                     <span>{c.beforeTab}</span>
@@ -398,7 +396,7 @@ export function ProjectTransformationStory({
                     className={`py-3 px-3 text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 border ${
                       beforeAfterMode === "after"
                         ? "bg-[#8E9A7C] text-[#1E201A] border-[#8E9A7C] font-bold shadow-md"
-                        : "bg-[#1E201A] text-[#A5AA98] border-[#3E4336] hover:text-[#F3F0E8]"
+                        : "bg-[#1E201A] text-[#B9BFA9] border-[#3E4336] hover:text-[#F3F0E8]"
                     }`}
                   >
                     <span>{c.afterTab}</span>
@@ -419,13 +417,9 @@ export function ProjectTransformationStory({
                   }
                 >
                   <ArchitecturalCornerTicks light />
-                  <AnimatePresence mode="wait">
-                    <motion.div
+                  <>
+                    <div
                       key={beforeAfterMode}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.35 }}
                       className="relative w-full h-full"
                     >
                       <Image
@@ -441,10 +435,11 @@ export function ProjectTransformationStory({
                         }
                         fill
                         sizes="(max-width: 1024px) 100vw, 800px"
+                        quality={60}
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
-                    </motion.div>
-                  </AnimatePresence>
+                    </div>
+                  </>
 
                   <div className="absolute bottom-2.5 end-2.5 z-10 px-2 py-0.5 bg-black/75 backdrop-blur-sm text-[10px] text-[#D8D3C7] pointer-events-none">
                     {c.enlargeHint}
@@ -465,13 +460,9 @@ export function ProjectTransformationStory({
                 : stage.image;
 
             return (
-              <motion.article
+              <article
                 id={`stage-${stage.id}`}
                 key={stage.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10% 0px" }}
-                transition={{ duration: 0.55, ease: "easeOut" }}
                 className="bg-[#2D3027] border-2 border-[#43483A] hover:border-[#8E9A7C]/70 shadow-2xl p-4 sm:p-7 transition-colors duration-300"
               >
                 {/* STAGE HEADER: Big Architectural Milestone Numeral Badge */}
@@ -508,7 +499,8 @@ export function ProjectTransformationStory({
                     alt={stage.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 750px"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    quality={60}
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
                     onClick={() => setLightboxImage(currentPhotoUrl)}
                   />
                   <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors pointer-events-none" />
@@ -556,7 +548,7 @@ export function ProjectTransformationStory({
                 {/* Verified Engineering Standards Tags */}
                 {stage.tags && stage.tags.length > 0 && (
                   <div className="mt-4 pt-3.5 border-t border-[#3D4234]">
-                    <p className="text-[11px] uppercase tracking-wider text-[#A5AA98] mb-2 font-medium">
+                    <p className="text-[11px] uppercase tracking-wider text-[#B9BFA9] mb-2 font-medium">
                       {c.verifiedTagsLabel}
                     </p>
                     <div className="flex flex-wrap gap-1.5 sm:gap-2">
@@ -571,7 +563,7 @@ export function ProjectTransformationStory({
                     </div>
                   </div>
                 )}
-              </motion.article>
+              </article>
             );
           })}
         </div>
@@ -613,12 +605,9 @@ export function ProjectTransformationStory({
       </div>
 
       {/* FULLSCREEN LIGHTBOX MODAL */}
-      <AnimatePresence>
+      <>
         {lightboxImage && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+          <div
             className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
             onClick={() => setLightboxImage(null)}
           >
@@ -626,15 +615,12 @@ export function ProjectTransformationStory({
               type="button"
               onClick={() => setLightboxImage(null)}
               className="absolute top-4 end-4 z-50 p-2.5 bg-white/10 hover:bg-white/20 text-white rounded-sm border border-white/20 transition-colors"
-              aria-label="Close"
+              aria-label={locale === "ar" ? "إغلاق" : locale === "en" ? "Close" : "Kapat"}
             >
               <CloseIcon className="h-6 w-6" />
             </button>
 
-            <motion.div
-              initial={{ scale: 0.95 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.95 }}
+            <div
               className="relative max-w-5xl max-h-[85vh] w-full h-full flex items-center justify-center"
               onClick={(e) => e.stopPropagation()}
             >
@@ -648,10 +634,10 @@ export function ProjectTransformationStory({
                   priority
                 />
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
-      </AnimatePresence>
+      </>
     </section>
   );
 }

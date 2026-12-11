@@ -1,11 +1,9 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import { ArrowLeftIcon } from "@/components/ui/Icons";
-import { getConstructionProjects } from "@/content/siteData";
+import type { ConstructionProjectStudy, Locale } from "@/content/siteData";
+import type { UiDictionary } from "@/content/dictionary";
 import { ProjectCard } from "@/components/construction/ProjectCard";
-import { useLanguage } from "@/context/LanguageContext";
 
 const COPY = {
   tr: {
@@ -25,18 +23,24 @@ const COPY = {
   },
 } as const;
 
-export function ConstructionProjectsPageClient() {
-  const { locale } = useLanguage();
-  const projects = getConstructionProjects(locale);
+export function ConstructionProjectsPageClient({
+  locale,
+  t,
+  projects,
+}: {
+  locale: Locale;
+  t: UiDictionary;
+  projects: ConstructionProjectStudy[];
+}) {
   const c = COPY[locale];
 
   return (
     <div className="bg-[#F3F0E8] text-[#45483F] min-h-screen pt-28">
       <section className="py-16 lg:py-24 border-b border-[#D8D3C7] bg-[#E8E4DA]">
         <div className="container-editorial">
-          <Link
+          <Link prefetch={false}
             href={`/${locale}/construction`}
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-[#69715F] hover:text-[#45483F] mb-8"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-[#4F5747] hover:text-[#45483F] mb-8"
           >
             <ArrowLeftIcon className="h-4 w-4 rtl:rotate-180" />
             <span>Genç Group İnşaat</span>
@@ -46,7 +50,7 @@ export function ConstructionProjectsPageClient() {
             <h1 className="font-display-editorial text-5xl sm:text-6xl text-[#45483F]">
               {c.headline}
             </h1>
-            <p className="text-base sm:text-lg text-[#69715F] font-light leading-relaxed">
+            <p className="text-base sm:text-lg text-[#4F5747] font-light leading-relaxed">
               {c.subheadline}
             </p>
           </div>
@@ -61,7 +65,7 @@ export function ConstructionProjectsPageClient() {
                 key={project.slug}
                 className={idx === 0 ? "lg:col-span-2" : "lg:col-span-1"}
               >
-                <ProjectCard project={project} />
+                <ProjectCard project={project} locale={locale} t={t} />
               </div>
             ))}
           </div>

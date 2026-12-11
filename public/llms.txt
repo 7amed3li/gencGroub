@@ -1,0 +1,32 @@
+# Genç Group
+
+> Genç Group is an Istanbul group with two divisions: AutoClub Merter, an automotive bodywork, paint, paintless dent repair and PPF atelier in Merter, and Genç Group İnşaat, an architectural construction company based in Zeytinburnu. The site is published in Turkish, English and Arabic.
+
+## Divisions
+
+- [AutoClub Merter](https://www.gencgroupinsaat.com.tr/tr/automotive): Automotive atelier at Platform Merter Suites, Güngören, Istanbul. Phone and WhatsApp: +90 543 819 30 24. Email: merter@autoclub.com.tr.
+- [Genç Group İnşaat](https://www.gencgroupinsaat.com.tr/tr/construction): Construction and architecture, Telsiz Mah. 84. Sok., Zeytinburnu, Istanbul. Phone and WhatsApp: +90 532 600 95 61.
+
+## Automotive services (Turkish detail pages)
+
+- [Kaporta Onarımı](https://www.gencgroupinsaat.com.tr/tr/automotive/services/kaporta-onarimi): Bodywork repair and panel restoration.
+- [Oto Boya](https://www.gencgroupinsaat.com.tr/tr/automotive/services/oto-boya): Automotive refinishing with colour matching.
+- [Boyasız Göçük Düzeltme](https://www.gencgroupinsaat.com.tr/tr/automotive/services/boyasiz-gocuk-duzeltme): Paintless dent repair.
+- [PPF ve Seramik Kaplama](https://www.gencgroupinsaat.com.tr/tr/automotive/services/ppf-seramik-kaplama): Paint protection film and ceramic coating.
+
+## Construction
+
+- [Projects](https://www.gencgroupinsaat.com.tr/tr/construction/projects): Construction project portfolio.
+- [Zeytinburnu Seyitnizam G33](https://www.gencgroupinsaat.com.tr/tr/construction/projects/zeytinburnu-seyitnizam-g33): Documented build stages from demolition to facade, Telsiz, Zeytinburnu.
+
+## Pages
+
+- [Home, Turkish](https://www.gencgroupinsaat.com.tr/tr)
+- [Home, English](https://www.gencgroupinsaat.com.tr/en)
+- [Home, Arabic](https://www.gencgroupinsaat.com.tr/ar)
+- [About](https://www.gencgroupinsaat.com.tr/tr/about): Founder Davut Genç and the group history.
+- [Contact](https://www.gencgroupinsaat.com.tr/tr/contact): Contact form that hands off to WhatsApp, plus both locations.
+
+## Optional
+
+- [Sitemap](https://www.gencgroupinsaat.com.tr/sitemap.xml)

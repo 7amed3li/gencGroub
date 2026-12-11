@@ -3,10 +3,9 @@
 import React, { useState, useRef, useCallback } from "react";
 import Image from "next/image";
 import { CompareSliderIcon } from "@/components/ui/Icons";
-import { useLanguage } from "@/context/LanguageContext";
+import type { UiDictionary } from "@/content/dictionary";
 
-export function BeforeAfterSlider() {
-  const { t } = useLanguage();
+export function BeforeAfterSlider({ t }: { t: UiDictionary }) {
   const [position, setPosition] = useState(50);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -104,7 +103,7 @@ export function BeforeAfterSlider() {
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-[0.14em] text-[#69715F]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-[0.14em] text-[#4F5747]">
         <span>{t.automotivePage.sliderCaption}</span>
         <span>
           {t.automotivePage.sliderValueLabel}: %{position}

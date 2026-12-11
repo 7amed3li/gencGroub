@@ -1,8 +1,3 @@
-"use client";
-
-import React, { createContext, useContext, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
-import { LOCALES, LOCALE_COOKIE } from "@/lib/i18n";
 import type { Locale, AssemblyStageData } from "@/content/siteData";
 
 export const AUTO_ASSEMBLY_STAGES_BY_LOCALE: Record<Locale, AssemblyStageData[]> = {
@@ -1853,74 +1848,5 @@ export const UI_DICTIONARY = {
   },
 } as const;
 
-interface LanguageContextValue {
-  locale: Locale;
-  setLocale: (locale: Locale) => void;
-  isRtl: boolean;
-  t: (typeof UI_DICTIONARY)[Locale];
-}
 
-const LanguageContext = createContext<LanguageContextValue>({
-  locale: "tr",
-  setLocale: () => {},
-  isRtl: false,
-  t: UI_DICTIONARY.tr,
-});
-
-export function LanguageProvider({
-  children,
-  initialLocale = "tr",
-}: {
-  children: React.ReactNode;
-  initialLocale?: Locale;
-}) {
-  const [locale, setLocaleState] = useState<Locale>(initialLocale);
-  const pathname = usePathname();
-  const router = useRouter();
-
-  const setLocale = (next: Locale) => {
-    setLocaleState(next);
-    try {
-      // Persist the choice across pages and visits (cookie for the
-      // redirect proxy, localStorage as a client-side record).
-      document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
-      window.localStorage.setItem(LOCALE_COOKIE, next);
-    } catch {
-      // ignore storage errors
-    }
-    // Navigate to the same page under the chosen locale prefix so the
-    // URL, html lang and hreflang always match the visible language.
-    const segments = (pathname || "/").split("/").filter(Boolean);
-    if (segments.length && (LOCALES as string[]).includes(segments[0])) {
-      segments[0] = next;
-    } else {
-      segments.unshift(next);
-    }
-    router.push(`/${segments.join("/")}`);
-  };
-
-  const isRtl = locale === "ar";
-
-  return (
-    <LanguageContext.Provider
-      value={{
-        locale,
-        setLocale,
-        isRtl,
-        t: UI_DICTIONARY[locale],
-      }}
-    >
-      <div
-        dir={isRtl ? "rtl" : "ltr"}
-        lang={locale}
-        className="flex min-h-screen flex-col flex-1"
-      >
-        {children}
-      </div>
-    </LanguageContext.Provider>
-  );
-}
-
-export function useLanguage() {
-  return useContext(LanguageContext);
-}
+export type UiDictionary = (typeof UI_DICTIONARY)[Locale];

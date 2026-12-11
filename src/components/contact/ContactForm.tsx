@@ -1,16 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import {
   SuccessCircleIcon,
-  LoaderIcon,
   SendIcon,
 } from "@/components/ui/Icons";
-import { useLanguage } from "@/context/LanguageContext";
-import { BRAND_INFO } from "@/content/siteData";
+import { BRAND_INFO } from "@/content/brand";
+import type { Locale } from "@/content/siteData";
+import type { UiDictionary } from "@/content/dictionary";
 
 /**
  * There is no server-side mail backend yet. Previously the form only simulated
@@ -33,61 +30,69 @@ const HANDOFF_NOTE = {
   },
 } as const;
 
-const contactSchema = z.object({
-  fullName: z.string().min(2),
-  phone: z.string().min(8),
-  email: z.string().email().optional().or(z.literal("")),
-  division: z.enum(["automotive", "construction"]),
-  subject: z.string().min(2),
-  message: z.string().min(6),
-});
-
-type ContactFormValues = z.infer<typeof contactSchema>;
+interface ContactFormValues {
+  fullName: string;
+  phone: string;
+  email: string;
+  division: "automotive" | "construction";
+  subject: string;
+  message: string;
+}
 
 interface ContactFormProps {
+  locale: Locale;
+  t: UiDictionary;
   defaultDivision?: "automotive" | "construction";
   defaultService?: string;
 }
 
 export function ContactForm({
+  locale,
+  t,
   defaultDivision = "automotive",
   defaultService = "",
 }: ContactFormProps) {
-  const { t, locale } = useLanguage();
   const [submittedData, setSubmittedData] = useState<ContactFormValues | null>(
     null
   );
 
-  const {
-    register,
-    handleSubmit,
-    watch,
-    reset,
-    formState: { errors, isSubmitting },
-  } = useForm<ContactFormValues>({
-    resolver: zodResolver(contactSchema),
-    defaultValues: {
-      fullName: "",
-      phone: "",
-      email: "",
-      division: defaultDivision,
-      subject:
-        defaultService === "kaporta-onarimi"
-          ? "Kaporta Onarımı"
-          : defaultService === "oto-boya"
-            ? "Oto Boya & Yüzey Koruma"
-            : defaultService === "boyasiz-gocuk-duzeltme"
-              ? "Boyasız Göçük Düzeltme"
-              : defaultService === "ppf-seramik-kaplama"
-                ? "PPF & Seramik Kaplama"
-                : "",
-      message: "",
-    },
-  });
+  const [selectedDivision, setSelectedDivision] = useState(defaultDivision);
+  const [errors, setErrors] = useState<Partial<Record<keyof ContactFormValues, boolean>>>({});
+  const defaultSubject =
+    defaultService === "kaporta-onarimi"
+      ? "Kaporta Onarımı"
+      : defaultService === "oto-boya"
+        ? "Oto Boya & Yüzey Koruma"
+        : defaultService === "boyasiz-gocuk-duzeltme"
+          ? "Boyasız Göçük Düzeltme"
+          : defaultService === "ppf-seramik-kaplama"
+            ? "PPF & Seramik Kaplama"
+            : "";
 
-  const selectedDivision = watch("division");
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const values: ContactFormValues = {
+      fullName: String(data.get("fullName") || "").trim(),
+      phone: String(data.get("phone") || "").trim(),
+      email: String(data.get("email") || "").trim(),
+      division: selectedDivision,
+      subject: String(data.get("subject") || "").trim(),
+      message: String(data.get("message") || "").trim(),
+    };
+    const nextErrors: typeof errors = {
+      fullName: values.fullName.length < 2,
+      phone: values.phone.length < 8,
+      email: values.email !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email),
+      subject: values.subject.length < 2,
+      message: values.message.length < 6,
+    };
+    setErrors(nextErrors);
+    if (Object.values(nextErrors).some(Boolean)) return;
+    onSubmit(values);
+  };
 
-  const onSubmit = async (values: ContactFormValues) => {
+  const onSubmit = (values: ContactFormValues) => {
     const divisionLabel =
       values.division === "automotive" ? "AutoClub Merter" : "Genç Group İnşaat";
     const text = [
@@ -116,7 +121,7 @@ export function ContactForm({
         aria-live="polite"
         className="border border-[#A5AA98] bg-[#E8E4DA] p-8 sm:p-12 space-y-6 text-[#45483F]"
       >
-        <div className="flex items-center gap-3 text-[#69715F]">
+        <div className="flex items-center gap-3 text-[#4F5747]">
           <SuccessCircleIcon className="h-6 w-6 text-[#45483F]" />
           <span className="text-xs uppercase tracking-[0.18em]">
             {t.contactPage.successBadge}
@@ -127,7 +132,7 @@ export function ContactForm({
           {t.contactPage.successThankYou}, {submittedData.fullName}.
         </h3>
 
-        <p className="text-sm text-[#69715F] leading-relaxed">
+        <p className="text-sm text-[#4F5747] leading-relaxed">
           <strong className="text-[#45483F] font-medium">
             {submittedData.division === "automotive"
               ? "AutoClub Merter"
@@ -138,10 +143,7 @@ export function ContactForm({
 
         <button
           type="button"
-          onClick={() => {
-            setSubmittedData(null);
-            reset();
-          }}
+          onClick={() => setSubmittedData(null)}
           className="btn-stone-outline"
         >
           {t.contactPage.sendAnotherBtn}
@@ -152,12 +154,12 @@ export function ContactForm({
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit}
       noValidate
       className="border border-[#D8D3C7] bg-[#E8E4DA] p-8 sm:p-12 space-y-6 text-[#45483F]"
     >
       <div className="border-b border-[#D8D3C7] pb-5">
-        <p className="text-xs uppercase tracking-[0.18em] text-[#69715F] mb-1">
+        <p className="text-xs uppercase tracking-[0.18em] text-[#4F5747] mb-1">
           {t.contactPage.formOverline}
         </p>
         <h2 className="font-display-editorial text-3xl sm:text-4xl text-[#45483F]">
@@ -167,7 +169,7 @@ export function ContactForm({
 
       {/* Division Selector Radio Cards */}
       <fieldset className="space-y-2">
-        <legend className="text-xs uppercase tracking-[0.16em] text-[#69715F] mb-2">
+        <legend className="text-xs uppercase tracking-[0.16em] text-[#4F5747] mb-2">
           {t.contactPage.divisionLegend}
         </legend>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -181,16 +183,18 @@ export function ContactForm({
             <input
               type="radio"
               value="automotive"
-              {...register("division")}
+              name="division"
+              checked={selectedDivision === "automotive"}
+              onChange={() => setSelectedDivision("automotive")}
               className="sr-only"
             />
-            <span className="text-[10px] uppercase tracking-[0.18em] text-[#69715F] block">
+            <span className="text-[10px] uppercase tracking-[0.18em] text-[#4F5747] block">
               {t.contactPage.autoCardOverline}
             </span>
             <span className="font-display-editorial text-2xl text-[#45483F] block mt-1">
               AutoClub Merter
             </span>
-            <span className="text-xs text-[#69715F] block mt-0.5">
+            <span className="text-xs text-[#4F5747] block mt-0.5">
               {t.contactPage.autoCardSub}
             </span>
           </label>
@@ -205,16 +209,18 @@ export function ContactForm({
             <input
               type="radio"
               value="construction"
-              {...register("division")}
+              name="division"
+              checked={selectedDivision === "construction"}
+              onChange={() => setSelectedDivision("construction")}
               className="sr-only"
             />
-            <span className="text-[10px] uppercase tracking-[0.18em] text-[#69715F] block">
+            <span className="text-[10px] uppercase tracking-[0.18em] text-[#4F5747] block">
               {t.contactPage.consCardOverline}
             </span>
             <span className="font-display-editorial text-2xl text-[#45483F] block mt-1">
               Genç Group İnşaat
             </span>
-            <span className="text-xs text-[#69715F] block mt-0.5">
+            <span className="text-xs text-[#4F5747] block mt-0.5">
               {t.contactPage.consCardSub}
             </span>
           </label>
@@ -226,7 +232,7 @@ export function ContactForm({
         <div>
           <label
             htmlFor="fullName"
-            className="block text-xs uppercase tracking-[0.16em] text-[#69715F] mb-2"
+            className="block text-xs uppercase tracking-[0.16em] text-[#4F5747] mb-2"
           >
             {t.contactPage.fullNameLabel}
           </label>
@@ -235,8 +241,9 @@ export function ContactForm({
             type="text"
             autoComplete="name"
             placeholder={t.contactPage.fullNamePlaceholder}
-            {...register("fullName")}
-            className={`w-full border bg-[#F3F0E8] px-4 py-3 text-sm text-[#45483F] placeholder:text-[#A5AA98] focus:border-[#45483F] focus:outline-none ${
+            name="fullName"
+            aria-invalid={!!errors.fullName}
+            className={`w-full border bg-[#F3F0E8] px-4 py-3 text-sm text-[#45483F] placeholder:text-[#4F5747] focus:border-[#45483F] focus:outline-none ${
               errors.fullName ? "border-red-600" : "border-[#D8D3C7]"
             }`}
           />
@@ -245,7 +252,7 @@ export function ContactForm({
         <div>
           <label
             htmlFor="phone"
-            className="block text-xs uppercase tracking-[0.16em] text-[#69715F] mb-2"
+            className="block text-xs uppercase tracking-[0.16em] text-[#4F5747] mb-2"
           >
             {t.contactPage.phoneLabel}
           </label>
@@ -255,8 +262,9 @@ export function ContactForm({
             autoComplete="tel"
             dir="ltr"
             placeholder={t.contactPage.phonePlaceholder}
-            {...register("phone")}
-            className={`w-full border bg-[#F3F0E8] px-4 py-3 text-sm text-[#45483F] placeholder:text-[#A5AA98] focus:border-[#45483F] focus:outline-none ${
+            name="phone"
+            aria-invalid={!!errors.phone}
+            className={`w-full border bg-[#F3F0E8] px-4 py-3 text-sm text-[#45483F] placeholder:text-[#4F5747] focus:border-[#45483F] focus:outline-none ${
               errors.phone ? "border-red-600" : "border-[#D8D3C7]"
             }`}
           />
@@ -268,7 +276,7 @@ export function ContactForm({
         <div>
           <label
             htmlFor="email"
-            className="block text-xs uppercase tracking-[0.16em] text-[#69715F] mb-2"
+            className="block text-xs uppercase tracking-[0.16em] text-[#4F5747] mb-2"
           >
             {t.contactPage.emailLabel}
           </label>
@@ -278,15 +286,16 @@ export function ContactForm({
             autoComplete="email"
             dir="ltr"
             placeholder={t.contactPage.emailPlaceholder}
-            {...register("email")}
-            className="w-full border border-[#D8D3C7] bg-[#F3F0E8] px-4 py-3 text-sm text-[#45483F] placeholder:text-[#A5AA98] focus:border-[#45483F] focus:outline-none"
+            name="email"
+            aria-invalid={!!errors.email}
+            className="w-full border border-[#D8D3C7] bg-[#F3F0E8] px-4 py-3 text-sm text-[#45483F] placeholder:text-[#4F5747] focus:border-[#45483F] focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="subject"
-            className="block text-xs uppercase tracking-[0.16em] text-[#69715F] mb-2"
+            className="block text-xs uppercase tracking-[0.16em] text-[#4F5747] mb-2"
           >
             {t.contactPage.subjectLabel}
           </label>
@@ -298,8 +307,10 @@ export function ContactForm({
                 ? t.contactPage.subjectAutoPlaceholder
                 : t.contactPage.subjectConsPlaceholder
             }
-            {...register("subject")}
-            className={`w-full border bg-[#F3F0E8] px-4 py-3 text-sm text-[#45483F] placeholder:text-[#A5AA98] focus:border-[#45483F] focus:outline-none ${
+            name="subject"
+            aria-invalid={!!errors.subject}
+            defaultValue={defaultSubject}
+            className={`w-full border bg-[#F3F0E8] px-4 py-3 text-sm text-[#45483F] placeholder:text-[#4F5747] focus:border-[#45483F] focus:outline-none ${
               errors.subject ? "border-red-600" : "border-[#D8D3C7]"
             }`}
           />
@@ -310,7 +321,7 @@ export function ContactForm({
       <div>
         <label
           htmlFor="message"
-          className="block text-xs uppercase tracking-[0.16em] text-[#69715F] mb-2"
+          className="block text-xs uppercase tracking-[0.16em] text-[#4F5747] mb-2"
         >
           {t.contactPage.messageLabel}
         </label>
@@ -318,8 +329,9 @@ export function ContactForm({
           id="message"
           rows={4}
           placeholder={t.contactPage.messagePlaceholder}
-          {...register("message")}
-          className={`w-full border bg-[#F3F0E8] p-4 text-sm text-[#45483F] placeholder:text-[#A5AA98] focus:border-[#45483F] focus:outline-none ${
+          name="message"
+            aria-invalid={!!errors.message}
+          className={`w-full border bg-[#F3F0E8] p-4 text-sm text-[#45483F] placeholder:text-[#4F5747] focus:border-[#45483F] focus:outline-none ${
             errors.message ? "border-red-600" : "border-[#D8D3C7]"
           }`}
         />
@@ -327,20 +339,10 @@ export function ContactForm({
 
       <button
         type="submit"
-        disabled={isSubmitting}
         className="btn-olive-primary w-full sm:w-auto justify-center disabled:opacity-60"
       >
-        {isSubmitting ? (
-          <>
-            <LoaderIcon className="h-4 w-4 animate-spin" />
-            <span>{t.contactPage.submittingBtn}</span>
-          </>
-        ) : (
-          <>
-            <span>{t.contactPage.submitBtn}</span>
-            <SendIcon className="h-4 w-4" />
-          </>
-        )}
+        <span>{t.contactPage.submitBtn}</span>
+        <SendIcon className="h-4 w-4" />
       </button>
     </form>
   );

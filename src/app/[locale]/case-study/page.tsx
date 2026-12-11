@@ -13,7 +13,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 
 
-export default function RootCaseStudyPage() {
+export default async function RootCaseStudyPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: raw } = await params;
+  const locale = isLocale(raw) ? raw : "tr";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
@@ -44,7 +46,7 @@ export default function RootCaseStudyPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <CaseStudyView />
+      <CaseStudyView locale={locale} />
     </>
   );
 }

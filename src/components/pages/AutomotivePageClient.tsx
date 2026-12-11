@@ -1,6 +1,4 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -10,29 +8,45 @@ import {
   WhatsAppIcon,
   MapPinIcon,
 } from "@/components/ui/Icons";
-import {
-  BRAND_INFO,
-  getAutomotivePortfolio,
-  getAutomotiveServices,
+import { BRAND_INFO } from "@/content/brand";
+import type {
+  AssemblyStageData,
+  AutomotivePortfolioItem,
+  AutomotiveService,
+  Locale,
 } from "@/content/siteData";
+import type { UiDictionary } from "@/content/dictionary";
+import type { IntentFaqBlock } from "@/content/intentFaq";
 import { ServiceEditorialBlock } from "@/components/automotive/ServiceEditorialBlock";
 import { BeforeAfterSlider } from "@/components/automotive/BeforeAfterSlider";
-import { AutomotiveAssemblyStory } from "@/components/sections/AutomotiveAssemblyStory";
+import dynamic from "next/dynamic";
+
+const AutomotiveAssemblyStory = dynamic(
+  () => import("@/components/sections/AutomotiveAssemblyStory").then((m) => m.AutomotiveAssemblyStory)
+);
 import { PrecisionMetricsStrip } from "@/components/sections/PrecisionMetricsStrip";
 import { LuxuryMarqueeStrip } from "@/components/ui/LuxuryMarqueeStrip";
-import { LuxuryLightboxModal } from "@/components/ui/LuxuryLightboxModal";
+import { AutomotivePortfolioGrid } from "@/components/automotive/AutomotivePortfolioGrid";
 import { ArchitecturalCornerTicks } from "@/components/ui/StoryScrollArchitecture";
 import { MarketingLocationMap } from "@/components/ui/MarketingLocationMap";
 import { IntentFaq } from "@/components/sections/IntentFaq";
-import { AUTOMOTIVE_FAQ } from "@/content/intentFaq";
-import { useLanguage } from "@/context/LanguageContext";
 
-export function AutomotivePageClient() {
-  const { locale, t } = useLanguage();
+export function AutomotivePageClient({
+  locale,
+  t,
+  portfolioItems,
+  services,
+  stages,
+  faq,
+}: {
+  locale: Locale;
+  t: UiDictionary;
+  portfolioItems: AutomotivePortfolioItem[];
+  services: AutomotiveService[];
+  stages: AssemblyStageData[];
+  faq: IntentFaqBlock;
+}) {
   const auto = BRAND_INFO.automotiveDivision;
-  const portfolioItems = getAutomotivePortfolio(locale);
-  const services = getAutomotiveServices(locale);
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   return (
     <div className="bg-[#F3F0E8] text-[#45483F]">
@@ -43,6 +57,8 @@ export function AutomotivePageClient() {
           alt="AutoClub Merter"
           fill
           priority
+          fetchPriority="high"
+          quality={60}
           sizes="100vw"
           className="object-cover object-center opacity-70"
         />
@@ -98,11 +114,11 @@ export function AutomotivePageClient() {
               title="Google Haritalar'da Konumu Gör"
               className="inline-flex items-center gap-2 hover:text-[#F3F0E8] transition-colors group"
             >
-              <MapPinIcon className="h-4 w-4 shrink-0 text-[#A5AA98] group-hover:text-[#F3F0E8]" />
+              <MapPinIcon className="h-4 w-4 shrink-0 text-[#B9BFA9] group-hover:text-[#F3F0E8]" />
               <span className="group-hover:underline underline-offset-4">
                 {auto.shortAddress || "Platform Merter Suites, İstanbul"}
               </span>
-              <ArrowUpRightIcon className="h-3 w-3 text-[#A5AA98] opacity-75 group-hover:opacity-100" />
+              <ArrowUpRightIcon className="h-3 w-3 text-[#B9BFA9] opacity-75 group-hover:opacity-100" />
             </a>
             <a
               href={auto.instagramUrl}
@@ -111,22 +127,22 @@ export function AutomotivePageClient() {
               aria-label="AutoClub Merter Instagram"
               className="inline-flex items-center gap-2 uppercase tracking-[0.16em] text-[#F3F0E8] hover:text-[#D8D3C7] transition-colors group"
             >
-              <InstagramIcon className="h-4 w-4 text-[#A5AA98] group-hover:text-[#F3F0E8]" />
+              <InstagramIcon className="h-4 w-4 text-[#B9BFA9] group-hover:text-[#F3F0E8]" />
               <span>Instagram</span>
-              <ArrowUpRightIcon className="h-3 w-3 text-[#A5AA98] opacity-75 group-hover:opacity-100" />
+              <ArrowUpRightIcon className="h-3 w-3 text-[#B9BFA9] opacity-75 group-hover:opacity-100" />
             </a>
           </div>
         </div>
       </section>
 
       {/* Luxury Studio Marquee Ribbon */}
-      <LuxuryMarqueeStrip variant="stone" />
+      <LuxuryMarqueeStrip variant="stone" locale={locale} />
 
       {/* 2. Interactive 4K Step-by-Step Automotive Assembly */}
-      <AutomotiveAssemblyStory />
+      <AutomotiveAssemblyStory locale={locale} t={t.assembly} stages={stages} />
 
       {/* Precision Atelier Metrics Bar */}
-      <PrecisionMetricsStrip />
+      <PrecisionMetricsStrip locale={locale} />
 
       {/* 3. Real Workshop Portfolio from AutoClub Merter Studio */}
       <section
@@ -137,7 +153,7 @@ export function AutomotivePageClient() {
         <div className="container-editorial">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10 lg:mb-16">
             <div>
-              <p className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#69715F] mb-2.5 sm:mb-3">
+              <p className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#4F5747] mb-2.5 sm:mb-3">
                 {t.automotivePage.portfolioOverline}
               </p>
               <h2
@@ -160,66 +176,7 @@ export function AutomotivePageClient() {
             </a>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
-            {portfolioItems.map((item, idx) => (
-              <article
-                key={item.id}
-                className="group flex flex-col bg-[#E8E4DA]/55 border border-[#D8D3C7] p-4 sm:p-5"
-              >
-                <button
-                  type="button"
-                  onClick={() => setLightboxIndex(idx)}
-                  aria-label={item.title}
-                  className="luxury-image-frame is-revealed relative aspect-[4/3] sm:aspect-[4/5] w-full overflow-hidden bg-[#D8D3C7] mb-4 sm:mb-5 text-left cursor-pointer focus:outline-none"
-                >
-                  <ArchitecturalCornerTicks light />
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                  />
-
-                  <span className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 bg-[#2C2F28]/80 backdrop-blur-sm text-[#F3F0E8] border border-[#F3F0E8]/25 px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] transition-colors group-hover:bg-[#45483F]">
-                    <span>{item.code}</span>
-                    <span>·</span>
-                    <span>+</span>
-                  </span>
-                </button>
-
-                <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#69715F] mb-1.5">
-                  {item.category}
-                </p>
-                <h3 className="font-display-editorial text-2xl sm:text-[1.6rem] text-[#45483F] leading-snug mb-2">
-                  <button
-                    type="button"
-                    onClick={() => setLightboxIndex(idx)}
-                    className="text-start hover:text-[#69715F] transition-colors"
-                  >
-                    {item.title}
-                  </button>
-                </h3>
-                <p className="text-xs sm:text-sm text-[#69715F] leading-relaxed mb-4 sm:mb-5 flex-1">
-                  {item.summary}
-                </p>
-
-                <div className="pt-3.5 border-t border-[#D8D3C7] flex items-center justify-between gap-3">
-                  <span className="text-[11px] text-[#69715F] truncate">
-                    {item.operations[0]}
-                  </span>
-
-                  <Link
-                    href={`/${locale}/contact?division=automotive`}
-                    className="inline-flex items-center gap-1.5 shrink-0 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#45483F] hover:text-[#69715F]"
-                  >
-                    <span>{t.selectedWorks.bookAppointment}</span>
-                    <ArrowRightIcon className="h-3.5 w-3.5 rtl:rotate-180" />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
+          <AutomotivePortfolioGrid locale={locale} t={t} portfolioItems={portfolioItems} />
         </div>
       </section>
 
@@ -231,7 +188,7 @@ export function AutomotivePageClient() {
       >
         <div className="container-editorial">
           <div className="max-w-3xl pb-10 sm:pb-12 border-b border-[#D8D3C7]">
-            <p className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#69715F] mb-2.5 sm:mb-3">
+            <p className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#4F5747] mb-2.5 sm:mb-3">
               {t.automotivePage.servicesOverline}
             </p>
             <h2
@@ -240,7 +197,7 @@ export function AutomotivePageClient() {
             >
               {t.automotivePage.servicesHeadline}
             </h2>
-            <p className="mt-3.5 sm:mt-4 text-sm sm:text-base text-[#69715F] font-light leading-relaxed">
+            <p className="mt-3.5 sm:mt-4 text-sm sm:text-base text-[#4F5747] font-light leading-relaxed">
               {t.automotivePage.servicesIntro}
             </p>
           </div>
@@ -251,6 +208,8 @@ export function AutomotivePageClient() {
                 key={service.id}
                 service={service}
                 reversed={idx % 2 === 1}
+                locale={locale}
+                t={t}
               />
             ))}
           </div>
@@ -265,7 +224,7 @@ export function AutomotivePageClient() {
         <div className="container-editorial">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10 lg:mb-14">
             <div>
-              <p className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#69715F] mb-2.5 sm:mb-3">
+              <p className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#4F5747] mb-2.5 sm:mb-3">
                 {t.automotivePage.surfaceOverline}
               </p>
               <h2
@@ -275,28 +234,21 @@ export function AutomotivePageClient() {
                 {t.automotivePage.surfaceHeadline}
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-[#69715F] max-w-md leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#4F5747] max-w-md leading-relaxed">
               {t.automotivePage.surfaceDesc}
             </p>
           </div>
 
-          <BeforeAfterSlider />
+          <BeforeAfterSlider t={t} />
 
         </div>
       </section>
 
-      <IntentFaq content={AUTOMOTIVE_FAQ} headingId="automotive-faq-heading" />
+      <IntentFaq block={faq} headingId="automotive-faq-heading" />
 
       {/* Full Interactive Marketing Workshop Location & Map */}
-      <MarketingLocationMap division="automotive" />
+      <MarketingLocationMap locale={locale} division="automotive" />
 
-      {/* Fullscreen Studio Lightbox Inspector */}
-      <LuxuryLightboxModal
-        items={portfolioItems}
-        activeIndex={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onSelectIndex={(i) => setLightboxIndex(i)}
-      />
     </div>
   );
 }
