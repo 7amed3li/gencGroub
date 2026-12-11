@@ -185,12 +185,14 @@ export function Footer() {
           </div>
           <p className="flex items-center justify-center gap-1.5 text-xs text-[#A5AA98]">
             <span>{t.footer.devLabel}</span>
-            <Link
-              href={`/${locale}/case-study`}
-              className="text-[#F3F0E8] hover:text-white underline underline-offset-4 font-medium transition-colors"
+            <a
+              href={`https://www.hamedmohamed.dev/${locale}`}
+              target="_blank"
+              rel="noopener"
+              className="text-[#A5AA98] underline underline-offset-4 transition-colors"
             >
               {t.footer.devName}
-            </Link>
+            </a>
           </p>
         </div>
       </div>

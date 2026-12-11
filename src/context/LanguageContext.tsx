@@ -1221,7 +1221,7 @@ export const UI_DICTIONARY = {
       projectPortfolio: "Proje Portfolyosu",
       caseStudy: "Vaka Çalışması: 3D/AI Konsept",
       corporate: "Kurumsal",
-      devLabel: "Tasarım & Geliştirme:",
+      devLabel: "Tasarım ve geliştirme:",
       devName: "Hamed Mohamed",
     },
     automotivePage: {
@@ -1469,7 +1469,7 @@ export const UI_DICTIONARY = {
       projectPortfolio: "Project Portfolio",
       caseStudy: "Case Study: 3D/AI Concept",
       corporate: "Corporate",
-      devLabel: "Design & Development:",
+      devLabel: "Designed and developed by",
       devName: "Hamed Mohamed",
     },
     automotivePage: {
@@ -1717,7 +1717,7 @@ export const UI_DICTIONARY = {
       projectPortfolio: "محفظة المشاريع",
       caseStudy: "دراسة حالة: تصوّر 3D/AI",
       corporate: "المؤسسة",
-      devLabel: "برمجة وتصميم:",
+      devLabel: "تصميم وتطوير:",
       devName: "حامد محمد",
     },
     automotivePage: {
