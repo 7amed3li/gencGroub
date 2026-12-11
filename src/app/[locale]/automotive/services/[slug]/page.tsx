@@ -23,6 +23,7 @@ import {
 } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MarketingLocationMap } from "@/components/ui/MarketingLocationMap";
+import { FaqAccordion } from "@/components/sections/FaqAccordion";
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
@@ -206,17 +207,7 @@ export default async function AutomotiveServiceDetailPage({ params }: Props) {
           <h2 className="font-display-editorial text-3xl sm:text-4xl lg:text-5xl mb-10">
             Sık Sorulan Sorular
           </h2>
-          <div className="divide-y divide-[#D8D3C7] border-y border-[#D8D3C7]">
-            {page.faqs.map((f) => (
-              <details key={f.q} className="group py-5" open>
-                <summary className="cursor-pointer list-none font-medium text-lg flex justify-between gap-4">
-                  <h3>{f.q}</h3>
-                  <span aria-hidden="true" className="text-[#69715F] group-open:rotate-45 transition-transform">+</span>
-                </summary>
-                <p className="mt-3 text-[#69715F] leading-relaxed">{f.a}</p>
-              </details>
-            ))}
-          </div>
+          <FaqAccordion items={page.faqs} idPrefix={`service-faq-${page.slug}`} />
         </div>
       </section>
 

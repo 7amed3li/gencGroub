@@ -4,6 +4,7 @@ import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import type { IntentFaqBlock } from "@/content/intentFaq";
 import type { Locale } from "@/content/siteData";
+import { FaqAccordion } from "@/components/sections/FaqAccordion";
 
 /** Visible questions with matching FAQPage structured data. */
 export function IntentFaq({
@@ -28,20 +29,8 @@ export function IntentFaq({
         >
           {block.headline}
         </h2>
-        <div className="mt-12 grid gap-0 lg:grid-cols-2 lg:gap-x-16">
-          {block.items.map((item) => (
-            <details
-              key={item.q}
-              className="group border-t border-[#D8D3C7] py-6"
-            >
-              <summary className="cursor-pointer list-none text-base sm:text-lg font-medium text-[#45483F] leading-relaxed">
-                {item.q}
-              </summary>
-              <p className="mt-3 text-sm sm:text-base font-light leading-relaxed text-[#69715F]">
-                {item.a}
-              </p>
-            </details>
-          ))}
+        <div className="mt-12 max-w-4xl">
+          <FaqAccordion items={block.items} idPrefix={headingId} />
         </div>
         <script
           type="application/ld+json"
