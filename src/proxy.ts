@@ -9,7 +9,12 @@ import { LOCALES, DEFAULT_LOCALE, LOCALE_COOKIE, isLocale } from "@/lib/i18n";
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const first = pathname.split("/").filter(Boolean)[0];
-  if (first && isLocale(first)) return NextResponse.next();
+  if (first && isLocale(first)) {
+    // Lets the localized not-found page know which language to render.
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set("x-locale", first);
+    return NextResponse.next({ request: { headers: requestHeaders } });
+  }
 
   const saved = request.cookies.get(LOCALE_COOKIE)?.value;
   const locale = saved && isLocale(saved) ? saved : DEFAULT_LOCALE;

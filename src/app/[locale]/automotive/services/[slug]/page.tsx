@@ -29,7 +29,6 @@ interface Props {
   params: Promise<{ locale: string; slug: string }>;
 }
 
-export const dynamicParams = false;
 
 export function generateStaticParams() {
   return AUTOMOTIVE_SERVICE_PAGES.map((p) => ({ locale: "tr", slug: p.slug }));
@@ -50,7 +49,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function AutomotiveServiceDetailPage({ params }: Props) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
+  // Detail pages exist in Turkish only; other locales get the branded
+  // localized 404 instead of the framework default.
+  if (locale !== "tr") notFound();
   const page = getAutomotiveServicePage(slug);
   if (!page) notFound();
 
