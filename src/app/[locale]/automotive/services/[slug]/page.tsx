@@ -86,7 +86,7 @@ export default async function AutomotiveServiceDetailPage({ params }: Props) {
       {/* Hero */}
       <section className="border-b border-[#D8D3C7] bg-[#E8E4DA]">
         <div className="container-editorial py-12 lg:py-20">
-          <nav aria-label="Breadcrumb" className="mb-8 text-xs text-[#4F5747]">
+          <nav aria-label="Sayfa yolu" className="mb-8 text-xs text-[#4F5747]">
             <ol className="flex flex-wrap items-center gap-2">
               <li><Link prefetch={false} href="/" className="hover:text-[#45483F]">Ana Sayfa</Link></li>
               <li aria-hidden="true">/</li>
