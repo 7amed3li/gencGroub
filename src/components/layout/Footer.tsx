@@ -141,6 +141,16 @@ export function Footer({
                 </span>
                 <ArrowUpRightIcon className="h-3 w-3 text-[#B9BFA9] opacity-75 group-hover:opacity-100" />
               </a>
+              <p className="flex items-center gap-2">
+                <PhoneIcon className="h-3.5 w-3.5 shrink-0 text-[#B9BFA9]" />
+                <a
+                  href={BRAND_INFO.constructionDivision.phoneHref}
+                  className="text-[#F3F0E8] hover:underline"
+                  dir="ltr"
+                >
+                  {BRAND_INFO.constructionDivision.phoneDisplay}
+                </a>
+              </p>
             </div>
           </div>
 

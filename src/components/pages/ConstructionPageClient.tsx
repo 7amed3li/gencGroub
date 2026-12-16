@@ -76,6 +76,15 @@ export function ConstructionPageClient({
                 <span>{t.constructionPage.portfolioBtn}</span>
                 <ArrowUpRightIcon className="h-4 w-4" />
               </Link>
+              <a
+                href={BRAND_INFO.constructionDivision.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 border border-[#F3F0E8]/60 px-7 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#F3F0E8] transition-colors hover:bg-[#F3F0E8] hover:text-[#45483F]"
+              >
+                <span>{t.contactPage.whatsappBtn}</span>
+                <span dir="ltr">{BRAND_INFO.constructionDivision.phoneDisplay}</span>
+              </a>
               <Link prefetch={false}
                 href={`/${locale}/contact?division=construction`}
                 className="group inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#F3F0E8] border-b border-[#D8D3C7]/50 pb-1.5 hover:border-[#F3F0E8] transition-colors"

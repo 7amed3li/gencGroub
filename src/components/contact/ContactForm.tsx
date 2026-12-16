@@ -6,6 +6,7 @@ import {
   SendIcon,
 } from "@/components/ui/Icons";
 import { BRAND_INFO } from "@/content/brand";
+import { track } from "@vercel/analytics";
 import type { Locale } from "@/content/siteData";
 import type { UiDictionary } from "@/content/dictionary";
 
@@ -57,6 +58,7 @@ export function ContactForm({
   );
 
   const [selectedDivision, setSelectedDivision] = useState(defaultDivision);
+  const [popupBlocked, setPopupBlocked] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<keyof ContactFormValues, boolean>>>({});
   const defaultSubject =
     defaultService === "kaporta-onarimi"
@@ -106,11 +108,13 @@ export function ContactForm({
     ]
       .filter((line) => line !== null)
       .join("\n");
-    window.open(
+    const opened = window.open(
       `https://wa.me/${values.division === "construction" ? CONS_WHATSAPP_NUMBER : AUTO_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
       "_blank",
       "noopener,noreferrer"
     );
+    setPopupBlocked(!opened);
+    track("contact_form_whatsapp", { division: values.division, locale, opened: Boolean(opened) });
     setSubmittedData(values);
   };
 
@@ -132,6 +136,15 @@ export function ContactForm({
           {t.contactPage.successThankYou}, {submittedData.fullName}.
         </h3>
 
+        {popupBlocked && (
+          <p className="text-sm font-medium text-red-800 leading-relaxed">
+            {locale === "ar"
+              ? "لم يفتح واتساب تلقائياً. اضغط زر واتساب في هذه الصفحة أو اتصل بنا مباشرة حتى لا تضيع رسالتك."
+              : locale === "en"
+                ? "WhatsApp did not open automatically. Use the WhatsApp button on this page or call us directly so your message is not lost."
+                : "WhatsApp otomatik açılmadı. Mesajınız kaybolmasın diye bu sayfadaki WhatsApp düğmesini kullanın veya bizi doğrudan arayın."}
+          </p>
+        )}
         <p className="text-sm text-[#4F5747] leading-relaxed">
           <strong className="text-[#45483F] font-medium">
             {submittedData.division === "automotive"
@@ -288,7 +301,9 @@ export function ContactForm({
             placeholder={t.contactPage.emailPlaceholder}
             name="email"
             aria-invalid={!!errors.email}
-            className="w-full border border-[#D8D3C7] bg-[#F3F0E8] px-4 py-3 text-sm text-[#45483F] placeholder:text-[#4F5747] focus:border-[#45483F] focus:outline-none"
+            className={`w-full border bg-[#F3F0E8] px-4 py-3 text-sm text-[#45483F] placeholder:text-[#4F5747] focus:border-[#45483F] focus:outline-none ${
+              errors.email ? "border-red-600" : "border-[#D8D3C7]"
+            }`}
           />
         </div>
 

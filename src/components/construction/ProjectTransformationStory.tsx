@@ -55,6 +55,8 @@ const COPY = {
     consultDesc:
       "Zeytinburnu Telsiz projemizdeki anahtar teslim mühendislik disiplinini kendi yapınız için de hayata geçirelim.",
     whatsappCta: "WhatsApp ile Bilgi Alın",
+    dossierLine: "ZEYTİNBURNU TELSİZ MAHALLESİ · ŞANTİYE DOSYASI",
+    scrollHint: "Kaydır",
     callCta: "Şantiye Ekibini Arayın",
   },
   en: {
@@ -85,6 +87,8 @@ const COPY = {
     consultDesc:
       "Bring the exact turnkey engineering precision executed in Telsiz to your own property in Istanbul.",
     whatsappCta: "Chat on WhatsApp",
+    dossierLine: "ZEYTINBURNU TELSIZ DISTRICT · FIELD DOSSIER",
+    scrollHint: "Scroll",
     callCta: "Call Construction Team",
   },
   ar: {
@@ -115,6 +119,8 @@ const COPY = {
     consultDesc:
       "نضع نفس الانضباط الهندسي المنفذ في مشروع سيت نظام بين يديك لتطوير عقارك بنظام تسليم المفتاح وبأعلى معايير الأمان.",
     whatsappCta: "تواصل فوري عبر واتساب",
+    dossierLine: "حي تلسيز في زيتين بورنو · ملف الموقع",
+    scrollHint: "مرر",
     callCta: "اتصل بالإدارة الهندسية",
   },
 } as const;
@@ -233,7 +239,7 @@ export function ProjectTransformationStory({
               {c.sectionBadge}
             </span>
             <span className="text-[10px] text-[#B9BFA9] font-mono tracking-wider">
-              ZEYTİNBURNU TELSİZ MAHALLESİ · FIELD DOSSIER
+              {c.dossierLine}
             </span>
           </div>
 
@@ -329,7 +335,7 @@ export function ProjectTransformationStory({
             </span>
             <span className="text-[11px] font-mono text-[#D8D3C7] flex items-center gap-1">
               <ArrowDownIcon className="h-3 w-3 animate-bounce" />
-              <span>Scroll</span>
+              <span>{c.scrollHint}</span>
             </span>
           </div>
 
