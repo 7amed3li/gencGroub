@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { ArrowLeftIcon } from "@/components/ui/Icons";
@@ -34,6 +35,15 @@ const COPY: Record<
     contact: "تواصل معنا",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const headerLocale = (await headers()).get("x-locale");
+  const locale: Locale = headerLocale && isLocale(headerLocale) ? headerLocale : "tr";
+  return {
+    title: `${COPY[locale].title} | Genç Group`,
+    robots: { index: false, follow: true },
+  };
+}
 
 export default async function NotFound() {
   const headerLocale = (await headers()).get("x-locale");
