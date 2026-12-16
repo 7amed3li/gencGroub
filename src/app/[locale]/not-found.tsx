@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { ArrowLeftIcon } from "@/components/ui/Icons";
+import { NotFoundTitle } from "@/components/ui/NotFoundTitle";
 import { isLocale } from "@/lib/i18n";
 import type { Locale } from "@/content/siteData";
 
@@ -52,6 +53,7 @@ export default async function NotFound() {
 
   return (
     <section className="min-h-[80vh] flex items-center bg-[#F3F0E8] text-[#45483F] pt-28 pb-20">
+      <NotFoundTitle title={`${t.title} | Genç Group`} />
       <div className="container-editorial max-w-3xl">
         <p className="text-xs uppercase tracking-[0.2em] text-[#4F5747] mb-4">
           404
