@@ -14,6 +14,7 @@ import {
 import { LOCALES, isLocale } from "@/lib/i18n";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Analytics } from "@vercel/analytics/next";
 
 // Variable fonts: one file per subset instead of one per weight.
 // Arabic is not preloaded; it only downloads on Arabic pages.
@@ -88,6 +89,7 @@ export default async function RootLayout({
             />
           )}
           {content}
+          <Analytics />
         </div>
       </body>
     </html>
