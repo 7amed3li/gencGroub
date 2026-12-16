@@ -56,6 +56,8 @@ const COPY = {
       "Zeytinburnu Telsiz projemizdeki anahtar teslim mühendislik disiplinini kendi yapınız için de hayata geçirelim.",
     whatsappCta: "WhatsApp ile Bilgi Alın",
     dossierLine: "ZEYTİNBURNU TELSİZ MAHALLESİ · ŞANTİYE DOSYASI",
+    startShort: "BAŞLAT",
+    stopShort: "DURAKLAT",
     scrollHint: "Kaydır",
     callCta: "Şantiye Ekibini Arayın",
   },
@@ -88,6 +90,8 @@ const COPY = {
       "Bring the exact turnkey engineering precision executed in Telsiz to your own property in Istanbul.",
     whatsappCta: "Chat on WhatsApp",
     dossierLine: "ZEYTINBURNU TELSIZ DISTRICT · FIELD DOSSIER",
+    startShort: "START",
+    stopShort: "PAUSE",
     scrollHint: "Scroll",
     callCta: "Call Construction Team",
   },
@@ -120,6 +124,8 @@ const COPY = {
       "نضع نفس الانضباط الهندسي المنفذ في مشروع سيت نظام بين يديك لتطوير عقارك بنظام تسليم المفتاح وبأعلى معايير الأمان.",
     whatsappCta: "تواصل فوري عبر واتساب",
     dossierLine: "حي تلسيز في زيتين بورنو · ملف الموقع",
+    startShort: "ابدأ",
+    stopShort: "أوقف",
     scrollHint: "مرر",
     callCta: "اتصل بالإدارة الهندسية",
   },
@@ -297,7 +303,7 @@ export function ProjectTransformationStory({
             </div>
 
             <div className="relative z-10 hidden sm:flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] font-bold ps-4 border-s border-current/25">
-              <span>{isPlaying ? "DURAKLAT" : "BAŞLAT"}</span>
+              <span>{isPlaying ? c.stopShort : c.startShort}</span>
               <span className="rtl:rotate-180">→</span>
             </div>
           </button>
