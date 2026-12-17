@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowLeftIcon } from "@/components/ui/Icons";
+import { ArrowLeftIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { BRAND_INFO } from "@/content/brand";
 import type { ConstructionProjectStudy, Locale } from "@/content/siteData";
 import type { UiDictionary } from "@/content/dictionary";
 import { ProjectCard } from "@/components/construction/ProjectCard";
@@ -10,16 +11,28 @@ const COPY = {
     headline: "Seçili Projeler ve Mimari Yaklaşımlar.",
     subheadline:
       "Mimari konsept, malzeme disiplini ve mühendislik standartlarıyla şekillenen yapı projelerimiz.",
+    ctaHeadline: "Kendi yapınız için de konuşalım.",
+    ctaText:
+      "Riskli yapınız, arsanız ya da dönüşüm sürecinizle ilgili ilk adımı WhatsApp üzerinden bize yazarak atabilirsiniz.",
+    ctaButton: "WhatsApp İletişim",
   },
   en: {
     headline: "Selected Projects & Architectural Studies.",
     subheadline:
       "Our building projects shaped by architectural concept, material discipline, and structural engineering standards.",
+    ctaHeadline: "Let us talk about your building too.",
+    ctaText:
+      "Message us on WhatsApp to take the first step for your risky building, your land, or your urban renewal process.",
+    ctaButton: "WhatsApp Contact",
   },
   ar: {
     headline: "مشاريع مختارة ودراسات معمارية.",
     subheadline:
       "مشاريعنا الإنشائية المتشكلة وفق المفهوم المعماري، وانضباط الخامات، والمعايير الهندسية الدقيقة.",
+    ctaHeadline: "لنتحدث عن مبناك أيضاً.",
+    ctaText:
+      "راسلنا عبر واتساب لاتخاذ الخطوة الأولى بشأن مبناك المعرّض للخطر أو أرضك أو عملية التجديد العمراني الخاصة بك.",
+    ctaButton: "تواصل عبر واتساب",
   },
 } as const;
 
@@ -68,6 +81,29 @@ export function ConstructionProjectsPageClient({
                 <ProjectCard project={project} locale={locale} t={t} />
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-padding bg-[#45483F] text-[#F3F0E8]">
+        <div className="container-editorial">
+          <div className="max-w-3xl space-y-6">
+            <h2 className="font-display-editorial text-4xl sm:text-5xl">
+              {c.ctaHeadline}
+            </h2>
+            <p className="text-base sm:text-lg font-light leading-relaxed text-[#D8D3C7]">
+              {c.ctaText}
+            </p>
+            <a
+              href={BRAND_INFO.constructionDivision.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 bg-[#F3F0E8] text-[#45483F] px-7 py-4 text-xs font-semibold uppercase tracking-[0.18em] transition-colors hover:bg-[#D8D3C7]"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              <span>{c.ctaButton}</span>
+              <span dir="ltr">{BRAND_INFO.constructionDivision.phoneDisplay}</span>
+            </a>
           </div>
         </div>
       </section>
