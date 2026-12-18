@@ -101,7 +101,7 @@ const COPY = {
       badge: "المقر الإداري وتنسيق المشاريع الميدانية",
       title: "لنناقش مشروعك وجهاً لوجه: مقر إدارة مشاريع زيتين بورنو",
       description:
-        "نرحب بأصحاب العقارات والأراضي والمستثمرين في مقرنا الإداري ومواقع العمل الميدانية في زيتين بورنو. التقِ بمهندسينا المعماريين والإنشائيين لمناقشة إعادة إعمار وتطوير عقارك بأعلى عائد ومواصفات أمان زلزالي.",
+        "نرحب بأصحاب العقارات والأراضي والمستثمرين في مقرنا الإداري ومواقع العمل الميدانية في زيتين بورنو. التقِ بمهندسينا المعماريين والإنشائيين لمناقشة إعادة إعمار وتطوير عقارك ومواصفات الأمان الزلزالي.",
       perks: [
         "معاينة ميدانية حية لجودة وتفاصيل البناء على أرض الواقع",
         "جلسة تخطيط هندسي ودراسة جدوى مع كبار المهندسين",
@@ -133,13 +133,19 @@ export function MarketingLocationMap({
     ? "AutoClub Merter-Platform Oto Yıkama Ve Uygulama Merkezi"
     : "Genç İnşaat Zeytinburnu İstanbul";
 
-  const whatsappMessage = isAuto
-    ? encodeURIComponent(
-        "Merhaba AutoClub Merter, atölyenizi ziyaret etmek için canlı konum ve randevu bilgisi rica ediyorum."
-      )
-    : encodeURIComponent(
-        "Merhaba Genç İnşaat, kentsel dönüşüm / yapı projemiz için ofisinizde görüşmek üzere randevu almak istiyorum."
-      );
+  const whatsappMessage = encodeURIComponent(
+    isAuto
+      ? locale === "ar"
+        ? "مرحباً AutoClub Merter، أود الحصول على الموقع المباشر ومعلومات المواعيد لزيارة ورشتكم."
+        : locale === "en"
+          ? "Hello AutoClub Merter, I would like your live location and appointment information to visit your workshop."
+          : "Merhaba AutoClub Merter, atölyenizi ziyaret etmek için canlı konum ve randevu bilgisi rica ediyorum."
+      : locale === "ar"
+        ? "مرحباً Genç Group للإنشاءات، أود حجز موعد في مكتبكم لمناقشة مشروع التحول الحضري أو البناء الخاص بنا."
+        : locale === "en"
+          ? "Hello Genç Group Construction, I would like an appointment at your office to discuss our urban transformation or building project."
+          : "Merhaba Genç İnşaat, kentsel dönüşüm / yapı projemiz için ofisinizde görüşmek üzere randevu almak istiyorum."
+  );
 
   return (
     <section

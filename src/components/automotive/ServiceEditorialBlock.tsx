@@ -96,7 +96,7 @@ export function ServiceEditorialBlock({
                 href={`/tr/automotive/services/ppf-seramik-kaplama`}
                 className="link-editorial"
               >
-                <span>PPF & Seramik Kaplama</span>
+                <span>{locale === "ar" ? "أفلام الحماية PPF والسيراميك" : locale === "en" ? "PPF and Ceramic Coating" : "PPF & Seramik Kaplama"}</span>
                 <ArrowRightIcon className="h-4 w-4 rtl:rotate-180" />
               </Link>
             )}

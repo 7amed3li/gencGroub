@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   experimental: {
     // @ts-ignore
     agentUpgrade: "security",
+    globalNotFound: true,
   },
 };
 

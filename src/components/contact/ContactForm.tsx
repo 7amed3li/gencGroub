@@ -60,16 +60,13 @@ export function ContactForm({
   const [selectedDivision, setSelectedDivision] = useState(defaultDivision);
   const [popupBlocked, setPopupBlocked] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<keyof ContactFormValues, boolean>>>({});
-  const defaultSubject =
-    defaultService === "kaporta-onarimi"
-      ? "Kaporta Onarımı"
-      : defaultService === "oto-boya"
-        ? "Oto Boya & Yüzey Koruma"
-        : defaultService === "boyasiz-gocuk-duzeltme"
-          ? "Boyasız Göçük Düzeltme"
-          : defaultService === "ppf-seramik-kaplama"
-            ? "PPF & Seramik Kaplama"
-            : "";
+  const SUBJECTS: Record<string, Record<Locale, string>> = {
+    "kaporta-onarimi": { tr: "Kaporta Onarımı", en: "Bodywork Repair", ar: "إصلاح هيكل السيارة" },
+    "oto-boya": { tr: "Oto Boya & Yüzey Koruma", en: "Car Paint and Surface Protection", ar: "طلاء السيارات وحماية الأسطح" },
+    "boyasiz-gocuk-duzeltme": { tr: "Boyasız Göçük Düzeltme", en: "Paintless Dent Repair", ar: "إصلاح الصدمات بدون طلاء" },
+    "ppf-seramik-kaplama": { tr: "PPF & Seramik Kaplama", en: "PPF and Ceramic Coating", ar: "أفلام الحماية PPF والسيراميك" },
+  };
+  const defaultSubject = SUBJECTS[defaultService]?.[locale] ?? "";
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

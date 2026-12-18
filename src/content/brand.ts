@@ -16,7 +16,7 @@ export const BRAND_INFO = {
     shortAddress: "Platform Merter Suites, İstanbul",
     address:
       "Abdurrahman Nafiz Gürman Mah., General Ali Rıza Gürcan Cad., Platform Sitesi Otoparkı / Merter Suites, 34160 Güngören / İstanbul",
-    phoneDisplay: "0543 819 30 24",
+    phoneDisplay: "+90 543 819 30 24",
     phoneHref: "tel:+905438193024",
     whatsappHref: "https://wa.me/905438193024",
     email: "merter@autoclub.com.tr",
@@ -50,7 +50,7 @@ export const BRAND_INFO = {
     districtCity: "Zeytinburnu, İstanbul",
     shortAddress: "Zeytinburnu, İstanbul",
     address: "Telsiz Mah., 84. Sok., Zeytinburnu, 34020 İstanbul",
-    phoneDisplay: "0532 600 95 61",
+    phoneDisplay: "+90 532 600 95 61",
     phoneHref: "tel:+905326009561",
     whatsappHref: "https://wa.me/905326009561",
     mapsUrl:

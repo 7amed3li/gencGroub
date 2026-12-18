@@ -13,6 +13,17 @@ const LEGACY_TR_SLUGS: Record<string, string> = {
   "/insaat": "/tr/construction",
   "/otomotiv": "/tr/automotive",
   "/hizmetler": "/tr/automotive/services",
+  "/projects": "/tr/construction/projects",
+  "/tr/projects": "/tr/construction/projects",
+  "/en/projects": "/en/construction/projects",
+  "/ar/projects": "/ar/construction/projects",
+  "/tr/projeler": "/tr/construction/projects",
+  "/tr/iletisim": "/tr/contact",
+  "/tr/hakkimizda": "/tr/about",
+  "/contact-us": "/tr/contact",
+  "/en/contact-us": "/en/contact",
+  "/ar/contact-us": "/ar/contact",
+  "/tr/contact-us": "/tr/contact",
 };
 
 export function proxy(request: NextRequest) {

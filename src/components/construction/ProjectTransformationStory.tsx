@@ -596,7 +596,13 @@ export function ProjectTransformationStory({
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-4 border-t border-[#3E4336]">
             <a
-              href="https://wa.me/905326009561?text=Merhaba%2C%20Zeytinburnu%20Telsiz%20Mahallesi%20projenizi%20inceledim.%20Kendi%20yap%C4%B1m%C4%B1z%20i%C3%A7in%20bilgi%20almak%20istiyorum."
+              href={`https://wa.me/905326009561?text=${encodeURIComponent(
+                locale === "ar"
+                  ? "مرحباً، اطلعت على مشروعكم في حي تلسيز بزيتين بورنو. أود الحصول على معلومات عن مبنانا."
+                  : locale === "en"
+                    ? "Hello, I reviewed your project in the Telsiz neighbourhood of Zeytinburnu. I would like information for our own building."
+                    : "Merhaba, Zeytinburnu Telsiz Mahallesi projenizi inceledim. Kendi yapımız için bilgi almak istiyorum."
+              )}`}
               target="_blank"
               rel="noopener noreferrer"
               className="py-3.5 px-6 bg-[#8E9A7C] hover:bg-[#A1AF8E] text-[#1E201A] font-bold text-xs uppercase tracking-[0.16em] flex items-center justify-center gap-2.5 transition-colors shadow-lg"
